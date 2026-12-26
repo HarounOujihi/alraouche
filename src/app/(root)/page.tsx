@@ -4,9 +4,11 @@ import { lp } from "@/lib/paths";
 import { LocaleRedirect } from "./LocaleRedirect";
 
 /**
- * `/` → `/fr/`, `/en/` or `/ar/`: saved choice first, then the browser
- * language. Static export has no server, so this runs on the client; the
- * meta refresh covers browsers without JavaScript, the links cover crawlers.
+ * `/` → `/fr/`, `/en/` or `/ar/`. On Vercel the server redirects first
+ * (vercel.json, by Accept-Language) and this page is never served; it is the
+ * fallback for the Capacitor app and other static hosts: saved choice first,
+ * then the browser language. The meta refresh covers browsers without
+ * JavaScript, the links cover crawlers.
  */
 export default function RootPage() {
   return (

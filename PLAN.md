@@ -50,7 +50,9 @@ Legend: `[x]` done · `[ ]` to do · `(next)` planned for the API/app phase
 
 ## 3. Internationalization (fr · en · ar)
 
-- [x] Sub-path routing `/fr`, `/en`, `/ar`, static params for each locale; `/` detects the browser language
+- [x] Sub-path routing `/fr`, `/en`, `/ar`, static params for each locale
+- [x] `/` on Vercel: server redirect (307) by `Accept-Language` (`vercel.json`): ar → `/ar/`, en → `/en/`, else `/fr/`
+- [x] `/` elsewhere (Capacitor, static hosts): client redirect, saved choice first, then the browser language
 - [x] `<html lang dir>` per locale, Arabic in RTL with Arabic fonts
 - [x] Typed message namespaces (`src/i18n/messages/*`), FR as the reference shape
 - [x] Content translated from the data (`*Translation` tables, blog per language)

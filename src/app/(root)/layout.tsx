@@ -9,8 +9,9 @@ const description =
   "Restaurant libanais à Sousse : mezzés, man'ouché, shawarma et grillades au charbon. Commande en ligne, livraison à Sousse, paiement à la livraison. Lebanese restaurant in Sousse · مطعم لبناني في سوسة.";
 
 /**
- * `/` is the address people share: it carries the full preview (Open Graph /
- * Twitter) and hreflang links, then forwards visitors to their language.
+ * Preview (Open Graph / Twitter) and hreflang for `/` where it is served as a
+ * page (Capacitor, static hosts). On Vercel `/` is a server redirect and the
+ * preview comes from the localized home it lands on.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
