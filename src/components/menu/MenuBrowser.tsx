@@ -90,10 +90,15 @@ export function MenuBrowser({
     };
   }, [sections]);
 
-  // Keep the active chip visible in the horizontal strip.
+  // Center the active chip in its strip. Scroll the strip only: scrollIntoView
+  // would also drive the page scroller and can cut an anchor jump short.
   useEffect(() => {
-    const chip = chipsRef.current?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
-    chip?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const strip = chipsRef.current;
+    const chip = strip?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
+    if (!strip || !chip) return;
+    const s = strip.getBoundingClientRect();
+    const c = chip.getBoundingClientRect();
+    strip.scrollBy({ left: c.left + c.width / 2 - (s.left + s.width / 2), behavior: "smooth" });
   }, [active]);
 
   const searching = deferred.trim().length > 0 || tag !== null;
