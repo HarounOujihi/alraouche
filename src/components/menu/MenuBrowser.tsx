@@ -35,6 +35,7 @@ export function MenuBrowser({
   const [active, setActive] = useState(categories[0]?.slug);
   const deferred = useDeferredValue(query);
   const chipsRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
 
   const index = useMemo(
     () =>
@@ -62,17 +63,31 @@ export function MenuBrowser({
       .filter((s) => s.items.length > 0);
   }, [categories, articles, deferred, tag, index]);
 
-  // Scroll-spy: highlight the chip of the section under the sticky bar.
+  // Scroll-spy: the active section is the last one whose top has passed the
+  // bottom edge of the sticky tools bar.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-140px 0px -65% 0px" },
-    );
-    document.querySelectorAll("[data-menu-section]").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = (toolsRef.current?.getBoundingClientRect().bottom ?? 0) + 24;
+      let current: string | undefined;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-menu-section]")) {
+        if (el.getBoundingClientRect().top > line) break;
+        current = el.id;
+      }
+      setActive(current ?? sections[0]?.category.slug);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, [sections]);
 
   // Keep the active chip visible in the horizontal strip.
@@ -87,7 +102,9 @@ export function MenuBrowser({
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
       <div className="min-w-0">
         {/* sticky tools */}
-        <div className="sticky top-[calc(var(--header-h)+env(safe-area-inset-top))] z-30 -mx-[1.125rem] bg-paper/92 px-[1.125rem] pt-2 pb-3 backdrop-blur-xl sm:mx-0 sm:px-0">
+        <div
+          ref={toolsRef}
+          className="sticky top-[calc(var(--header-h)+env(safe-area-inset-top))] z-30 -mx-[1.125rem] bg-paper/92 px-[1.125rem] pt-2 pb-3 backdrop-blur-xl sm:mx-0 sm:px-0">
           <label className="relative block">
             <span className="sr-only">{dict.common.actions.search}</span>
             <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted" aria-hidden />
@@ -152,13 +169,7 @@ export function MenuBrowser({
         )}
 
         {sections.map(({ category, items }, si) => (
-          <section
-            key={category.id}
-            id={category.slug}
-            data-menu-section
-            // Off-screen sections skip style/layout until scrolled near (big win on phones).
-            className={`scroll-mt-[calc(var(--header-h)+9.5rem)] pt-8 ${si > 1 ? "[contain-intrinsic-size:auto_900px] [content-visibility:auto]" : ""}`}
-          >
+          <section key={category.id} id={category.slug} data-menu-section className="scroll-mt-[9.5rem] pt-8">
             <header className="mb-4 flex items-end gap-4">
               {category.image && (
                 <CatalogImage

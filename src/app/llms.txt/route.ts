@@ -32,7 +32,7 @@ export async function GET() {
     `- Name: Al Raouche (Arabic: الروشة), named after Raouché, Beirut's seaside district and its Pigeon Rocks`,
     `- Cuisine: Lebanese (mezze, man'oushe flatbreads, shawarma, falafel, grills), plus pizzas, hot and cold drinks`,
     `- Address: ${info.addressLine}, Tunisia`,
-    `- Coordinates: ${info.latitude}, ${info.longitude}`,
+    `- Approximate coordinates: ${info.latitude}, ${info.longitude}`,
     `- Phone: ${info.phoneDisplay} (international ${info.phone})`,
     `- Opening hours (indicative): ${groupHours(info.hours)
       .map((g) => `${g.from === g.to ? days[g.from] : `${days[g.from]}–${days[g.to]}`} ${g.isClosed ? "closed" : `${g.openTime}–${g.closeTime}`}`)
