@@ -1,0 +1,297 @@
+{
+  "categories": [
+    {
+      "id": "bpc-recettes-fr",
+      "designation": "Recettes",
+      "slug": "recettes",
+      "language": "FR",
+      "shortDescription": "Nos secrets de cuisine libanaise, des classiques expliqués simplement pour les refaire chez vous."
+    },
+    {
+      "id": "bpc-recettes-en",
+      "designation": "Recipes",
+      "slug": "recipes",
+      "language": "EN",
+      "shortDescription": "Our Lebanese kitchen secrets: the classics, simply explained so you can make them at home."
+    },
+    {
+      "id": "bpc-recettes-ar",
+      "designation": "وصفات",
+      "slug": "wasafat",
+      "language": "AR",
+      "shortDescription": "أسرار مطبخنا اللبناني: أطباق كلاسيكية نشرحها ببساطة لتحضّروها في بيوتكم."
+    },
+    {
+      "id": "bpc-culture-fr",
+      "designation": "Culture & Traditions",
+      "slug": "culture-et-traditions",
+      "language": "FR",
+      "shortDescription": "Histoires de table, rituels et coutumes qui font l'âme de la cuisine libanaise."
+    },
+    {
+      "id": "bpc-culture-en",
+      "designation": "Culture & Traditions",
+      "slug": "culture-and-traditions",
+      "language": "EN",
+      "shortDescription": "Stories of the table, rituals and customs that shape the soul of Lebanese food."
+    },
+    {
+      "id": "bpc-culture-ar",
+      "designation": "ثقافة وتقاليد",
+      "slug": "thaqafa-wa-taqalid",
+      "language": "AR",
+      "shortDescription": "حكايات المائدة والعادات والطقوس التي تصنع روح المطبخ اللبناني."
+    }
+  ],
+  "posts": [
+    {
+      "id": "bp-hummus-fr",
+      "language": "FR",
+      "translationOf": null,
+      "idBlogPostCategory": "bpc-recettes-fr",
+      "title": "Le secret d'un hommos soyeux et d'un toum parfait",
+      "slug": "secret-hommos-soyeux-et-toum",
+      "shortDescription": "Pois chiches bien cuits, tahini généreux, eau glacée : nos astuces pour un hommos lisse comme au Liban, et un toum qui ne tranche pas.",
+      "description": "<p>Il y a des plats que l'on croit connaître par cœur, et puis un jour on goûte une version qui change tout. Le hommos fait partie de ceux-là. Chez Al Raouche, nous le servons comme on le sert au Liban : lisse, presque aérien, généreusement arrosé d'huile d'olive. À ses côtés, le toum, cette sauce à l'ail d'un blanc éclatant, accompagne nos grillades et nos sandwichs. Voici ce qui fait, selon nous, la différence.</p>\n<h2>Le hommos : une affaire de patience</h2>\n<p>La recette tient en quelques ingrédients : pois chiches, tahini (crème de sésame), citron, ail et sel. Tout se joue dans les gestes.</p>\n<h3>1. Bien tremper et bien cuire</h3>\n<p>Les pois chiches secs trempent toute une nuit dans beaucoup d'eau. Ils cuisent ensuite longuement, jusqu'à s'écraser sans effort entre deux doigts. Une pincée de bicarbonate dans l'eau de cuisson aide à les attendrir. Un pois chiche à peine cuit donnera toujours une purée granuleuse.</p>\n<h3>2. Mixer chaud, et longtemps</h3>\n<p>On mixe les pois chiches encore tièdes, avant qu'ils ne refroidissent. On laisse tourner le mixeur plusieurs minutes, bien plus longtemps qu'on ne le pense. C'est là que la texture devient soyeuse.</p>\n<h3>3. Le tahini, sans avarice</h3>\n<p>Un bon tahini, bien mélangé dans son pot, apporte la rondeur et ce goût légèrement grillé. On l'ajoute avec le jus de citron et l'ail, puis on détend avec un peu d'eau glacée. L'eau froide fait blanchir et mousser le mélange : c'est l'astuce qui donne ce hommos clair et léger.</p>\n<h3>4. Goûter, rectifier</h3>\n<p>Plus de citron pour la fraîcheur, une pointe de sel pour réveiller le tout. Le hommos doit être équilibré : ni trop acide, ni trop lourd.</p>\n<h2>Le service, à la libanaise</h2>\n<p>On étale le hommos dans une assiette creuse en traçant un sillon au dos de la cuillère. On y verse un filet d'huile d'olive, une pincée de paprika ou de cumin, quelques pois chiches entiers et un peu de persil. Puis on le mange avec du pain libanais tiède, en le saisissant du bout des doigts.</p>\n<p>Chez nous, il se décline aussi en <strong>hommos shawarma</strong> ou <strong>hommos viande</strong>, garnis de viande chaude qui se mêle à la purée. Un repas à lui seul.</p>\n<h2>Le toum : l'émulsion qui intimide</h2>\n<p>Le toum est une sauce à base d'ail, d'huile neutre, de citron et de sel. Pas d'œuf, pas de crème : sa texture ferme et blanche vient uniquement de l'émulsion, comme une mayonnaise.</p>\n<ul>\n<li><strong>Un ail frais</strong>, débarrassé de son germe pour plus de douceur.</li>\n<li><strong>De l'huile versée en mince filet</strong>, très lentement, pendant que l'appareil tourne.</li>\n<li><strong>Du citron en alternance</strong> avec l'huile, pour stabiliser la sauce.</li>\n<li><strong>De la patience</strong> : si l'on verse trop vite, l'émulsion tranche.</li>\n</ul>\n<blockquote>Un bon toum se tient tout seul sur la cuillère et pique juste ce qu'il faut.</blockquote>\n<p>Il se marie avec le shish taouk, la shawarma au poulet, les frites ou un simple morceau de pain. Une fois qu'on y a goûté, il est difficile de s'en passer.</p>\n<h2>À vous de jouer… ou de passer nous voir</h2>\n<p>Ces recettes sont simples, mais elles demandent du temps et un peu d'entraînement. Si vous voulez d'abord savoir à quoi vous attendre, venez goûter les nôtres rue des Palmiers, à Sousse. Un hommos, un pot de toum, du pain chaud : la meilleure façon de commencer un repas libanais.</p>",
+      "cover": "/images/products/hommos-hummus.webp",
+      "publishedAt": "2026-09-18T10:00:00.000Z",
+      "metaTitle": "Hommos soyeux et toum : nos secrets | Al Raouche Sousse",
+      "metaDescription": "Nos astuces pour un hommos lisse et léger et une sauce à l'ail (toum) bien montée, comme au Liban. Par Al Raouche, restaurant libanais à Sousse.",
+      "relatedArticleIds": [
+        "art-Qj_QeyjX-VEgz5XctyiIW",
+        "art-fKamYhDUvpNpdsF-YNs8T",
+        "art-Mf7bdY1moF75oGVnwoED_",
+        "art-KRr6G5HIY4gLTHFY1ut5n"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-hummus-en",
+      "language": "EN",
+      "translationOf": "bp-hummus-fr",
+      "idBlogPostCategory": "bpc-recettes-en",
+      "title": "The secret to silky hummus and perfect toum",
+      "slug": "secret-silky-hummus-and-toum",
+      "shortDescription": "Well-cooked chickpeas, generous tahini, ice-cold water: our tips for hummus as smooth as in Lebanon, and toum that never splits.",
+      "description": "<p>Some dishes you think you know by heart, until one day you taste a version that changes everything. Hummus is one of them. At Al Raouche we serve it the way it is served in Lebanon: smooth, almost airy, generously drizzled with olive oil. Alongside it comes toum, the bright white garlic sauce that goes with our grills and sandwiches. Here is what, in our view, makes the difference.</p>\n<h2>Hummus: a matter of patience</h2>\n<p>The recipe fits in a handful of ingredients: chickpeas, tahini (sesame paste), lemon, garlic and salt. Everything depends on technique.</p>\n<h3>1. Soak well, cook well</h3>\n<p>Dried chickpeas soak overnight in plenty of water. They then simmer for a long time, until they crush effortlessly between two fingers. A pinch of baking soda in the cooking water helps soften them. Undercooked chickpeas will always give a grainy purée.</p>\n<h3>2. Blend warm, and blend long</h3>\n<p>Blend the chickpeas while still warm, before they cool down. Let the blender run for several minutes, much longer than you would expect. That is when the texture turns silky.</p>\n<h3>3. Don't be stingy with tahini</h3>\n<p>A good tahini, well stirred in its jar, brings roundness and a gently toasted flavour. Add it with the lemon juice and garlic, then loosen everything with a little ice-cold water. Cold water makes the mixture lighten and turn pale: that is the trick behind a light, creamy hummus.</p>\n<h3>4. Taste and adjust</h3>\n<p>More lemon for freshness, a little salt to wake it all up. Hummus should be balanced: neither too sharp nor too heavy.</p>\n<h2>Serving it the Lebanese way</h2>\n<p>Spread the hummus in a shallow bowl and draw a swirl with the back of a spoon. Pour olive oil into the groove, add a pinch of paprika or cumin, a few whole chickpeas and some parsley. Then scoop it up with warm Lebanese bread, using your fingers.</p>\n<p>We also serve it as <strong>hummus shawarma</strong> or <strong>hummus with meat</strong>, topped with hot meat that melts into the purée. A meal in itself.</p>\n<h2>Toum: the emulsion people fear</h2>\n<p>Toum is made from garlic, neutral oil, lemon and salt. No egg, no cream: its firm white texture comes purely from emulsion, just like mayonnaise.</p>\n<ul>\n<li><strong>Fresh garlic</strong>, with the green germ removed for a gentler taste.</li>\n<li><strong>Oil poured in a thin stream</strong>, very slowly, while the machine runs.</li>\n<li><strong>Lemon added in turns</strong> with the oil to stabilise the sauce.</li>\n<li><strong>Patience</strong>: pour too fast and the emulsion splits.</li>\n</ul>\n<blockquote>A good toum stands up on the spoon by itself and has just the right bite.</blockquote>\n<p>It pairs with shish taouk, chicken shawarma, fries or a simple piece of bread. Once you have tried it, it is hard to go without.</p>\n<h2>Your turn… or come and see us</h2>\n<p>These recipes are simple, but they take time and a little practice. If you'd like to know what you are aiming for first, come and taste ours on Rue des Palmiers in Sousse. A bowl of hummus, a pot of toum, warm bread: the best way to start a Lebanese meal.</p>",
+      "cover": "/images/products/hommos-hummus.webp",
+      "publishedAt": "2026-09-18T10:00:00.000Z",
+      "metaTitle": "Silky hummus and toum: our secrets | Al Raouche Sousse",
+      "metaDescription": "Our tips for smooth, light hummus and a firm Lebanese garlic sauce (toum). From Al Raouche, Lebanese restaurant in Sousse.",
+      "relatedArticleIds": [
+        "art-Qj_QeyjX-VEgz5XctyiIW",
+        "art-fKamYhDUvpNpdsF-YNs8T",
+        "art-Mf7bdY1moF75oGVnwoED_",
+        "art-KRr6G5HIY4gLTHFY1ut5n"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-hummus-ar",
+      "language": "AR",
+      "translationOf": "bp-hummus-fr",
+      "idBlogPostCategory": "bpc-recettes-ar",
+      "title": "سرّ الحمص الحريري وصلصة الثوم المثالية",
+      "slug": "asrar-al-hummus-wa-al-toum",
+      "shortDescription": "حمص مطهو جيدًا، طحينة سخية، وماء مثلّج: نصائحنا لحمص ناعم كما في لبنان، وصلصة ثوم لا تنفصل.",
+      "description": "<p>هناك أطباق نظنّ أننا نعرفها جيدًا، إلى أن نتذوّق يومًا نسخةً تغيّر كل شيء. الحمص واحد منها. في الروشة نقدّمه كما يُقدَّم في لبنان: ناعمًا، خفيفًا كأنه هواء، مغمورًا بزيت الزيتون. وإلى جانبه الثوم، تلك الصلصة البيضاء الناصعة التي ترافق مشاوينا وسندويشاتنا. إليكم ما يصنع الفرق في رأينا.</p>\n<h2>الحمص: مسألة صبر</h2>\n<p>الوصفة بسيطة المكوّنات: حمص حب، طحينة، ليمون، ثوم وملح. لكن السرّ كله في طريقة العمل.</p>\n<h3>١. نقع جيد وطهي جيد</h3>\n<p>يُنقع الحمص الجاف ليلة كاملة في كمية وفيرة من الماء، ثم يُسلق طويلًا حتى يُهرس بسهولة بين إصبعين. رشّة صغيرة من بيكربونات الصوديوم في ماء السلق تساعد على تطريته. الحمص غير المستوي جيدًا يعطي دائمًا هريسًا خشنًا.</p>\n<h3>٢. يُخلط دافئًا ولوقت طويل</h3>\n<p>يُخلط الحمص وهو لا يزال دافئًا قبل أن يبرد، ويُترك الخلاط يعمل عدة دقائق، أطول بكثير مما نتوقع. عندها يصبح القوام حريريًا.</p>\n<h3>٣. طحينة بلا بخل</h3>\n<p>طحينة جيدة، مقلّبة جيدًا في علبتها، تمنح الطبق استدارة في الطعم ونكهة محمّصة خفيفة. تُضاف مع عصير الليمون والثوم، ثم يُخفَّف الخليط بقليل من الماء المثلّج. الماء البارد يجعل الخليط أفتح لونًا وأخفّ قوامًا، وهذه هي الحيلة وراء الحمص الكريمي الخفيف.</p>\n<h3>٤. تذوّق وعدّل</h3>\n<p>مزيد من الليمون للانتعاش، وقليل من الملح لإيقاظ النكهات. يجب أن يكون الحمص متوازنًا: لا حامضًا أكثر من اللازم ولا ثقيلًا.</p>\n<h2>التقديم على الطريقة اللبنانية</h2>\n<p>يُفرد الحمص في صحن عميق ويُرسم فيه أخدود بظهر الملعقة، ثم يُسكب فيه زيت الزيتون وتُرشّ عليه رشّة من البابريكا أو الكمون، مع بعض حبات الحمص الكاملة وقليل من البقدونس. ويؤكل بالخبز اللبناني الدافئ باليد.</p>\n<p>نقدّمه أيضًا <strong>حمص بالشاورما</strong> و<strong>حمص باللحمة</strong>، مغطّى باللحم الساخن الذي يمتزج بالهريس. وجبة كاملة بحدّ ذاتها.</p>\n<h2>الثوم: المستحلب الذي يُخيف الكثيرين</h2>\n<p>تُحضَّر صلصة الثوم من الثوم والزيت النباتي والليمون والملح. لا بيض ولا قشطة: قوامها الأبيض المتماسك يأتي من الاستحلاب وحده، تمامًا كالمايونيز.</p>\n<ul>\n<li><strong>ثوم طازج</strong> تُنزع منه النبتة الخضراء ليصبح طعمه ألطف.</li>\n<li><strong>زيت يُسكب خيطًا رفيعًا</strong> وببطء شديد أثناء عمل الجهاز.</li>\n<li><strong>ليمون بالتناوب</strong> مع الزيت لتثبيت الصلصة.</li>\n<li><strong>الصبر</strong>: إذا سُكب الزيت بسرعة انفصل المستحلب.</li>\n</ul>\n<blockquote>صلصة الثوم الجيدة تقف وحدها على الملعقة، ولها لذعة بالقدر المناسب.</blockquote>\n<p>تتناغم مع شيش طاووق وشاورما الدجاج والبطاطا المقلية، أو مع قطعة خبز بسيطة. ومن يتذوّقها مرة يصعب عليه الاستغناء عنها.</p>\n<h2>جرّبوا بأنفسكم… أو زورونا</h2>\n<p>هذه الوصفات بسيطة، لكنها تحتاج إلى وقت وقليل من التمرين. وإن أردتم أن تعرفوا أولًا ما الطعم الذي تسعون إليه، تعالوا وتذوّقوا ما نحضّره في نهج النخيل بسوسة. صحن حمص، وعلبة ثوم، وخبز ساخن: أجمل بداية لوجبة لبنانية.</p>",
+      "cover": "/images/products/hommos-hummus.webp",
+      "publishedAt": "2026-09-18T10:00:00.000Z",
+      "metaTitle": "أسرار الحمص الحريري وصلصة الثوم | الروشة سوسة",
+      "metaDescription": "نصائحنا لتحضير حمص ناعم وخفيف وصلصة ثوم لبنانية متماسكة. من مطعم الروشة اللبناني في سوسة.",
+      "relatedArticleIds": [
+        "art-Qj_QeyjX-VEgz5XctyiIW",
+        "art-fKamYhDUvpNpdsF-YNs8T",
+        "art-Mf7bdY1moF75oGVnwoED_",
+        "art-KRr6G5HIY4gLTHFY1ut5n"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-manouche-fr",
+      "language": "FR",
+      "translationOf": null,
+      "idBlogPostCategory": "bpc-culture-fr",
+      "title": "La man'ouché zaatar, le petit-déjeuner des Libanais",
+      "slug": "manouche-zaatar-petit-dejeuner-libanais",
+      "shortDescription": "Galette fine, za'atar et huile d'olive : découvrez le rituel matinal le plus aimé du Liban et toutes ses variantes.",
+      "description": "<p>Au Liban, la journée commence souvent par une odeur : celle du pain qui cuit et du thym qui grille. Dans chaque quartier, le four du coin prépare dès le matin des man'ouchés, ces galettes rondes et fines que l'on emporte pliées en deux, encore brûlantes. Chez Al Raouche, nous avons voulu garder ce rituel vivant à Sousse.</p>\n<h2>Qu'est-ce qu'une man'ouché ?</h2>\n<p>Le mot vient de l'arabe <em>naqasha</em>, « graver » : avant d'être garnie, la pâte est pressée du bout des doigts, ce qui laisse de petits creux où l'huile et les herbes viennent se loger. La pâte est simple, faite de farine, d'eau, de levure, de sel et d'un peu d'huile. Elle est étalée finement, garnie, puis cuite rapidement dans un four très chaud.</p>\n<h2>Le za'atar, cœur de la tradition</h2>\n<p>La version la plus emblématique est la <strong>man'ouché zaatar</strong>. Le za'atar est un mélange d'herbes séchées de la famille du thym, de graines de sésame grillées et de sumac, cette baie rouge acidulée qui apporte une note citronnée. On le mélange à de l'huile d'olive pour former une pâte parfumée, étalée sur la galette avant la cuisson.</p>\n<p>Le résultat : un bord légèrement croustillant, un centre tendre, et ce parfum herbacé, un peu acide, qui réveille mieux qu'un café.</p>\n<blockquote>Au Liban, on dit volontiers que le za'atar « ouvre l'esprit ». Une jolie formule, à prendre comme un dicton plutôt que comme une promesse.</blockquote>\n<h2>Comment la mange-t-on ?</h2>\n<p>La man'ouché se mange avec les mains, souvent roulée ou pliée. Traditionnellement, on l'accompagne de :</p>\n<ul>\n<li>tranches de tomate et de concombre ;</li>\n<li>feuilles de menthe fraîche ;</li>\n<li>olives ;</li>\n<li>un verre de thé bien chaud.</li>\n</ul>\n<p>C'est un petit-déjeuner de rue, sans façon, que l'on partage entre amis ou que l'on avale sur le chemin du travail. Mais elle trouve aussi sa place à toute heure de la journée.</p>\n<h2>Les autres garnitures</h2>\n<p>Autour du za'atar, toute une famille de man'ouchés s'est développée. Sur notre carte, vous trouverez :</p>\n<ul>\n<li><strong>Fromage</strong> : une couche de fromage fondant et doré, pour les gourmands.</li>\n<li><strong>Mixte fromage et thym</strong> : la moitié za'atar, la moitié fromage, ou les deux mêlés. Le meilleur des deux mondes.</li>\n<li><strong>Harra (piquante)</strong> : une garniture relevée de piment et d'épices, avec ou sans fromage.</li>\n<li><strong>Kafté</strong> : de la viande hachée assaisonnée, pour une version plus copieuse.</li>\n<li><strong>Lahm bi ajeen</strong> : la cousine à la viande, garnie d'un mélange de viande hachée, de tomate et d'oignon.</li>\n</ul>\n<h2>Un geste de partage</h2>\n<p>Ce qui rend la man'ouché si attachante, c'est sa simplicité. Elle ne coûte pas cher, elle se prépare vite, et elle rassemble. Dans les familles libanaises, il n'est pas rare de commander une pile de man'ouchés variées pour le petit-déjeuner du week-end, que chacun pioche au centre de la table.</p>\n<p>Vous pouvez faire de même chez nous : nos man'ouchés se commandent aussi à la pièce ou par douze, pour un brunch entre amis ou une réunion de famille.</p>\n<h2>Notre conseil</h2>\n<p>Si vous découvrez la man'ouché, commencez par la version za'atar, toute simple, avec un thé à la menthe ou un café libanais. Puis revenez pour la mixte fromage et thym. C'est souvent celle-là qui devient une habitude.</p>",
+      "cover": "/images/products/manouche-zaatar.webp",
+      "publishedAt": "2026-10-09T09:00:00.000Z",
+      "metaTitle": "Man'ouché zaatar : la tradition du petit-déjeuner libanais | Al Raouche",
+      "metaDescription": "Tout sur la man'ouché, galette libanaise au za'atar : origine, façon de la manger et variantes. À découvrir chez Al Raouche, à Sousse.",
+      "relatedArticleIds": [
+        "art-v5mpyw2fUonZ0NiAxMQRl",
+        "art-TzpdzXjyxNLtECYzWC6JO",
+        "art-SDNMnauJunIt4X-hoG6yo",
+        "art-LjPwTS4eH67KuyJg5OSOY"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-manouche-en",
+      "language": "EN",
+      "translationOf": "bp-manouche-fr",
+      "idBlogPostCategory": "bpc-culture-en",
+      "title": "Za'atar man'ouché, the Lebanese breakfast",
+      "slug": "zaatar-manouche-lebanese-breakfast",
+      "shortDescription": "Thin flatbread, za'atar and olive oil: discover Lebanon's best-loved morning ritual and all its variations.",
+      "description": "<p>In Lebanon, the day often begins with a smell: bread baking and thyme toasting. In every neighbourhood, the corner bakery starts making man'ouché in the early morning, thin round flatbreads that people carry off folded in half, still piping hot. At Al Raouche, we wanted to keep that ritual alive in Sousse.</p>\n<h2>What is a man'ouché?</h2>\n<p>The word comes from the Arabic <em>naqasha</em>, \"to engrave\": before topping, the dough is pressed with the fingertips, leaving little hollows where oil and herbs settle. The dough is simple, made from flour, water, yeast, salt and a little oil. It is rolled out thin, topped, then baked quickly in a very hot oven.</p>\n<h2>Za'atar, the heart of the tradition</h2>\n<p>The most iconic version is the <strong>za'atar man'ouché</strong>. Za'atar is a blend of dried thyme-family herbs, toasted sesame seeds and sumac, a tangy red berry that adds a lemony note. It is mixed with olive oil into a fragrant paste and spread over the dough before baking.</p>\n<p>The result: a slightly crisp edge, a soft centre, and that herby, gently sour aroma that wakes you up better than coffee.</p>\n<blockquote>In Lebanon people like to say that za'atar \"opens the mind\". A lovely saying, best taken as folklore rather than a promise.</blockquote>\n<h2>How is it eaten?</h2>\n<p>Man'ouché is eaten by hand, often rolled or folded. Traditionally it comes with:</p>\n<ul>\n<li>slices of tomato and cucumber;</li>\n<li>fresh mint leaves;</li>\n<li>olives;</li>\n<li>a glass of hot tea.</li>\n</ul>\n<p>It is an unfussy street breakfast, shared with friends or eaten on the way to work. But it fits just as well at any time of day.</p>\n<h2>Other toppings</h2>\n<p>Around za'atar, a whole family of man'ouchés has grown. On our menu you'll find:</p>\n<ul>\n<li><strong>Cheese</strong>: a layer of melting, golden cheese for those with a hearty appetite.</li>\n<li><strong>Mixed cheese and thyme</strong>: half za'atar, half cheese, or the two blended. The best of both worlds.</li>\n<li><strong>Harra (spicy)</strong>: a topping fired up with chilli and spices, with or without cheese.</li>\n<li><strong>Kafta</strong>: seasoned minced meat for a more filling version.</li>\n<li><strong>Lahm bi ajeen</strong>: the meat cousin, topped with minced meat, tomato and onion.</li>\n</ul>\n<h2>A gesture of sharing</h2>\n<p>What makes man'ouché so endearing is its simplicity. It is inexpensive, quick to make, and it brings people together. In Lebanese families it is common to order a stack of assorted man'ouchés for the weekend breakfast, with everyone reaching into the middle of the table.</p>\n<p>You can do the same with us: our man'ouchés can be ordered by the piece or by the dozen, for a brunch with friends or a family gathering.</p>\n<h2>Our tip</h2>\n<p>If man'ouché is new to you, start with the plain za'atar version, with mint tea or a Lebanese coffee. Then come back for the mixed cheese and thyme. That is often the one that becomes a habit.</p>",
+      "cover": "/images/products/manouche-zaatar.webp",
+      "publishedAt": "2026-10-09T09:00:00.000Z",
+      "metaTitle": "Za'atar man'ouché: the Lebanese breakfast tradition | Al Raouche",
+      "metaDescription": "All about man'ouché, the Lebanese za'atar flatbread: origins, how to eat it and its variations. Try it at Al Raouche in Sousse.",
+      "relatedArticleIds": [
+        "art-v5mpyw2fUonZ0NiAxMQRl",
+        "art-TzpdzXjyxNLtECYzWC6JO",
+        "art-SDNMnauJunIt4X-hoG6yo",
+        "art-LjPwTS4eH67KuyJg5OSOY"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-manouche-ar",
+      "language": "AR",
+      "translationOf": "bp-manouche-fr",
+      "idBlogPostCategory": "bpc-culture-ar",
+      "title": "منقوشة الزعتر، فطور اللبنانيين",
+      "slug": "manqoushet-al-zaatar-futur-al-lubnaniyin",
+      "shortDescription": "رغيف رقيق وزعتر وزيت زيتون: اكتشفوا الطقس الصباحي الأحبّ في لبنان وكل أنواعه.",
+      "description": "<p>في لبنان، يبدأ النهار غالبًا برائحة: رائحة الخبز في الفرن والزعتر وهو يتحمّص. في كل حيّ، يبدأ فرن الزاوية منذ الصباح الباكر بتحضير المناقيش، تلك الأرغفة المستديرة الرقيقة التي تُحمل مطويّة على نصفين وهي لا تزال ساخنة. في الروشة، أردنا أن نُبقي هذا الطقس حيًّا في سوسة.</p>\n<h2>ما هي المنقوشة؟</h2>\n<p>الكلمة مشتقّة من الفعل <em>نَقَشَ</em>: فقبل وضع الحشوة، تُضغط العجينة بأطراف الأصابع فتترك فيها تجاويف صغيرة يستقرّ فيها الزيت والأعشاب. العجينة بسيطة: طحين وماء وخميرة وملح وقليل من الزيت. تُفرد رقيقة، ثم تُحشى وتُخبز بسرعة في فرن شديد الحرارة.</p>\n<h2>الزعتر، قلب التقليد</h2>\n<p>أشهر أنواعها <strong>منقوشة الزعتر</strong>. والزعتر خلطة من أعشاب مجفّفة من عائلة الصعتر مع السمسم المحمّص والسمّاق، تلك الحبّة الحمراء الحامضة التي تضيف نكهة تشبه الليمون. يُمزج بزيت الزيتون ليصبح عجينة عطرة تُدهن على الرغيف قبل الخَبز.</p>\n<p>والنتيجة: أطراف مقرمشة قليلًا، ووسط طريّ، وعطر عشبيّ حامض خفيف يوقظك أفضل من القهوة.</p>\n<blockquote>يحبّ اللبنانيون أن يقولوا إن الزعتر «بيفتّح الذهن». قول جميل، يؤخذ كمثل شعبي لا كوعد.</blockquote>\n<h2>كيف تؤكل؟</h2>\n<p>تؤكل المنقوشة باليد، ملفوفة أو مطويّة في الغالب. وتُرافقها تقليديًا:</p>\n<ul>\n<li>شرائح البندورة والخيار؛</li>\n<li>أوراق النعناع الطازج؛</li>\n<li>الزيتون؛</li>\n<li>كوب من الشاي الساخن.</li>\n</ul>\n<p>إنها فطور شعبيّ بلا تكلّف، يُتقاسم مع الأصدقاء أو يؤكل في الطريق إلى العمل. لكنها تليق أيضًا بكل أوقات النهار.</p>\n<h2>حشوات أخرى</h2>\n<p>حول الزعتر نشأت عائلة كاملة من المناقيش. ستجدون في قائمتنا:</p>\n<ul>\n<li><strong>بالجبنة</strong>: طبقة من الجبن الذائب الذهبي لمحبّي الطعم الغني.</li>\n<li><strong>مشكّلة جبنة وزعتر</strong>: نصفها زعتر ونصفها جبنة، أو الاثنان معًا. أفضل ما في العالمين.</li>\n<li><strong>حرّة</strong>: حشوة متبّلة بالفلفل الحار والبهارات، مع الجبنة أو بدونها.</li>\n<li><strong>كفتة</strong>: لحم مفروم متبّل لنسخة أكثر إشباعًا.</li>\n<li><strong>لحم بعجين</strong>: القريبة باللحم، محشوّة بخليط من اللحم المفروم والبندورة والبصل.</li>\n</ul>\n<h2>لفتة مشاركة</h2>\n<p>ما يجعل المنقوشة محبّبة إلى هذا الحدّ هو بساطتها. ثمنها في المتناول، وتحضيرها سريع، وهي تجمع الناس. في العائلات اللبنانية، من المألوف أن يُطلب كوم من المناقيش المتنوّعة لفطور عطلة نهاية الأسبوع، يأخذ منه كلٌّ من وسط المائدة.</p>\n<p>ويمكنكم فعل الشيء نفسه عندنا: مناقيشنا تُطلب بالقطعة أو بالدزينة، لفطور متأخّر مع الأصدقاء أو لقاء عائلي.</p>\n<h2>نصيحتنا</h2>\n<p>إن كنتم تكتشفون المنقوشة للمرة الأولى، ابدأوا بمنقوشة الزعتر البسيطة مع شاي بالنعناع أو قهوة لبنانية. ثم عودوا لتجربة المشكّلة جبنة وزعتر. غالبًا ما تصبح هي العادة.</p>",
+      "cover": "/images/products/manouche-zaatar.webp",
+      "publishedAt": "2026-10-09T09:00:00.000Z",
+      "metaTitle": "منقوشة الزعتر: تقليد الفطور اللبناني | الروشة",
+      "metaDescription": "كل ما تريدون معرفته عن المنقوشة اللبنانية بالزعتر: أصلها وطريقة أكلها وأنواعها. تذوّقوها في الروشة بسوسة.",
+      "relatedArticleIds": [
+        "art-v5mpyw2fUonZ0NiAxMQRl",
+        "art-TzpdzXjyxNLtECYzWC6JO",
+        "art-SDNMnauJunIt4X-hoG6yo",
+        "art-LjPwTS4eH67KuyJg5OSOY"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-mezze-fr",
+      "language": "FR",
+      "translationOf": null,
+      "idBlogPostCategory": "bpc-culture-fr",
+      "title": "L'art du mezzé : comment les Libanais partagent la table",
+      "slug": "art-du-mezze-partager-la-table",
+      "shortDescription": "Hommos, taboulé, kebbé, feuilles de vigne… Le mezzé est bien plus qu'une entrée : c'est une façon de partager. Nos clés pour le composer.",
+      "description": "<p>Au Liban, on ne commande pas vraiment « une entrée ». On commande des mezzés : une ribambelle de petites assiettes posées au milieu de la table, dans lesquelles chacun pioche à son rythme. Plus qu'un menu, c'est une manière d'être ensemble.</p>\n<h2>Le mezzé, une table qui se remplit</h2>\n<p>Le principe est simple : plutôt qu'une assiette par personne, on partage plusieurs plats froids et chauds, servis presque en même temps. Les assiettes arrivent, se croisent, se passent de main en main. On goûte un peu de tout, on revient vers ce que l'on préfère, on commente. Le repas s'étire, la conversation aussi.</p>\n<blockquote>Un mezzé réussi, c'est une table où l'on ne voit plus la nappe.</blockquote>\n<h2>Les incontournables froids</h2>\n<ul>\n<li><strong>Hommos</strong> : la purée de pois chiches au tahini, lisse et citronnée, arrosée d'huile d'olive.</li>\n<li><strong>Taboulé</strong> : au Liban, c'est avant tout une salade de persil finement ciselé, avec tomate, oignon, menthe, un peu de boulgour, du citron et de l'huile d'olive.</li>\n<li><strong>Fattouche</strong> : une salade croquante de légumes frais, relevée de sumac et parsemée de morceaux de pain grillé.</li>\n<li><strong>Feuilles de vigne (warak enab)</strong> : roulées à la main autour d'une farce de riz parfumée, servies fraîches au citron.</li>\n</ul>\n<h2>Les incontournables chauds</h2>\n<ul>\n<li><strong>Kebbé frite</strong> : une coque de boulgour et de viande, farcie de viande hachée et d'oignon, croustillante à l'extérieur.</li>\n<li><strong>Rkakat</strong> : de fins rouleaux de pâte dorés, garnis de fromage ou de viande.</li>\n<li><strong>Batata harra</strong> : des dés de pomme de terre sautés à l'ail, à la coriandre et au piment.</li>\n<li><strong>Soupe de lentilles</strong> : douce et réconfortante, avec un trait de citron.</li>\n</ul>\n<h2>Les règles non écrites</h2>\n<h3>Le pain sert de couverts</h3>\n<p>Le pain libanais, fin et souple, accompagne tout. On en déchire un morceau pour attraper une cuillerée de hommos, envelopper une bouchée de salade ou saucer la dernière goutte d'huile. Il ne doit jamais manquer.</p>\n<h3>On commande pour la table, pas pour soi</h3>\n<p>Personne ne « choisit son plat ». On compose ensemble une sélection équilibrée : quelques purées, une ou deux salades, des bouchées chaudes. Et si une assiette se vide trop vite, on en recommande une.</p>\n<h3>On prend son temps</h3>\n<p>Le mezzé n'est pas une course. Il peut précéder des grillades, ou suffire à lui seul pour un repas complet. Il n'y a pas de bonne ou de mauvaise façon, seulement le plaisir de rester à table.</p>\n<h2>Composer son mezzé chez Al Raouche</h2>\n<p>Pour deux personnes, nous vous suggérons un hommos, un taboulé ou un fattouche, et une portion de kebbé ou de rkakat. Pour un groupe, ajoutez des feuilles de vigne, une batata harra et une salade mechouia, puis enchaînez avec un plateau de grillades à partager.</p>\n<h2>Une tradition qui parle à Sousse</h2>\n<p>Cette façon de manger ne surprendra pas les Tunisiens. Ici aussi, la table se partage, les salades se multiplient et le pain fait partie de chaque bouchée. Le mezzé libanais n'est finalement qu'un autre accent d'une même langue méditerranéenne : celle de la générosité.</p>",
+      "cover": "/images/categories/entrees-mezze-libanais.webp",
+      "publishedAt": "2026-11-06T10:00:00.000Z",
+      "metaTitle": "L'art du mezzé libanais : partager la table | Al Raouche Sousse",
+      "metaDescription": "Découvrez le mezzé libanais : ses classiques froids et chauds, ses règles de partage et nos idées pour le composer chez Al Raouche, à Sousse.",
+      "relatedArticleIds": [
+        "art-Mi8bSYZ4WoaVPWbtKcjod",
+        "art-YAKSVN-GKOQil4gafUUxL",
+        "art-Wjcjc1j7_c6zymqY3KcuQ",
+        "art-fM6R2KTku_tIE9y_YGv80"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-mezze-en",
+      "language": "EN",
+      "translationOf": "bp-mezze-fr",
+      "idBlogPostCategory": "bpc-culture-en",
+      "title": "The art of mezze: how the Lebanese share a table",
+      "slug": "art-of-mezze-sharing-the-table",
+      "shortDescription": "Hummus, tabbouleh, kibbeh, vine leaves… Mezze is much more than a starter: it is a way of sharing. Our keys to putting one together.",
+      "description": "<p>In Lebanon, you don't really order \"a starter\". You order mezze: a parade of small plates set in the middle of the table, from which everyone helps themselves at their own pace. More than a menu, it is a way of being together.</p>\n<h2>Mezze: a table that fills up</h2>\n<p>The idea is simple: instead of one plate per person, you share several cold and hot dishes served almost at the same time. Plates arrive, cross paths and pass from hand to hand. You taste a little of everything, go back to your favourites and talk about them. The meal stretches out, and so does the conversation.</p>\n<blockquote>A successful mezze is a table where you can no longer see the tablecloth.</blockquote>\n<h2>The cold essentials</h2>\n<ul>\n<li><strong>Hummus</strong>: chickpea purée with tahini, smooth and lemony, drizzled with olive oil.</li>\n<li><strong>Tabbouleh</strong>: in Lebanon it is above all a parsley salad, finely chopped, with tomato, onion, mint, a little bulgur, lemon and olive oil.</li>\n<li><strong>Fattoush</strong>: a crunchy salad of fresh vegetables, brightened with sumac and scattered with toasted bread.</li>\n<li><strong>Vine leaves (warak enab)</strong>: hand-rolled around a fragrant rice filling and served cool with lemon.</li>\n</ul>\n<h2>The hot essentials</h2>\n<ul>\n<li><strong>Fried kibbeh</strong>: a shell of bulgur and meat, stuffed with minced meat and onion, crisp on the outside.</li>\n<li><strong>Rkakat</strong>: thin golden pastry rolls filled with cheese or meat.</li>\n<li><strong>Batata harra</strong>: diced potatoes sautéed with garlic, coriander and chilli.</li>\n<li><strong>Lentil soup</strong>: gentle and comforting, with a squeeze of lemon.</li>\n</ul>\n<h2>The unwritten rules</h2>\n<h3>Bread is your cutlery</h3>\n<p>Thin, soft Lebanese bread goes with everything. Tear off a piece to scoop up hummus, wrap a bite of salad or mop up the last drop of oil. It should never run out.</p>\n<h3>Order for the table, not for yourself</h3>\n<p>Nobody \"picks their dish\". Together you put together a balanced spread: a few dips, one or two salads, some hot bites. And if a plate empties too quickly, you simply order another.</p>\n<h3>Take your time</h3>\n<p>Mezze is not a race. It can come before grilled meats, or be a full meal on its own. There is no right or wrong way, only the pleasure of lingering at the table.</p>\n<h2>Building your mezze at Al Raouche</h2>\n<p>For two, we suggest a hummus, a tabbouleh or fattoush, and a portion of kibbeh or rkakat. For a group, add vine leaves, batata harra and a mechouia salad, then follow with a grill platter to share.</p>\n<h2>A tradition that speaks to Sousse</h2>\n<p>This way of eating will not surprise anyone in Tunisia. Here too the table is shared, salads multiply and bread is part of every bite. Lebanese mezze is, in the end, just another accent of the same Mediterranean language: the language of generosity.</p>",
+      "cover": "/images/categories/entrees-mezze-libanais.webp",
+      "publishedAt": "2026-11-06T10:00:00.000Z",
+      "metaTitle": "The art of Lebanese mezze: sharing the table | Al Raouche Sousse",
+      "metaDescription": "Discover Lebanese mezze: the cold and hot classics, the unwritten rules of sharing and our ideas for building one at Al Raouche in Sousse.",
+      "relatedArticleIds": [
+        "art-Mi8bSYZ4WoaVPWbtKcjod",
+        "art-YAKSVN-GKOQil4gafUUxL",
+        "art-Wjcjc1j7_c6zymqY3KcuQ",
+        "art-fM6R2KTku_tIE9y_YGv80"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-mezze-ar",
+      "language": "AR",
+      "translationOf": "bp-mezze-fr",
+      "idBlogPostCategory": "bpc-culture-ar",
+      "title": "فنّ المازة: كيف يتقاسم اللبنانيون المائدة",
+      "slug": "fann-al-maza-wa-al-mushaaraka",
+      "shortDescription": "حمص، تبولة، كبة، ورق عنب… المازة أكثر من مقبّلات: إنها طريقة للمشاركة. إليكم مفاتيح تأليفها.",
+      "description": "<p>في لبنان، لا يُطلب «طبق مقبّلات» واحد. بل تُطلب المازة: سلسلة من الصحون الصغيرة توضع في وسط المائدة، يأخذ منها كلٌّ على مهله. إنها أكثر من قائمة طعام، إنها طريقة للاجتماع.</p>\n<h2>المازة: مائدة تمتلئ</h2>\n<p>الفكرة بسيطة: بدل صحن لكل شخص، يتقاسم الجميع عدة أطباق باردة وساخنة تُقدَّم في وقت واحد تقريبًا. تصل الصحون وتتقاطع وتنتقل من يد إلى يد. نتذوّق قليلًا من كل شيء، ونعود إلى ما نفضّله، ونتحدّث عنه. فتطول الجلسة ويطول معها الحديث.</p>\n<blockquote>المازة الناجحة هي مائدة لا يعود يظهر فيها غطاء الطاولة.</blockquote>\n<h2>الأطباق الباردة التي لا غنى عنها</h2>\n<ul>\n<li><strong>حمص</strong>: هريس الحمص بالطحينة، ناعم وبنكهة الليمون، يُسقى بزيت الزيتون.</li>\n<li><strong>تبولة</strong>: في لبنان هي قبل كل شيء سلطة بقدونس مفروم ناعمًا، مع البندورة والبصل والنعناع وقليل من البرغل والليمون وزيت الزيتون.</li>\n<li><strong>فتوش</strong>: سلطة مقرمشة من الخضار الطازجة، منكّهة بالسمّاق ومزيّنة بقطع الخبز المحمّص.</li>\n<li><strong>ورق عنب</strong>: يُلفّ باليد حول حشوة أرز عطرة، ويُقدَّم باردًا مع الليمون.</li>\n</ul>\n<h2>الأطباق الساخنة التي لا غنى عنها</h2>\n<ul>\n<li><strong>كبة مقلية</strong>: قشرة من البرغل واللحم محشوّة باللحم المفروم والبصل، مقرمشة من الخارج.</li>\n<li><strong>رقاقات</strong>: لفائف عجين رقيقة ذهبية، محشوّة بالجبنة أو باللحم.</li>\n<li><strong>بطاطا حرّة</strong>: مكعبات بطاطا مقلية مع الثوم والكزبرة والفلفل الحار.</li>\n<li><strong>شوربة عدس</strong>: لطيفة ودافئة، مع رشّة ليمون.</li>\n</ul>\n<h2>القواعد غير المكتوبة</h2>\n<h3>الخبز هو أدوات الطعام</h3>\n<p>الخبز اللبناني الرقيق الطريّ يرافق كل شيء. نقطع منه قطعة لنغرف بها الحمص، أو نلفّ بها لقمة سلطة، أو نمسح بها آخر قطرة زيت. ولا يجوز أن ينفد أبدًا.</p>\n<h3>نطلب للمائدة لا لأنفسنا</h3>\n<p>لا أحد «يختار طبقه». نؤلّف معًا تشكيلة متوازنة: بعض المغموسات، وسلطة أو اثنتان، وبعض اللقيمات الساخنة. وإن فرغ صحن بسرعة، نطلب غيره.</p>\n<h3>نأخذ وقتنا</h3>\n<p>المازة ليست سباقًا. يمكن أن تسبق المشاوي، أو أن تكون وجبة كاملة بحدّ ذاتها. لا توجد طريقة صحيحة وأخرى خاطئة، بل متعة البقاء حول المائدة فقط.</p>\n<h2>كيف تؤلّفون مازتكم في الروشة</h2>\n<p>لشخصين، نقترح صحن حمص، وتبولة أو فتوش، وحصة من الكبة أو الرقاقات. ولمجموعة، أضيفوا ورق العنب والبطاطا الحرّة والسلطة المشوية، ثم أكملوا بصينية مشاوي للمشاركة.</p>\n<h2>تقليد قريب من سوسة</h2>\n<p>طريقة الأكل هذه لن تفاجئ التونسيين. فهنا أيضًا تُتقاسم المائدة، وتتعدّد السلطات، ويكون الخبز جزءًا من كل لقمة. المازة اللبنانية في النهاية ليست سوى لهجة أخرى للغة متوسطية واحدة: لغة الكرم.</p>",
+      "cover": "/images/categories/entrees-mezze-libanais.webp",
+      "publishedAt": "2026-11-06T10:00:00.000Z",
+      "metaTitle": "فنّ المازة اللبنانية: مشاركة المائدة | الروشة سوسة",
+      "metaDescription": "اكتشفوا المازة اللبنانية: أطباقها الباردة والساخنة، وقواعد المشاركة، وأفكارنا لتأليفها في مطعم الروشة بسوسة.",
+      "relatedArticleIds": [
+        "art-Mi8bSYZ4WoaVPWbtKcjod",
+        "art-YAKSVN-GKOQil4gafUUxL",
+        "art-Wjcjc1j7_c6zymqY3KcuQ",
+        "art-fM6R2KTku_tIE9y_YGv80"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-raouche-fr",
+      "language": "FR",
+      "translationOf": null,
+      "idBlogPostCategory": "bpc-culture-fr",
+      "title": "De Raouché à Sousse : l'histoire de notre nom",
+      "slug": "de-raouche-a-sousse-histoire-de-notre-nom",
+      "shortDescription": "Pourquoi « Al Raouche » ? Des rochers de la corniche de Beyrouth aux rivages de Sousse, le récit d'un nom qui relie deux bords de la Méditerranée.",
+      "description": "<p>On nous pose souvent la question : pourquoi « Al Raouche » ? Pour qui connaît Beyrouth, le nom évoque immédiatement une image. Pour les autres, voici l'histoire d'un lieu, et de la raison pour laquelle il nous a semblé naturel de l'emmener jusqu'à Sousse.</p>\n<h2>Raouché, la corniche de Beyrouth</h2>\n<p>Raouché est un quartier de l'ouest de Beyrouth, posé au bord de la Méditerranée. Il est célèbre pour ses deux grands rochers qui se dressent dans la mer, à quelques dizaines de mètres de la falaise : la <strong>Grotte aux Pigeons</strong>, ou <em>Sakhret el-Raouché</em>. Sculptés par les vagues, percés d'une arche naturelle, ils sont devenus l'un des symboles les plus photographiés du Liban.</p>\n<p>Tout autour, la corniche longe la mer. On y vient pour marcher, courir, pêcher, s'asseoir sur un muret face au coucher du soleil, ou simplement regarder les rochers changer de couleur au fil de la journée.</p>\n<h2>Un lieu de promenade… et de gourmandise</h2>\n<p>La corniche, c'est aussi une ambiance. Les familles s'y promènent le soir, les amis s'y retrouvent, et l'on y grignote volontiers en marchant : un sandwich, une galette, un café, des graines grillées. Les cafés et les restaurants avec vue sur les rochers accueillent ceux qui veulent prolonger le moment autour de quelques mezzés.</p>\n<blockquote>Raouché, c'est la mer, le vent salé, et une table jamais très loin.</blockquote>\n<h2>De la Méditerranée à la Méditerranée</h2>\n<p>Sousse, elle aussi, vit face à la mer. Sa corniche, ses plages, ses soirées d'été où l'on sort marcher au frais rappellent étrangement l'atmosphère du front de mer beyrouthin. Les deux villes partagent le même horizon bleu, le même goût pour l'huile d'olive, les herbes et le pain, et la même habitude de manger en bonne compagnie.</p>\n<p>Donner ce nom au restaurant, c'était une façon de relier ces deux rivages. De dire qu'entre le Liban et la Tunisie, il n'y a finalement qu'une mer, et beaucoup de choses en commun.</p>\n<h2>Ce que le nom représente pour nous</h2>\n<p>Plus qu'une référence géographique, Al Raouche résume ce que nous voulons offrir :</p>\n<ul>\n<li><strong>Une cuisine libanaise sincère</strong> : hommos, man'ouchés, shawarma, grillades, préparés selon les recettes classiques.</li>\n<li><strong>Une ambiance détendue</strong>, comme une soirée sur la corniche, où l'on vient seul, à deux ou en famille.</li>\n<li><strong>Le goût du partage</strong>, celui des plateaux que l'on pose au milieu de la table.</li>\n<li><strong>Une porte vers le Liban</strong> pour ceux qui le connaissent déjà, et pour ceux qui le découvrent.</li>\n</ul>\n<h2>Le Sandwich Raoucha, un clin d'œil</h2>\n<p>Sur notre carte, deux spécialités portent le nom de la maison : le <strong>Sandwich Raoucha</strong> et le <strong>Plateau Familial Spécial Roucha</strong>. Une manière de signer notre cuisine, et de rappeler à chaque commande d'où vient l'inspiration.</p>\n<h2>Venez voir par vous-même</h2>\n<p>Nous ne pouvons pas vous offrir la vue sur la Grotte aux Pigeons. Mais nous pouvons vous offrir un peu de son esprit : le parfum du pain chaud, des grillades et du za'atar, à deux pas de la Méditerranée, rue des Palmiers à Sousse. Bienvenue chez Al Raouche.</p>",
+      "cover": "/images/products/sandwich-raoucha.webp",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "metaTitle": "De Raouché à Sousse : pourquoi Al Raouche ? | Restaurant libanais",
+      "metaDescription": "Raouché, la corniche de Beyrouth et sa Grotte aux Pigeons, a inspiré le nom de notre restaurant libanais à Sousse. Découvrez pourquoi.",
+      "relatedArticleIds": [
+        "art-Rih8UXbgKqInsf-ePwwb-",
+        "art-n8XqJXvsF6uFqg5_-9fxn",
+        "art-4hndVZYjK_nKbDdkVAO-J"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-raouche-en",
+      "language": "EN",
+      "translationOf": "bp-raouche-fr",
+      "idBlogPostCategory": "bpc-culture-en",
+      "title": "From Raouché to Sousse: the story behind our name",
+      "slug": "from-raouche-to-sousse-our-name",
+      "shortDescription": "Why \"Al Raouche\"? From the rocks of Beirut's seafront to the shores of Sousse, the story of a name that links two sides of the Mediterranean.",
+      "description": "<p>People often ask us: why \"Al Raouche\"? For anyone who knows Beirut, the name instantly brings an image to mind. For everyone else, here is the story of a place, and why it felt natural to bring it all the way to Sousse.</p>\n<h2>Raouché, Beirut's seafront</h2>\n<p>Raouché is a neighbourhood in west Beirut, set right on the Mediterranean. It is famous for two great rocks rising out of the sea a short distance from the cliffs: the <strong>Pigeon Rocks</strong>, or <em>Sakhret el-Raouché</em>. Carved by the waves and pierced by a natural arch, they have become one of the most photographed symbols of Lebanon.</p>\n<p>All around, the corniche runs along the sea. People come to walk, jog, fish, sit on the low wall facing the sunset, or simply watch the rocks change colour through the day.</p>\n<h2>A place for strolling… and snacking</h2>\n<p>The corniche is also a mood. Families stroll there in the evening, friends meet up, and people happily snack as they walk: a sandwich, a flatbread, a coffee, some roasted seeds. Cafés and restaurants overlooking the rocks welcome those who want to make the moment last over a few mezze.</p>\n<blockquote>Raouché means the sea, the salty breeze, and a table never far away.</blockquote>\n<h2>From one Mediterranean shore to another</h2>\n<p>Sousse, too, lives facing the sea. Its corniche, its beaches and its summer evenings when everyone heads out for a cool walk are strikingly reminiscent of Beirut's waterfront. The two cities share the same blue horizon, the same love of olive oil, herbs and bread, and the same habit of eating in good company.</p>\n<p>Giving the restaurant this name was a way of linking these two shores. Of saying that between Lebanon and Tunisia there is, in the end, just one sea, and a great deal in common.</p>\n<h2>What the name means to us</h2>\n<p>More than a place name, Al Raouche sums up what we want to offer:</p>\n<ul>\n<li><strong>Honest Lebanese food</strong>: hummus, man'ouché, shawarma and grills, made to classic recipes.</li>\n<li><strong>A relaxed atmosphere</strong>, like an evening on the corniche, whether you come alone, as a couple or with family.</li>\n<li><strong>A love of sharing</strong>, the kind that comes with platters placed in the middle of the table.</li>\n<li><strong>A doorway to Lebanon</strong> for those who already know it and those discovering it.</li>\n</ul>\n<h2>The Raoucha Sandwich, a nod to the name</h2>\n<p>On our menu, two specialities carry the house name: the <strong>Raoucha Sandwich</strong> and the <strong>Roucha Special Family Platter</strong>. A way of signing our cooking, and of recalling with every order where the inspiration comes from.</p>\n<h2>Come and see for yourself</h2>\n<p>We can't offer you a view of the Pigeon Rocks. But we can offer a little of their spirit: the scent of warm bread, grilled meat and za'atar, a stone's throw from the Mediterranean, on Rue des Palmiers in Sousse. Welcome to Al Raouche.</p>",
+      "cover": "/images/products/sandwich-raoucha.webp",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "metaTitle": "From Raouché to Sousse: why Al Raouche? | Lebanese restaurant",
+      "metaDescription": "Raouché, Beirut's seafront and its Pigeon Rocks, inspired the name of our Lebanese restaurant in Sousse. Find out why.",
+      "relatedArticleIds": [
+        "art-Rih8UXbgKqInsf-ePwwb-",
+        "art-n8XqJXvsF6uFqg5_-9fxn",
+        "art-4hndVZYjK_nKbDdkVAO-J"
+      ],
+      "readingMinutes": 4
+    },
+    {
+      "id": "bp-raouche-ar",
+      "language": "AR",
+      "translationOf": "bp-raouche-fr",
+      "idBlogPostCategory": "bpc-culture-ar",
+      "title": "من الروشة إلى سوسة: حكاية اسمنا",
+      "slug": "min-al-raouche-ila-sousse-hikayat-ismina",
+      "shortDescription": "لماذا «الروشة»؟ من صخرة كورنيش بيروت إلى شواطئ سوسة، حكاية اسم يصل بين ضفّتين من المتوسط.",
+      "description": "<p>كثيرًا ما يُطرح علينا السؤال: لماذا «الروشة»؟ من يعرف بيروت تخطر له صورة على الفور. أما للآخرين، فهذه حكاية مكان، والسبب الذي جعل حمله إلى سوسة أمرًا طبيعيًا.</p>\n<h2>الروشة، كورنيش بيروت</h2>\n<p>الروشة حيّ في غرب بيروت يطلّ مباشرة على البحر المتوسط. يشتهر بصخرتيه الكبيرتين اللتين ترتفعان من البحر على مسافة قصيرة من الجرف: <strong>صخرة الروشة</strong>، أو «صخرة الحمام» كما يسمّيها البعض. نحتتهما الأمواج وشقّت في إحداهما قوسًا طبيعيًا، فصارتا من أكثر رموز لبنان تصويرًا.</p>\n<p>ومن حولهما يمتدّ الكورنيش بمحاذاة البحر. يأتيه الناس للمشي والركض وصيد السمك، أو للجلوس على السور في مواجهة الغروب، أو لمجرد مشاهدة الصخرة وهي تغيّر لونها مع ساعات النهار.</p>\n<h2>مكان للنزهة… وللذّة الطعام</h2>\n<p>الكورنيش أيضًا أجواء. تتنزّه فيه العائلات مساءً، ويلتقي فيه الأصدقاء، ويحلو فيه الأكل أثناء المشي: سندويش، منقوشة، قهوة، أو بزورات محمّصة. أما المقاهي والمطاعم المطلّة على الصخرة فتستقبل من يريد إطالة اللحظة حول بعض أطباق المازة.</p>\n<blockquote>الروشة تعني البحر، والنسيم المالح، ومائدة ليست بعيدة أبدًا.</blockquote>\n<h2>من ضفّة متوسطية إلى أخرى</h2>\n<p>سوسة أيضًا تعيش في مواجهة البحر. كورنيشها وشواطئها وأمسياتها الصيفية التي يخرج فيها الجميع للتنزّه في النسيم تذكّر بشكل لافت بواجهة بيروت البحرية. المدينتان تتقاسمان الأفق الأزرق نفسه، وحبّ زيت الزيتون والأعشاب والخبز نفسه، وعادة الأكل في صحبة طيبة نفسها.</p>\n<p>تسمية المطعم بهذا الاسم كانت طريقة لوصل هاتين الضفّتين، وللقول إن بين لبنان وتونس بحرًا واحدًا في النهاية، وأشياء كثيرة مشتركة.</p>\n<h2>ماذا يعني الاسم لنا</h2>\n<p>أكثر من مجرّد إشارة جغرافية، يختصر اسم الروشة ما نريد أن نقدّمه:</p>\n<ul>\n<li><strong>مطبخ لبناني صادق</strong>: حمص، مناقيش، شاورما ومشاوي، محضّرة وفق الوصفات الكلاسيكية.</li>\n<li><strong>أجواء مريحة</strong> كأمسية على الكورنيش، سواء جئتم وحدكم أو مع شريك أو مع العائلة.</li>\n<li><strong>حبّ المشاركة</strong>، كتلك الصواني التي توضع في وسط المائدة.</li>\n<li><strong>باب إلى لبنان</strong> لمن يعرفه ولمن يكتشفه للمرة الأولى.</li>\n</ul>\n<h2>سندويش الروشة، تحيّة للاسم</h2>\n<p>في قائمتنا طبقان يحملان اسم البيت: <strong>سندويش الروشة</strong> و<strong>الصينية العائلية الخاصة بالروشة</strong>. طريقة لنوقّع بها مطبخنا، ولنتذكّر مع كل طلب من أين يأتي الإلهام.</p>\n<h2>تعالوا وشاهدوا بأنفسكم</h2>\n<p>لا نستطيع أن نقدّم لكم إطلالة على صخرة الروشة، لكننا نستطيع أن نقدّم لكم شيئًا من روحها: رائحة الخبز الساخن والمشاوي والزعتر، على بعد خطوات من المتوسط، في نهج النخيل بسوسة. أهلًا وسهلًا بكم في الروشة.</p>",
+      "cover": "/images/products/sandwich-raoucha.webp",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "metaTitle": "من الروشة إلى سوسة: لماذا اسم الروشة؟ | مطعم لبناني",
+      "metaDescription": "صخرة الروشة وكورنيش بيروت ألهما اسم مطعمنا اللبناني في سوسة. اكتشفوا الحكاية.",
+      "relatedArticleIds": [
+        "art-Rih8UXbgKqInsf-ePwwb-",
+        "art-n8XqJXvsF6uFqg5_-9fxn",
+        "art-4hndVZYjK_nKbDdkVAO-J"
+      ],
+      "readingMinutes": 4
+    }
+  ]
+}

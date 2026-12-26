@@ -1,0 +1,192 @@
+"use client";
+
+import { Search, X } from "lucide-react";
+import Image from "next/image";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { TagBadge } from "@/components/ui/TagBadge";
+import { fill } from "@/i18n/format";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { MenuArticle, MenuCategory, TagSlug } from "@/lib/data/types";
+import { CartSummaryPanel, FloatingCartBar } from "./CartSummary";
+import { ProductCard } from "./ProductCard";
+
+const FILTERS: TagSlug[] = ["signature", "vegetarian", "spicy", "sharing"];
+
+/** Strip accents/case so "kebbe" finds "Kebbé" and "manouche" finds "Man'ouché". */
+const fold = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f\u064b-\u065f']/g, "")
+    .toLowerCase();
+
+export function MenuBrowser({
+  categories,
+  articles,
+  deliveryPrice,
+}: {
+  categories: MenuCategory[];
+  articles: MenuArticle[];
+  deliveryPrice: number;
+}) {
+  const { dict } = useI18n();
+  const t = dict.menu;
+  const [query, setQuery] = useState("");
+  const [tag, setTag] = useState<TagSlug | null>(null);
+  const [active, setActive] = useState(categories[0]?.slug);
+  const deferred = useDeferredValue(query);
+  const chipsRef = useRef<HTMLDivElement>(null);
+
+  const index = useMemo(
+    () =>
+      new Map(
+        articles.map((a) => [
+          a.id,
+          fold([a.name, ...Object.values(a.names), a.shortDescription, a.categoryName].join(" ")),
+        ]),
+      ),
+    [articles],
+  );
+
+  const sections = useMemo(() => {
+    const q = fold(deferred.trim());
+    return categories
+      .map((c) => ({
+        category: c,
+        items: articles.filter(
+          (a) =>
+            a.categoryId === c.id &&
+            (!tag || a.tags.includes(tag)) &&
+            (!q || index.get(a.id)!.includes(q)),
+        ),
+      }))
+      .filter((s) => s.items.length > 0);
+  }, [categories, articles, deferred, tag, index]);
+
+  // Scroll-spy: highlight the chip of the section under the sticky bar.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-140px 0px -65% 0px" },
+    );
+    document.querySelectorAll("[data-menu-section]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [sections]);
+
+  // Keep the active chip visible in the horizontal strip.
+  useEffect(() => {
+    const chip = chipsRef.current?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
+    chip?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [active]);
+
+  const searching = deferred.trim().length > 0 || tag !== null;
+
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
+      <div className="min-w-0">
+        {/* sticky tools */}
+        <div className="sticky top-[calc(var(--header-h)+env(safe-area-inset-top))] z-30 -mx-[1.125rem] bg-paper/92 px-[1.125rem] pt-2 pb-3 backdrop-blur-xl sm:mx-0 sm:px-0">
+          <label className="relative block">
+            <span className="sr-only">{dict.common.actions.search}</span>
+            <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted" aria-hidden />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              className="input rounded-full ps-12 pe-12"
+              enterKeyHint="search"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="absolute end-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full hover:bg-sand"
+                aria-label={dict.common.actions.clear}
+              >
+                <X className="size-4" aria-hidden />
+              </button>
+            )}
+          </label>
+
+          <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto" role="group" aria-label={t.filters}>
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setTag(tag === f ? null : f)}
+                aria-pressed={tag === f}
+                className={`shrink-0 rounded-full p-0.5 transition ${tag === f ? "ring-2 ring-ink" : "opacity-85 hover:opacity-100"}`}
+              >
+                <TagBadge tag={f} label={dict.common.tags[f]} />
+              </button>
+            ))}
+          </div>
+
+          {!searching && (
+            <div ref={chipsRef} className="no-scrollbar mt-3 flex gap-2 overflow-x-auto" aria-label={t.categories}>
+              {categories.map((c) => (
+                <a
+                  key={c.id}
+                  href={`#${c.slug}`}
+                  data-chip={c.slug}
+                  aria-current={active === c.slug ? "true" : undefined}
+                  className={`flex shrink-0 items-center gap-2 rounded-full py-1 ps-1 pe-3.5 text-sm font-bold transition-colors ${
+                    active === c.slug ? "bg-ink text-cream" : "bg-white text-ink-soft shadow-soft hover:text-ink"
+                  }`}
+                >
+                  {c.image && (
+                    <Image src={c.image} alt="" width={64} height={64} className="size-7 rounded-full object-cover" />
+                  )}
+                  {c.name}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {sections.length === 0 && (
+          <p className="py-20 text-center text-ink-muted">{fill(t.noResults, { query: deferred || (tag ? dict.common.tags[tag] : "") })}</p>
+        )}
+
+        {sections.map(({ category, items }, si) => (
+          <section key={category.id} id={category.slug} data-menu-section className="scroll-mt-[calc(var(--header-h)+9.5rem)] pt-8">
+            <header className="mb-4 flex items-end gap-4">
+              {category.image && (
+                <Image
+                  src={category.image}
+                  alt=""
+                  width={160}
+                  height={200}
+                  className="hidden h-20 w-16 rounded-t-full rounded-b-xl object-cover shadow-soft sm:block"
+                />
+              )}
+              <div>
+                <h2 className="heading-md">{category.name}</h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {category.shortDescription} · {fill(t.dishes, { count: items.length })}
+                </p>
+              </div>
+            </header>
+            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {items.map((a, i) => (
+                <li key={a.id}>
+                  <ProductCard article={a} priority={si === 0 && i < 4} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <aside className="hidden lg:block">
+        <div className="sticky top-[calc(var(--header-h)+1rem)]">
+          <CartSummaryPanel deliveryPrice={deliveryPrice} />
+        </div>
+      </aside>
+      <FloatingCartBar />
+    </div>
+  );
+}

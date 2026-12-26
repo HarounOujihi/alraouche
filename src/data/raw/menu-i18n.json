@@ -1,0 +1,1927 @@
+{
+  "categories": {
+    "cat-1796507085301-u8fzcneua": {
+      "FR": {
+        "designation": "Les Entrées",
+        "shortDescription": "Mezzés chauds et froids à partager",
+        "description": "Houmous, taboulé, fattouche, kebbé et rkakat : nos mezzés libanais à partager pour bien commencer le repas."
+      },
+      "EN": {
+        "designation": "Starters",
+        "shortDescription": "Hot and cold mezze to share",
+        "description": "Hummus, tabbouleh, fattoush, kibbeh and rakakat: our Lebanese mezze, made for sharing at the start of your meal."
+      },
+      "AR": {
+        "designation": "المقبلات",
+        "shortDescription": "مقبلات باردة وساخنة للمشاركة",
+        "description": "حمص وتبولة وفتوش وكبة ورقاقات: مازة لبنانية للمشاركة في بداية الوجبة."
+      }
+    },
+    "cat-1796507120549-cwjnm78vx": {
+      "FR": {
+        "designation": "Man'ouché",
+        "shortDescription": "Galettes libanaises sorties du four",
+        "description": "Pâte moelleuse cuite au four et garnie de zaatar, fromage, kafta ou piment : le goût des matins de Beyrouth."
+      },
+      "EN": {
+        "designation": "Man'oushe",
+        "shortDescription": "Lebanese flatbreads fresh from the oven",
+        "description": "Soft dough baked in the oven and topped with zaatar, cheese, kafta or chili: the taste of a Beirut morning."
+      },
+      "AR": {
+        "designation": "مناقيش",
+        "shortDescription": "مناقيش لبنانية طازجة من الفرن",
+        "description": "عجينة طرية مخبوزة بالفرن ومغطّاة بالزعتر أو الجبنة أو الكفتة أو الفلفل الحار: طعم صباحات بيروت."
+      }
+    },
+    "cat-1796507122925-7fcty2e1o": {
+      "FR": {
+        "designation": "Arayes",
+        "shortDescription": "Pain libanais farci et grillé",
+        "description": "Pain libanais farci de kafta ou de viande, grillé jusqu'à être croustillant dehors et juteux dedans."
+      },
+      "EN": {
+        "designation": "Arayes",
+        "shortDescription": "Stuffed and grilled Lebanese bread",
+        "description": "Lebanese bread stuffed with kafta or meat, grilled until crisp outside and juicy inside."
+      },
+      "AR": {
+        "designation": "عرايس",
+        "shortDescription": "خبز لبناني محشو ومشوي",
+        "description": "خبز لبناني محشو بالكفتة أو اللحمة، مشوي حتى يصبح مقرمشًا من الخارج وطريًا من الداخل."
+      }
+    },
+    "cat-1796507125393-ig98chs64": {
+      "FR": {
+        "designation": "Machaoui Sandwichs",
+        "shortDescription": "Grillades roulées dans du pain libanais",
+        "description": "Kafta, shish taouk, viande ou foie grillés à la flamme, roulés dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Grilled Sandwiches (Mashawi)",
+        "shortDescription": "Grills wrapped in Lebanese bread",
+        "description": "Flame-grilled kafta, shish taouk, meat or liver, wrapped in warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويشات مشاوي",
+        "shortDescription": "مشاوي ملفوفة بالخبز اللبناني",
+        "description": "كفتة وشيش طاووق ولحمة وسودا مشوية على اللهب، ملفوفة بخبز لبناني ساخن."
+      }
+    },
+    "cat-1796507127790-zksjmohbb": {
+      "FR": {
+        "designation": "Plats Grillades",
+        "shortDescription": "Grillades libanaises et plateaux à partager",
+        "description": "Brochettes, kafta, shish taouk et plateaux généreux avec leurs accompagnements libanais, à savourer seul ou en famille."
+      },
+      "EN": {
+        "designation": "Grill Platters",
+        "shortDescription": "Lebanese grills and sharing platters",
+        "description": "Skewers, kafta, shish taouk and generous platters with Lebanese sides, to enjoy alone or with the whole family."
+      },
+      "AR": {
+        "designation": "أطباق المشاوي",
+        "shortDescription": "مشاوي لبنانية وصواني للمشاركة",
+        "description": "أسياخ وكفتة وشيش طاووق وصوانٍ سخية مع المرافقات اللبنانية، للاستمتاع بها وحدك أو مع العائلة."
+      }
+    },
+    "cat-1796507130939-57x5rdqdu": {
+      "FR": {
+        "designation": "Sandwichs",
+        "shortDescription": "Shawarma, falafel et classiques de rue",
+        "description": "Les grands classiques de la street food libanaise : shawarma poulet ou viande, falafel et batata, roulés dans un pain libanais."
+      },
+      "EN": {
+        "designation": "Sandwiches",
+        "shortDescription": "Shawarma, falafel and street classics",
+        "description": "The great classics of Lebanese street food: chicken or meat shawarma, falafel and fries, rolled in Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويشات",
+        "shortDescription": "شاورما وفلافل وكلاسيكيات الشارع",
+        "description": "كلاسيكيات أكل الشارع اللبناني: شاورما دجاج أو لحمة، فلافل وبطاطا، ملفوفة بخبز لبناني."
+      }
+    },
+    "cat-1796507135511-gy955gkd6": {
+      "FR": {
+        "designation": "Pizzas",
+        "shortDescription": "Pizzas classiques et saveurs libanaises",
+        "description": "Des pizzas généreuses, des grandes classiques aux créations shawarma et taouk, cuites jusqu'à être dorées."
+      },
+      "EN": {
+        "designation": "Pizzas",
+        "shortDescription": "Classic pizzas with Lebanese flavors",
+        "description": "Generous pizzas, from the timeless classics to shawarma and taouk creations, baked until golden."
+      },
+      "AR": {
+        "designation": "بيتزا",
+        "shortDescription": "بيتزا كلاسيكية بنكهات لبنانية",
+        "description": "بيتزا سخية، من الأنواع الكلاسيكية إلى إبداعات الشاورما والطاووق، مخبوزة حتى تصبح ذهبية."
+      }
+    },
+    "cat-1796507137711-c1du3h1h7": {
+      "FR": {
+        "designation": "Plats",
+        "shortDescription": "Assiettes complètes et accompagnements",
+        "description": "Shawarma, falafel et foie servis en assiette, plat de mamie réconfortant et riz libanais pour accompagner le tout."
+      },
+      "EN": {
+        "designation": "Plates",
+        "shortDescription": "Hearty plates and sides",
+        "description": "Shawarma, falafel and liver served as plates, a comforting grandma's dish and Lebanese rice to go with it all."
+      },
+      "AR": {
+        "designation": "أطباق",
+        "shortDescription": "أطباق كاملة ومرافقات",
+        "description": "شاورما وفلافل وسودا تُقدَّم في أطباق، وصحن ستّي الدافئ، وأرز لبناني يرافق كل شيء."
+      }
+    },
+    "cat-1796507140306-1muig6a0o": {
+      "FR": {
+        "designation": "À la pièce",
+        "shortDescription": "Petites pièces à composer",
+        "description": "Fromage, zaatar, lahmé b'ajine ou pizza : prenez une pièce ou composez une douzaine à votre goût."
+      },
+      "EN": {
+        "designation": "By the Piece",
+        "shortDescription": "Small bites, your way",
+        "description": "Cheese, zaatar, lahm bi ajeen or pizza: grab a single piece or build a dozen to your taste."
+      },
+      "AR": {
+        "designation": "بالقطعة",
+        "shortDescription": "قطع صغيرة على ذوقك",
+        "description": "جبنة أو زعتر أو لحم بعجين أو بيتزا: خذ قطعة واحدة أو اختر دزينة على ذوقك."
+      }
+    },
+    "cat-1796507142515-uv6dxz9ac": {
+      "FR": {
+        "designation": "Extras & Desserts",
+        "shortDescription": "Suppléments, viennoiseries et petits plus",
+        "description": "Sauce à l'ail, fromages, portions supplémentaires et viennoiseries pour compléter votre repas."
+      },
+      "EN": {
+        "designation": "Extras & Desserts",
+        "shortDescription": "Add-ons, pastries and little extras",
+        "description": "Garlic sauce, cheeses, extra portions and pastries to round off your meal."
+      },
+      "AR": {
+        "designation": "إضافات وحلويات",
+        "shortDescription": "إضافات ومعجنات ولمسات صغيرة",
+        "description": "صلصة الثوم والأجبان والحصص الإضافية والمعجنات لإكمال وجبتك."
+      }
+    },
+    "cat-1796507145851-5n6azbn96": {
+      "FR": {
+        "designation": "Boissons chaudes",
+        "shortDescription": "Cafés, thés et douceurs chaudes",
+        "description": "Express, café libanais à la cardamome, thés aux amandes ou aux pignons et chocolat chaud."
+      },
+      "EN": {
+        "designation": "Hot Drinks",
+        "shortDescription": "Coffees, teas and warm treats",
+        "description": "Espresso, Lebanese coffee with cardamom, almond or pine nut tea, and hot chocolate."
+      },
+      "AR": {
+        "designation": "مشروبات ساخنة",
+        "shortDescription": "قهوة وشاي ومشروبات دافئة",
+        "description": "إسبريسو وقهوة لبنانية بالهيل وشاي باللوز أو بالصنوبر وشوكولاتة ساخنة."
+      }
+    },
+    "cat-1796507148728-w2m7ydpjj": {
+      "FR": {
+        "designation": "Boissons froides",
+        "shortDescription": "Jus, citronnades et boissons fraîches",
+        "description": "Jus de fruits, citronnade, mojito sans alcool, sodas et eaux pour se rafraîchir."
+      },
+      "EN": {
+        "designation": "Cold Drinks",
+        "shortDescription": "Juices, lemonades and chilled drinks",
+        "description": "Fruit juices, lemonade, alcohol-free mojito, sodas and water to cool you down."
+      },
+      "AR": {
+        "designation": "مشروبات باردة",
+        "shortDescription": "عصائر وليموناضة ومشروبات منعشة",
+        "description": "عصائر فواكه وعصير ليمون وموهيتو بدون كحول ومشروبات غازية ومياه للانتعاش."
+      }
+    },
+    "cat-1796507246226-4fqmv0s5d": {
+      "FR": {
+        "designation": "Dose",
+        "shortDescription": "Petits plus pour vos boissons",
+        "description": "Amandes, pignons, sirop ou lait concentré Nestlé : de quoi personnaliser votre thé ou votre café."
+      },
+      "EN": {
+        "designation": "Drink Add-ins",
+        "shortDescription": "Little extras for your drinks",
+        "description": "Almonds, pine nuts, syrup or Nestlé condensed milk to personalize your tea or coffee."
+      },
+      "AR": {
+        "designation": "إضافات المشروبات",
+        "shortDescription": "لمسات إضافية لمشروباتك",
+        "description": "لوز أو صنوبر أو سيروب أو حليب نستله المكثّف لتخصيص شايك أو قهوتك."
+      }
+    }
+  },
+  "articles": {
+    "art-wx3B59dW72qvWhv4KpXwm": {
+      "FR": {
+        "designation": "Batata Harra",
+        "shortDescription": "Pommes de terre épicées",
+        "description": "Cubes de pommes de terre dorés, sautés à l'ail, à la coriandre fraîche et au piment, avec un filet de citron."
+      },
+      "EN": {
+        "designation": "Batata Harra",
+        "shortDescription": "Spicy Lebanese potatoes",
+        "description": "Golden potato cubes tossed with garlic, fresh coriander and chili, finished with a squeeze of lemon."
+      },
+      "AR": {
+        "designation": "بطاطا حرّة",
+        "shortDescription": "بطاطا متبّلة على الطريقة اللبنانية",
+        "description": "مكعبات بطاطا ذهبية مقلّبة مع الثوم والكزبرة الطازجة والفلفل الحار، مع رشّة ليمون."
+      }
+    },
+    "art-YAKSVN-GKOQil4gafUUxL": {
+      "FR": {
+        "designation": "Fattouche",
+        "shortDescription": "Salade printanière croquante",
+        "description": "Laitue, tomate, concombre, radis et herbes fraîches, assaisonnés au sumac et à la mélasse de grenade, avec des éclats de pain grillé."
+      },
+      "EN": {
+        "designation": "Fattoush",
+        "shortDescription": "Crisp spring salad",
+        "description": "Lettuce, tomato, cucumber, radish and fresh herbs dressed with sumac and pomegranate molasses, topped with crunchy toasted bread."
+      },
+      "AR": {
+        "designation": "فتوش",
+        "shortDescription": "سلطة ربيعية مقرمشة",
+        "description": "خس وبندورة وخيار وفجل وأعشاب طازجة متبّلة بالسماق ودبس الرمان، مع قطع الخبز المحمّص المقرمشة."
+      }
+    },
+    "art-Wjcjc1j7_c6zymqY3KcuQ": {
+      "FR": {
+        "designation": "Feuilles de Vigne (Warak Enab)",
+        "shortDescription": "6 pièces",
+        "description": "Feuilles de vigne roulées à la main, farcies de riz, tomate et herbes, mijotées au citron et à l'huile d'olive."
+      },
+      "EN": {
+        "designation": "Stuffed Vine Leaves (Warak Enab)",
+        "shortDescription": "6 pieces",
+        "description": "Hand-rolled vine leaves filled with rice, tomato and herbs, gently simmered with lemon and olive oil."
+      },
+      "AR": {
+        "designation": "ورق عنب",
+        "shortDescription": "6 قطع",
+        "description": "ورق عنب ملفوف يدويًا ومحشو بالأرز والبندورة والأعشاب، مطهو على نار هادئة بالليمون وزيت الزيتون."
+      }
+    },
+    "art-fkfTIwe_6IpwDnniVpBis": {
+      "FR": {
+        "designation": "Frites de Pomme de Terre",
+        "shortDescription": "Frites dorées et croustillantes",
+        "description": "Des frites dorées à point, croustillantes dehors et fondantes dedans. Parfaites seules ou avec notre sauce à l'ail."
+      },
+      "EN": {
+        "designation": "French Fries",
+        "shortDescription": "Golden, crispy fries",
+        "description": "Fries cooked until golden: crisp outside, fluffy inside. Perfect on their own or dipped in our garlic sauce."
+      },
+      "AR": {
+        "designation": "بطاطا مقلية",
+        "shortDescription": "بطاطا مقلية ذهبية ومقرمشة",
+        "description": "أصابع بطاطا مقلية حتى الاحمرار، مقرمشة من الخارج وطرية من الداخل. لذيذة وحدها أو مع صلصة الثوم."
+      }
+    },
+    "art-Qj_QeyjX-VEgz5XctyiIW": {
+      "FR": {
+        "designation": "Hommos (Hummus)",
+        "shortDescription": "Purée de pois chiches crémeuse",
+        "description": "Pois chiches mixés avec tahini, citron et ail, servis avec un filet d'huile d'olive. Un classique libanais à partager avec du pain chaud."
+      },
+      "EN": {
+        "designation": "Hummus",
+        "shortDescription": "Creamy chickpea dip",
+        "description": "Chickpeas blended with tahini, lemon and garlic, finished with a drizzle of olive oil. A Lebanese classic to share with warm bread."
+      },
+      "AR": {
+        "designation": "حمص",
+        "shortDescription": "حمص بالطحينة كريمي",
+        "description": "حمص مهروس مع الطحينة والليمون والثوم، يُقدَّم مع رشّة زيت زيتون. طبق لبناني كلاسيكي يُشارَك مع الخبز الساخن."
+      }
+    },
+    "art-Mf7bdY1moF75oGVnwoED_": {
+      "FR": {
+        "designation": "Hommos Shawarma",
+        "shortDescription": "Houmous garni de shawarma",
+        "description": "Notre houmous crémeux surmonté de shawarma chaud, fraîchement tranché. Gourmand, généreux et parfait à partager."
+      },
+      "EN": {
+        "designation": "Hummus with Shawarma",
+        "shortDescription": "Hummus topped with shawarma",
+        "description": "Our creamy hummus crowned with warm, freshly sliced shawarma. Hearty, generous and made for sharing."
+      },
+      "AR": {
+        "designation": "حمص بالشاورما",
+        "shortDescription": "حمص مع شاورما ساخنة",
+        "description": "حمصنا الكريمي مغطّى بشرائح الشاورما الساخنة المقطّعة طازجة. طبق غني وسخي ومثالي للمشاركة."
+      }
+    },
+    "art-KRr6G5HIY4gLTHFY1ut5n": {
+      "FR": {
+        "designation": "Hommos Viande",
+        "shortDescription": "Houmous à la viande sautée",
+        "description": "Houmous onctueux garni de morceaux de viande tendres, sautés et parfumés aux épices libanaises."
+      },
+      "EN": {
+        "designation": "Hummus with Meat",
+        "shortDescription": "Hummus topped with sautéed meat",
+        "description": "Silky hummus topped with tender pieces of sautéed meat, seasoned with Lebanese spices."
+      },
+      "AR": {
+        "designation": "حمص باللحمة",
+        "shortDescription": "حمص مع لحمة مقلّبة",
+        "description": "حمص ناعم مغطّى بقطع لحم طرية مقلّبة ومتبّلة بالبهارات اللبنانية."
+      }
+    },
+    "art-fM6R2KTku_tIE9y_YGv80": {
+      "FR": {
+        "designation": "Kebbé Frit",
+        "shortDescription": "4 pièces",
+        "description": "Coques de boulgour et de viande hachée, farcies de viande épicée et d'oignons, frites jusqu'à être dorées et croustillantes."
+      },
+      "EN": {
+        "designation": "Fried Kibbeh",
+        "shortDescription": "4 pieces",
+        "description": "Bulgur and minced meat shells stuffed with spiced meat and onions, fried until golden and crisp."
+      },
+      "AR": {
+        "designation": "كبة مقلية",
+        "shortDescription": "4 قطع",
+        "description": "أقراص كبة من البرغل واللحم المفروم، محشوة باللحم المتبّل والبصل ومقلية حتى تصبح ذهبية ومقرمشة."
+      }
+    },
+    "art-QhUsyzxL5X9A1R-gLbhGg": {
+      "FR": {
+        "designation": "Rkakat Fromage",
+        "shortDescription": "Rouleaux au fromage – 4 pièces",
+        "description": "Fines feuilles de pâte roulées autour d'un fromage fondant, frites jusqu'à devenir dorées et croustillantes."
+      },
+      "EN": {
+        "designation": "Cheese Rakakat",
+        "shortDescription": "Cheese rolls – 4 pieces",
+        "description": "Thin pastry rolled around melty cheese and fried until golden and crisp."
+      },
+      "AR": {
+        "designation": "رقاقات جبنة",
+        "shortDescription": "لفائف بالجبنة – 4 قطع",
+        "description": "رقائق عجين رفيعة ملفوفة حول جبنة ذائبة ومقلية حتى تصبح ذهبية ومقرمشة."
+      }
+    },
+    "art-EU3yQAtXy15OSy4nk67EL": {
+      "FR": {
+        "designation": "Rkakat Viande",
+        "shortDescription": "Rouleaux à la viande – 4 pièces",
+        "description": "Fines feuilles de pâte roulées autour d'une farce de viande épicée, frites jusqu'à devenir dorées et croustillantes."
+      },
+      "EN": {
+        "designation": "Meat Rakakat",
+        "shortDescription": "Meat rolls – 4 pieces",
+        "description": "Thin pastry rolled around a spiced meat filling and fried until golden and crisp."
+      },
+      "AR": {
+        "designation": "رقاقات لحمة",
+        "shortDescription": "لفائف باللحمة – 4 قطع",
+        "description": "رقائق عجين رفيعة ملفوفة حول حشوة لحم متبّلة ومقلية حتى تصبح ذهبية ومقرمشة."
+      }
+    },
+    "art-IEIYlcExa0S5TbPA0SAz_": {
+      "FR": {
+        "designation": "Salade Mechouia",
+        "shortDescription": "Poivrons et tomates grillés",
+        "description": "La salade tunisienne de poivrons et tomates grillés, écrasés avec ail et huile d'olive. Fumée, relevée et pleine de caractère."
+      },
+      "EN": {
+        "designation": "Mechouia Salad",
+        "shortDescription": "Grilled pepper & tomato salad",
+        "description": "Tunisia's beloved salad of grilled peppers and tomatoes, crushed with garlic and olive oil. Smoky, punchy and full of character."
+      },
+      "AR": {
+        "designation": "سلطة مشوية",
+        "shortDescription": "فلفل وطماطم مشوية",
+        "description": "السلطة التونسية الشهيرة من الفلفل والطماطم المشوية، مهروسة مع الثوم وزيت الزيتون. مدخّنة وحارّة ومليئة بالنكهة."
+      }
+    },
+    "art-fKamYhDUvpNpdsF-YNs8T": {
+      "FR": {
+        "designation": "Sauce à l'Ail",
+        "shortDescription": "Toum libanais onctueux",
+        "description": "Notre toum, une sauce à l'ail blanche et aérienne, intense et crémeuse. L'accompagnement idéal des grillades, du shawarma et des frites."
+      },
+      "EN": {
+        "designation": "Garlic Sauce (Toum)",
+        "shortDescription": "Fluffy Lebanese garlic sauce",
+        "description": "Our toum: a light, white garlic sauce, bold and creamy. The perfect partner for grills, shawarma and fries."
+      },
+      "AR": {
+        "designation": "صلصة الثوم (توم)",
+        "shortDescription": "توم لبناني كريمي",
+        "description": "ثومنا الأبيض الخفيف، قوي النكهة وكريمي القوام. الرفيق المثالي للمشاوي والشاورما والبطاطا."
+      }
+    },
+    "art-m-AjDVOlU65GTS3KBkAec": {
+      "FR": {
+        "designation": "Soupe de lentilles",
+        "shortDescription": "Velouté de lentilles réconfortant",
+        "description": "Lentilles corail mijotées avec oignon et cumin, servies avec un quartier de citron. Simple, chaude et réconfortante."
+      },
+      "EN": {
+        "designation": "Lentil Soup",
+        "shortDescription": "Comforting lentil soup",
+        "description": "Red lentils slowly simmered with onion and cumin, served with a wedge of lemon. Simple, warm and comforting."
+      },
+      "AR": {
+        "designation": "شوربة عدس",
+        "shortDescription": "شوربة عدس دافئة",
+        "description": "عدس أحمر مطهو ببطء مع البصل والكمون، يُقدَّم مع شريحة ليمون. بسيطة ودافئة ومريحة."
+      }
+    },
+    "art-Mi8bSYZ4WoaVPWbtKcjod": {
+      "FR": {
+        "designation": "Tabbouleh (Taboulé libanais)",
+        "shortDescription": "Taboulé libanais",
+        "description": "Persil finement ciselé, tomate, oignon et un peu de boulgour, relevés au citron et à l'huile d'olive. Frais et éclatant, à la libanaise."
+      },
+      "EN": {
+        "designation": "Tabbouleh",
+        "shortDescription": "Lebanese parsley salad",
+        "description": "Finely chopped parsley, tomato, onion and a little bulgur, brightened with lemon and olive oil. Fresh and vibrant, the Lebanese way."
+      },
+      "AR": {
+        "designation": "تبولة",
+        "shortDescription": "تبولة لبنانية",
+        "description": "بقدونس مفروم ناعمًا مع البندورة والبصل وقليل من البرغل، متبّل بالليمون وزيت الزيتون. منعشة ومشرقة على الطريقة اللبنانية."
+      }
+    },
+    "art-eeTN2tyW_QQYqmVuEy8gS": {
+      "FR": {
+        "designation": "Lahm Bi Ajeen",
+        "shortDescription": "Pizza libanaise à la viande",
+        "description": "Pâte fine garnie de viande hachée, tomate, oignon et épices, cuite au four jusqu'à ce que les bords soient dorés."
+      },
+      "EN": {
+        "designation": "Lahm Bi Ajeen",
+        "shortDescription": "Lebanese meat flatbread",
+        "description": "Thin dough topped with minced meat, tomato, onion and spices, baked until the edges turn golden."
+      },
+      "AR": {
+        "designation": "لحم بعجين",
+        "shortDescription": "معجنات لبنانية باللحمة",
+        "description": "عجينة رقيقة مغطّاة باللحم المفروم والبندورة والبصل والبهارات، مخبوزة حتى تحمرّ أطرافها."
+      }
+    },
+    "art-SDNMnauJunIt4X-hoG6yo": {
+      "FR": {
+        "designation": "Man'ouché Fromage",
+        "shortDescription": "Galette au fromage fondant",
+        "description": "Pâte moelleuse cuite au four, recouverte d'un fromage qui file à chaque bouchée."
+      },
+      "EN": {
+        "designation": "Cheese Man'oushe",
+        "shortDescription": "Flatbread with melted cheese",
+        "description": "Soft, freshly baked dough topped with cheese that stretches with every bite."
+      },
+      "AR": {
+        "designation": "منقوشة جبنة",
+        "shortDescription": "منقوشة بالجبنة الذائبة",
+        "description": "عجينة طرية مخبوزة طازجة ومغطّاة بجبنة ذائبة تمتدّ مع كل قضمة."
+      }
+    },
+    "art-gnq-FaFu9Cytw3mWarQvW": {
+      "FR": {
+        "designation": "Man'ouché Harra avec Fromage",
+        "shortDescription": "Piquante et fromage fondant",
+        "description": "Notre man'ouché pimentée, garnie d'une préparation au piment relevée et de fromage fondant. Le duo épicé et gourmand."
+      },
+      "EN": {
+        "designation": "Spicy Man'oushe with Cheese",
+        "shortDescription": "Spicy and cheesy",
+        "description": "Our spicy man'oushe, topped with a fiery pepper spread and melted cheese. Heat meets indulgence."
+      },
+      "AR": {
+        "designation": "منقوشة حرّة مع جبنة",
+        "shortDescription": "حارّة مع جبنة ذائبة",
+        "description": "منقوشتنا الحارّة مغطّاة بخلطة الفلفل الحار والجبنة الذائبة. مزيج لاذع وشهي."
+      }
+    },
+    "art-FbKEgVAz2ncP10caPegkH": {
+      "FR": {
+        "designation": "Man'ouché Kafté",
+        "shortDescription": "Galette garnie de kafta",
+        "description": "Pâte cuite au four garnie de kafta, viande hachée aux oignons et au persil, parfumée aux épices libanaises."
+      },
+      "EN": {
+        "designation": "Kafta Man'oushe",
+        "shortDescription": "Flatbread topped with kafta",
+        "description": "Oven-baked dough topped with kafta: minced meat with onion and parsley, seasoned with Lebanese spices."
+      },
+      "AR": {
+        "designation": "منقوشة كفتة",
+        "shortDescription": "منقوشة مع كفتة",
+        "description": "عجينة مخبوزة بالفرن مغطّاة بالكفتة، لحم مفروم مع البصل والبقدونس ومتبّل بالبهارات اللبنانية."
+      }
+    },
+    "art-TzpdzXjyxNLtECYzWC6JO": {
+      "FR": {
+        "designation": "Man'ouché Mixte Fromage et thym",
+        "shortDescription": "Zaatar et fromage réunis",
+        "description": "Le meilleur des deux mondes : zaatar à l'huile d'olive et fromage fondant sur une même galette dorée."
+      },
+      "EN": {
+        "designation": "Cheese & Zaatar Man'oushe",
+        "shortDescription": "Zaatar and cheese together",
+        "description": "The best of both: zaatar with olive oil and melted cheese on one golden flatbread."
+      },
+      "AR": {
+        "designation": "منقوشة مشكّلة جبنة وزعتر",
+        "shortDescription": "زعتر وجبنة معًا",
+        "description": "أفضل ما في الاثنين: زعتر بزيت الزيتون وجبنة ذائبة على منقوشة ذهبية واحدة."
+      }
+    },
+    "art-42rz1EECBWB8VOha_erqb": {
+      "FR": {
+        "designation": "Man'ouché Piquante (Harra)",
+        "shortDescription": "Galette relevée au piment",
+        "description": "Pâte fine nappée d'une garniture au piment et aux épices, cuite au four. Pour les amateurs de sensations fortes."
+      },
+      "EN": {
+        "designation": "Spicy Man'oushe (Harra)",
+        "shortDescription": "Flatbread with a chili kick",
+        "description": "Thin dough spread with a chili and spice topping, then oven-baked. For those who like it hot."
+      },
+      "AR": {
+        "designation": "منقوشة حرّة",
+        "shortDescription": "منقوشة بنكهة حارّة",
+        "description": "عجينة رقيقة مدهونة بخلطة الفلفل الحار والبهارات ومخبوزة بالفرن. لعشّاق النكهات القوية."
+      }
+    },
+    "art-v5mpyw2fUonZ0NiAxMQRl": {
+      "FR": {
+        "designation": "Man'ouché Zaatar",
+        "shortDescription": "Thym & huile d'olive",
+        "description": "La grande classique du petit-déjeuner libanais : zaatar, sésame et huile d'olive sur une pâte chaude aux bords croustillants."
+      },
+      "EN": {
+        "designation": "Zaatar Man'oushe",
+        "shortDescription": "Zaatar & olive oil",
+        "description": "The classic Lebanese breakfast: zaatar, sesame and olive oil on warm, crisp-edged dough."
+      },
+      "AR": {
+        "designation": "منقوشة زعتر",
+        "shortDescription": "زعتر وزيت زيتون",
+        "description": "فطور لبنان الكلاسيكي: زعتر وسمسم وزيت زيتون على عجينة ساخنة ومقرمشة الأطراف."
+      }
+    },
+    "art-E9Z_GgQ7acpDBmQxS766I": {
+      "FR": {
+        "designation": "Arayes Kafta",
+        "shortDescription": "Pain grillé farci de kafta",
+        "description": "Pain libanais farci de kafta aux herbes et aux épices, grillé jusqu'à être croustillant dehors et juteux dedans."
+      },
+      "EN": {
+        "designation": "Kafta Arayes",
+        "shortDescription": "Grilled pita stuffed with kafta",
+        "description": "Lebanese bread stuffed with herby, spiced kafta and grilled until crisp outside and juicy inside."
+      },
+      "AR": {
+        "designation": "عرايس كفتة",
+        "shortDescription": "خبز مشوي محشو بالكفتة",
+        "description": "خبز لبناني محشو بالكفتة المتبّلة بالأعشاب والبهارات، مشوي حتى يصبح مقرمشًا من الخارج وطريًا من الداخل."
+      }
+    },
+    "art-SwtyqaU92GuSdFx18A3pC": {
+      "FR": {
+        "designation": "Arayes Viande",
+        "shortDescription": "Pain grillé farci de viande",
+        "description": "Pain libanais garni de viande hachée assaisonnée, doré au grill pour un croustillant irrésistible."
+      },
+      "EN": {
+        "designation": "Meat Arayes",
+        "shortDescription": "Grilled pita stuffed with meat",
+        "description": "Lebanese bread filled with seasoned minced meat and grilled to an irresistible crunch."
+      },
+      "AR": {
+        "designation": "عرايس لحمة",
+        "shortDescription": "خبز مشوي محشو باللحمة",
+        "description": "خبز لبناني محشو باللحم المفروم المتبّل، مشوي حتى يصبح مقرمشًا لا يُقاوَم."
+      }
+    },
+    "art-xYMAXMC9z8JOuoHbEEjUT": {
+      "FR": {
+        "designation": "Sandwich Foie (Souda)",
+        "shortDescription": "Foie grillé en pain libanais",
+        "description": "Foie grillé à la flamme et relevé d'épices, roulé dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Liver Sandwich (Souda)",
+        "shortDescription": "Grilled liver in Lebanese bread",
+        "description": "Flame-grilled, spiced liver wrapped in warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش سودا",
+        "shortDescription": "سودا مشوية بالخبز اللبناني",
+        "description": "سودا (كبدة) مشوية على اللهب ومتبّلة، ملفوفة بخبز لبناني ساخن."
+      }
+    },
+    "art-x8JcGjh7YppAVmhkQFszP": {
+      "FR": {
+        "designation": "Sandwich Kafta",
+        "shortDescription": "Kafta grillée en pain libanais",
+        "description": "Une brochette de kafta grillée, juteuse et parfumée, enroulée dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Kafta Sandwich",
+        "shortDescription": "Grilled kafta in Lebanese bread",
+        "description": "A juicy, fragrant grilled kafta skewer wrapped in warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش كفتة",
+        "shortDescription": "كفتة مشوية بالخبز اللبناني",
+        "description": "سيخ كفتة مشوي، طري وعطر، ملفوف بخبز لبناني ساخن."
+      }
+    },
+    "art-Rih8UXbgKqInsf-ePwwb-": {
+      "FR": {
+        "designation": "Sandwich Raoucha",
+        "shortDescription": "Kafta / oignon / tomate & piment grillés",
+        "description": "Le sandwich signature de la maison : kafta, oignon, tomate et piment, tous grillés, réunis dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Raoucha Sandwich",
+        "shortDescription": "Kafta / onion / grilled tomato & chili",
+        "description": "Our house signature: kafta, onion, tomato and chili, all grilled and tucked into warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش الروشة",
+        "shortDescription": "كفتة / بصل / بندورة وفلفل حار مشوي",
+        "description": "سندويش البيت المميّز: كفتة وبصل وبندورة وفلفل حار، كلها مشوية في خبز لبناني ساخن."
+      }
+    },
+    "art-3VdwLBXmKuIV9je5s0Ewz": {
+      "FR": {
+        "designation": "Sandwich Shish Taouk",
+        "shortDescription": "Poulet mariné grillé",
+        "description": "Dés de poulet marinés au citron, à l'ail et aux épices, grillés puis roulés dans un pain libanais."
+      },
+      "EN": {
+        "designation": "Shish Taouk Sandwich",
+        "shortDescription": "Grilled marinated chicken",
+        "description": "Chicken cubes marinated in lemon, garlic and spices, grilled and rolled in Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش شيش طاووق",
+        "shortDescription": "دجاج متبّل مشوي",
+        "description": "مكعبات دجاج متبّلة بالليمون والثوم والبهارات، مشوية وملفوفة بخبز لبناني."
+      }
+    },
+    "art-L94rl6ijuM4Xy3LnhGegp": {
+      "FR": {
+        "designation": "Sandwich Viande Agneau",
+        "shortDescription": "Agneau grillé en pain libanais",
+        "description": "Morceaux d'agneau tendres grillés à la flamme, enroulés dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Lamb Sandwich",
+        "shortDescription": "Grilled lamb in Lebanese bread",
+        "description": "Tender pieces of flame-grilled lamb wrapped in warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش لحم غنم",
+        "shortDescription": "لحم غنم مشوي بالخبز اللبناني",
+        "description": "قطع لحم غنم طرية مشوية على اللهب، ملفوفة بخبز لبناني ساخن."
+      }
+    },
+    "art-F9Mq9aAO6QZJzmwV17VOo": {
+      "FR": {
+        "designation": "Sandwich Viande Boeuf",
+        "shortDescription": "Bœuf grillé en pain libanais",
+        "description": "Morceaux de bœuf grillés, juteux et assaisonnés, enroulés dans un pain libanais chaud."
+      },
+      "EN": {
+        "designation": "Beef Sandwich",
+        "shortDescription": "Grilled beef in Lebanese bread",
+        "description": "Juicy, seasoned pieces of grilled beef wrapped in warm Lebanese bread."
+      },
+      "AR": {
+        "designation": "سندويش لحم بقر",
+        "shortDescription": "لحم بقر مشوي بالخبز اللبناني",
+        "description": "قطع لحم بقر مشوية طرية ومتبّلة، ملفوفة بخبز لبناني ساخن."
+      }
+    },
+    "art-VoCCB5bPeJBA6YSsmBZ_w": {
+      "FR": {
+        "designation": "Brochettes de Viande Agneau",
+        "shortDescription": "Brochettes d'agneau grillées",
+        "description": "Brochettes d'agneau tendres et parfumées, grillées à la flamme et servies en assiette."
+      },
+      "EN": {
+        "designation": "Lamb Skewers",
+        "shortDescription": "Flame-grilled lamb skewers",
+        "description": "Tender, fragrant lamb skewers, flame-grilled and served as a plate."
+      },
+      "AR": {
+        "designation": "أسياخ لحم غنم",
+        "shortDescription": "أسياخ غنم مشوية على اللهب",
+        "description": "أسياخ لحم غنم طرية وعطرة، مشوية على اللهب وتُقدَّم في طبق."
+      }
+    },
+    "art-3Lknl-ILsAqSCqHzLKEuK": {
+      "FR": {
+        "designation": "Brochettes de Viande Boeuf",
+        "shortDescription": "Brochettes de bœuf grillées",
+        "description": "Morceaux de bœuf assaisonnés, grillés en brochettes, juteux et pleins de saveur."
+      },
+      "EN": {
+        "designation": "Beef Skewers",
+        "shortDescription": "Grilled beef skewers",
+        "description": "Seasoned beef pieces grilled on skewers, juicy and full of flavor."
+      },
+      "AR": {
+        "designation": "أسياخ لحم بقر",
+        "shortDescription": "أسياخ بقر مشوية",
+        "description": "قطع لحم بقر متبّلة ومشوية على الأسياخ، طرية ومليئة بالنكهة."
+      }
+    },
+    "art-hUbVYg4X7p4LaFuPx6KL7": {
+      "FR": {
+        "designation": "Foie Grillé (200g)",
+        "shortDescription": "Foie grillé à la flamme",
+        "description": "200 g de foie grillé, tendre et assaisonné : une spécialité appréciée des amateurs de grillades."
+      },
+      "EN": {
+        "designation": "Grilled Liver (200g)",
+        "shortDescription": "Flame-grilled liver",
+        "description": "200 g of tender, seasoned grilled liver, a favorite of true grill lovers."
+      },
+      "AR": {
+        "designation": "سودا مشوية (200غ)",
+        "shortDescription": "سودا مشوية على اللهب",
+        "description": "200 غ من السودا المشوية الطرية والمتبّلة، طبق مفضّل لعشّاق المشاوي."
+      }
+    },
+    "art-LJdn_a73ovRnIA6-WwpjC": {
+      "FR": {
+        "designation": "Grillade Mixte (Mix Grill)",
+        "shortDescription": "2 kafta / 2 taouk / 1 viande / hommos / frites de pomme de terre / sauce à l'ail / salade / pain épicé / riz",
+        "description": "Un assortiment généreux de nos grillades accompagné de tous les classiques libanais. Idéal pour découvrir la maison."
+      },
+      "EN": {
+        "designation": "Mixed Grill",
+        "shortDescription": "2 kafta / 2 taouk / 1 meat / hummus / fries / garlic sauce / salad / spiced bread / rice",
+        "description": "A generous assortment of our grills with all the Lebanese classics on the side. The ideal way to discover our kitchen."
+      },
+      "AR": {
+        "designation": "مشاوي مشكّلة",
+        "shortDescription": "2 كفتة / 2 طاووق / 1 لحمة / حمص / بطاطا مقلية / صلصة الثوم / سلطة / خبز متبّل / أرز",
+        "description": "تشكيلة سخية من مشاوينا مع كل المرافقات اللبنانية الكلاسيكية. الطريقة المثالية لاكتشاف مطبخنا."
+      }
+    },
+    "art-j2gffGTTrDpOnpHp56ZI6": {
+      "FR": {
+        "designation": "Kafta Grillée",
+        "shortDescription": "Kafta grillée aux herbes",
+        "description": "Brochettes de viande hachée aux oignons, persil et épices, grillées jusqu'à être dorées et juteuses."
+      },
+      "EN": {
+        "designation": "Grilled Kafta",
+        "shortDescription": "Herby grilled kafta",
+        "description": "Skewers of minced meat with onion, parsley and spices, grilled until browned and juicy."
+      },
+      "AR": {
+        "designation": "كفتة مشوية",
+        "shortDescription": "كفتة مشوية بالأعشاب",
+        "description": "أسياخ لحم مفروم مع البصل والبقدونس والبهارات، مشوية حتى تحمرّ وتبقى طرية."
+      }
+    },
+    "art-n8XqJXvsF6uFqg5_-9fxn": {
+      "FR": {
+        "designation": "Plateau Familial / Spécial Roucha",
+        "shortDescription": "3 taouk / 3 kafta / 2 viandes (1 boeuf / 1 agneau) / un plat de hommos / salade / frites / tabbouleh ou fattouche / riz / 2 pains épicés / sauce à l'ail",
+        "description": "Le grand plateau à partager en famille ou entre amis : grillades variées et tous les accompagnements libanais sur une même table."
+      },
+      "EN": {
+        "designation": "Family Platter / Roucha Special",
+        "shortDescription": "3 taouk / 3 kafta / 2 meats (1 beef / 1 lamb) / hummus plate / salad / fries / tabbouleh or fattoush / rice / 2 spiced breads / garlic sauce",
+        "description": "The big platter for family or friends: a variety of grills and all the Lebanese sides, together on one table."
+      },
+      "AR": {
+        "designation": "صينية العائلة / سبيشال الروشة",
+        "shortDescription": "3 طاووق / 3 كفتة / 2 لحمة (1 بقر / 1 غنم) / صحن حمص / سلطة / بطاطا مقلية / تبولة أو فتوش / أرز / 2 خبز متبّل / صلصة الثوم",
+        "description": "الصينية الكبيرة للعائلة أو الأصدقاء: مشاوي متنوعة وكل المرافقات اللبنانية على طاولة واحدة."
+      }
+    },
+    "art-JJF-N2nNsGPHFFZb1RHX_": {
+      "FR": {
+        "designation": "Plateau Royale (Grillades de Luxe)",
+        "shortDescription": "4 taouk / 4 kafta / 2 viandes (1 boeuf / 1 agneau) / 2 foies / 1 hommos / 2 salades / frites / pommes de terre épicées / tabbouleh / fattouche / 2 riz / 4 pains épicés / 1 sauce à l'ail",
+        "description": "Notre plateau le plus généreux : un festin royal de grillades et d'accompagnements pour les grandes tablées."
+      },
+      "EN": {
+        "designation": "Royal Platter (Deluxe Grill)",
+        "shortDescription": "4 taouk / 4 kafta / 2 meats (1 beef / 1 lamb) / 2 livers / 1 hummus / 2 salads / fries / spicy potatoes / tabbouleh / fattoush / 2 rice / 4 spiced breads / 1 garlic sauce",
+        "description": "Our most generous platter: a royal feast of grills and sides for big gatherings."
+      },
+      "AR": {
+        "designation": "الصينية الملكية (مشاوي فاخرة)",
+        "shortDescription": "4 طاووق / 4 كفتة / 2 لحمة (1 بقر / 1 غنم) / 2 سودا / 1 حمص / 2 سلطة / بطاطا مقلية / بطاطا حرّة / تبولة / فتوش / 2 أرز / 4 خبز متبّل / 1 صلصة الثوم",
+        "description": "أسخى صوانينا: وليمة ملكية من المشاوي والمرافقات للجمعات الكبيرة."
+      }
+    },
+    "art-FwXFbbMgOxu_YXYfNGKUl": {
+      "FR": {
+        "designation": "Shish Taouk (Poulet Mariné)",
+        "shortDescription": "Poulet mariné",
+        "description": "Brochettes de poulet marinées au citron, à l'ail et aux épices, grillées jusqu'à être tendres et légèrement dorées."
+      },
+      "EN": {
+        "designation": "Shish Taouk (Marinated Chicken)",
+        "shortDescription": "Marinated chicken",
+        "description": "Chicken skewers marinated in lemon, garlic and spices, grilled until tender and lightly charred."
+      },
+      "AR": {
+        "designation": "شيش طاووق",
+        "shortDescription": "دجاج متبّل",
+        "description": "أسياخ دجاج متبّلة بالليمون والثوم والبهارات، مشوية حتى تصبح طرية ومحمّرة قليلًا."
+      }
+    },
+    "art-VA18AFpBh3h4CSct6Qp6E": {
+      "FR": {
+        "designation": "Sandwich Batata",
+        "shortDescription": "Frites en pain libanais",
+        "description": "Des frites dorées roulées dans un pain libanais : simple et irrésistible."
+      },
+      "EN": {
+        "designation": "Fries Sandwich (Batata)",
+        "shortDescription": "Fries in Lebanese bread",
+        "description": "Golden fries rolled in Lebanese bread: simple and irresistible."
+      },
+      "AR": {
+        "designation": "سندويش بطاطا",
+        "shortDescription": "بطاطا مقلية بالخبز اللبناني",
+        "description": "بطاطا مقلية ذهبية ملفوفة بخبز لبناني، بسيطة ولا تُقاوَم."
+      }
+    },
+    "art-yYv9IKF-y6xaYj6VkSqMF": {
+      "FR": {
+        "designation": "Sandwich Falafel",
+        "shortDescription": "Falafels croustillants en pain libanais",
+        "description": "Falafels dorés, croustillants dehors et moelleux dedans, roulés dans un pain libanais avec sauce tahini."
+      },
+      "EN": {
+        "designation": "Falafel Sandwich",
+        "shortDescription": "Crispy falafel in Lebanese bread",
+        "description": "Golden falafel, crisp outside and soft inside, rolled in Lebanese bread with tahini sauce."
+      },
+      "AR": {
+        "designation": "سندويش فلافل",
+        "shortDescription": "فلافل مقرمشة بالخبز اللبناني",
+        "description": "أقراص فلافل ذهبية، مقرمشة من الخارج وطرية من الداخل، ملفوفة بخبز لبناني مع صلصة الطحينة."
+      }
+    },
+    "art-BuCEryq2znnrRwbkoCw8c": {
+      "FR": {
+        "designation": "Sandwich Shawarma Poulet",
+        "shortDescription": "Shawarma de poulet à l'ail",
+        "description": "Fines tranches de poulet mariné, rôti à la broche, roulées dans un pain libanais avec notre sauce à l'ail."
+      },
+      "EN": {
+        "designation": "Chicken Shawarma Sandwich",
+        "shortDescription": "Chicken shawarma with garlic sauce",
+        "description": "Thin slices of marinated, spit-roasted chicken rolled in Lebanese bread with our garlic sauce."
+      },
+      "AR": {
+        "designation": "سندويش شاورما دجاج",
+        "shortDescription": "شاورما دجاج مع التوم",
+        "description": "شرائح رقيقة من الدجاج المتبّل المشوي على السيخ، ملفوفة بخبز لبناني مع صلصة الثوم."
+      }
+    },
+    "art-e6tkLOB5vluQPyQfFX6Ai": {
+      "FR": {
+        "designation": "Sandwich Shawarma Viande",
+        "shortDescription": "Shawarma de viande épicée",
+        "description": "Viande marinée rôtie à la broche, finement tranchée et roulée dans un pain libanais avec sauce tahini."
+      },
+      "EN": {
+        "designation": "Meat Shawarma Sandwich",
+        "shortDescription": "Spiced meat shawarma",
+        "description": "Marinated meat roasted on the spit, thinly sliced and rolled in Lebanese bread with tahini sauce."
+      },
+      "AR": {
+        "designation": "سندويش شاورما لحمة",
+        "shortDescription": "شاورما لحمة متبّلة",
+        "description": "لحم متبّل مشوي على السيخ، مقطّع شرائح رقيقة وملفوف بخبز لبناني مع صلصة الطحينة."
+      }
+    },
+    "art-k3K2c9QAcPKoFMCmcAwhO": {
+      "FR": {
+        "designation": "Pizza 4 Fromages",
+        "shortDescription": "Quatre fromages fondants",
+        "description": "Une base généreuse recouverte de quatre fromages qui fondent ensemble au four. Pour les vrais amateurs de fromage."
+      },
+      "EN": {
+        "designation": "4 Cheese Pizza",
+        "shortDescription": "Four melting cheeses",
+        "description": "A generous base topped with four cheeses melting together in the oven. For true cheese lovers."
+      },
+      "AR": {
+        "designation": "بيتزا 4 أجبان",
+        "shortDescription": "أربعة أنواع من الجبن الذائب",
+        "description": "عجينة سخية مغطّاة بأربعة أنواع من الجبن تذوب معًا في الفرن. لعشّاق الجبن الحقيقيين."
+      }
+    },
+    "art-PpMPfWJzzv4n5ES3Fjq0j": {
+      "FR": {
+        "designation": "Pizza Margherita",
+        "shortDescription": "Tomate, mozzarella, simplicité",
+        "description": "La classique intemporelle : sauce tomate, mozzarella fondante et une touche d'origan."
+      },
+      "EN": {
+        "designation": "Margherita Pizza",
+        "shortDescription": "Tomato, mozzarella, simplicity",
+        "description": "The timeless classic: tomato sauce, melted mozzarella and a touch of oregano."
+      },
+      "AR": {
+        "designation": "بيتزا مارغريتا",
+        "shortDescription": "طماطم وموزاريلا ببساطة",
+        "description": "الكلاسيكية الخالدة: صلصة الطماطم والموزاريلا الذائبة ولمسة من الأوريغانو."
+      }
+    },
+    "art-Vqkvi7Hzp0T7AY0JGD7vC": {
+      "FR": {
+        "designation": "Pizza Pepperoni",
+        "shortDescription": "Pepperoni et mozzarella fondante",
+        "description": "Sauce tomate, mozzarella et tranches de pepperoni légèrement relevées, cuites jusqu'à ce que les bords croustillent."
+      },
+      "EN": {
+        "designation": "Pepperoni Pizza",
+        "shortDescription": "Pepperoni and melted mozzarella",
+        "description": "Tomato sauce, mozzarella and slices of lightly spicy pepperoni, baked until crisp at the edges."
+      },
+      "AR": {
+        "designation": "بيتزا بيبروني",
+        "shortDescription": "بيبروني مع موزاريلا ذائبة",
+        "description": "صلصة طماطم وموزاريلا وشرائح بيبروني حارّة قليلًا، مخبوزة حتى تصبح مقرمشة الأطراف."
+      }
+    },
+    "art-XiXg57ymrfqat6qk9v7DI": {
+      "FR": {
+        "designation": "Pizza Poulet",
+        "shortDescription": "Poulet tendre et fromage fondant",
+        "description": "Sauce tomate, mozzarella et morceaux de poulet assaisonnés, pour une pizza généreuse et savoureuse."
+      },
+      "EN": {
+        "designation": "Chicken Pizza",
+        "shortDescription": "Tender chicken and melted cheese",
+        "description": "Tomato sauce, mozzarella and seasoned chicken pieces for a generous, flavorful pizza."
+      },
+      "AR": {
+        "designation": "بيتزا دجاج",
+        "shortDescription": "دجاج طري وجبنة ذائبة",
+        "description": "صلصة طماطم وموزاريلا وقطع دجاج متبّلة، لبيتزا سخية ولذيذة."
+      }
+    },
+    "art-L48Oq-fKS7w_biNlHESKY": {
+      "FR": {
+        "designation": "Pizza Shawarma Poulet",
+        "shortDescription": "Le shawarma version pizza",
+        "description": "La rencontre de l'Orient et de l'Italie : shawarma de poulet, fromage fondant et une touche de sauce à l'ail."
+      },
+      "EN": {
+        "designation": "Chicken Shawarma Pizza",
+        "shortDescription": "Shawarma, pizza style",
+        "description": "Where the Levant meets Italy: chicken shawarma, melted cheese and a touch of garlic sauce."
+      },
+      "AR": {
+        "designation": "بيتزا شاورما دجاج",
+        "shortDescription": "الشاورما على طريقة البيتزا",
+        "description": "لقاء المشرق بإيطاليا: شاورما دجاج وجبنة ذائبة ولمسة من صلصة الثوم."
+      }
+    },
+    "art-Q653Ag0ADZmbXxGOH_26O": {
+      "FR": {
+        "designation": "Pizza Taouk",
+        "shortDescription": "Shish taouk sur pâte dorée",
+        "description": "Morceaux de shish taouk marinés au citron et à l'ail, sur une pizza au fromage fondant."
+      },
+      "EN": {
+        "designation": "Taouk Pizza",
+        "shortDescription": "Shish taouk on golden crust",
+        "description": "Shish taouk pieces marinated in lemon and garlic on a pizza with melted cheese."
+      },
+      "AR": {
+        "designation": "بيتزا طاووق",
+        "shortDescription": "شيش طاووق على عجينة ذهبية",
+        "description": "قطع شيش طاووق متبّلة بالليمون والثوم على بيتزا بالجبنة الذائبة."
+      }
+    },
+    "art-jykfRkd4Uu6kX0bq4BlTz": {
+      "FR": {
+        "designation": "Pizza Thon",
+        "shortDescription": "Thon, tomate et fromage",
+        "description": "Sauce tomate, thon et mozzarella fondante : une pizza simple et savoureuse qui plaît à tous."
+      },
+      "EN": {
+        "designation": "Tuna Pizza",
+        "shortDescription": "Tuna, tomato and cheese",
+        "description": "Tomato sauce, tuna and melted mozzarella: a simple, tasty pizza everyone loves."
+      },
+      "AR": {
+        "designation": "بيتزا تونة",
+        "shortDescription": "تونة وطماطم وجبنة",
+        "description": "صلصة طماطم وتونة وموزاريلا ذائبة، بيتزا بسيطة ولذيذة يحبّها الجميع."
+      }
+    },
+    "art-riKk1cMd2_LKWxh6w0fdN": {
+      "FR": {
+        "designation": "Pizza Végétarienne",
+        "shortDescription": "Légumes colorés, fromage fondant",
+        "description": "Une pizza garnie de légumes frais et colorés, sur sauce tomate et mozzarella."
+      },
+      "EN": {
+        "designation": "Vegetarian Pizza",
+        "shortDescription": "Colorful veggies, melted cheese",
+        "description": "A pizza topped with fresh, colorful vegetables over tomato sauce and mozzarella."
+      },
+      "AR": {
+        "designation": "بيتزا نباتية",
+        "shortDescription": "خضار ملوّنة وجبنة ذائبة",
+        "description": "بيتزا مغطّاة بالخضار الطازجة الملوّنة فوق صلصة الطماطم والموزاريلا."
+      }
+    },
+    "art-QutS-BQvO3YqQQOTlSMB-": {
+      "FR": {
+        "designation": "Plat de mamie",
+        "shortDescription": "Sahn Seté (lentilles et riz à la libanaise)",
+        "description": "Le plat réconfortant des grands-mères libanaises : lentilles et riz mijotés ensemble, servis avec des oignons dorés."
+      },
+      "EN": {
+        "designation": "Grandma's Plate",
+        "shortDescription": "Sahn Sete (Lebanese lentils & rice)",
+        "description": "The comforting dish of Lebanese grandmothers: lentils and rice simmered together, topped with golden onions."
+      },
+      "AR": {
+        "designation": "صحن ستّي",
+        "shortDescription": "عدس وأرز على الطريقة اللبنانية",
+        "description": "الطبق الدافئ من مطبخ الجدّات اللبنانيات: عدس وأرز مطهوّان معًا، يعلوهما البصل المحمّر."
+      }
+    },
+    "art-tyY6EWPdG3ImBxmDMaCVm": {
+      "FR": {
+        "designation": "Plat Falafel",
+        "shortDescription": "Assiette de falafels croustillants",
+        "description": "Falafels dorés servis en assiette avec leurs accompagnements et une sauce tahini."
+      },
+      "EN": {
+        "designation": "Falafel Plate",
+        "shortDescription": "A plate of crispy falafel",
+        "description": "Golden falafel served as a plate with sides and tahini sauce."
+      },
+      "AR": {
+        "designation": "صحن فلافل",
+        "shortDescription": "صحن فلافل مقرمشة",
+        "description": "أقراص فلافل ذهبية تُقدَّم في صحن مع المرافقات وصلصة الطحينة."
+      }
+    },
+    "art-Y2mQtfx6zqsgwa7RDhvHW": {
+      "FR": {
+        "designation": "Plat Foie d'agneau (200g)",
+        "shortDescription": "Foie d'agneau tendre et épicé",
+        "description": "200 g de foie d'agneau tendre, assaisonné aux épices et servi en assiette."
+      },
+      "EN": {
+        "designation": "Lamb Liver Plate (200g)",
+        "shortDescription": "Tender, spiced lamb liver",
+        "description": "200 g of tender lamb liver seasoned with spices, served as a plate."
+      },
+      "AR": {
+        "designation": "صحن سودا غنم (200غ)",
+        "shortDescription": "سودا غنم طرية ومتبّلة",
+        "description": "200 غ من سودا الغنم الطرية المتبّلة بالبهارات، تُقدَّم في صحن."
+      }
+    },
+    "art-ogMP4GcwM-wyYrafjT3wL": {
+      "FR": {
+        "designation": "Plat Shawarma Mix",
+        "shortDescription": "Poulet et viande réunis",
+        "description": "Le meilleur des deux shawarmas, poulet et viande, servis en assiette avec leurs sauces."
+      },
+      "EN": {
+        "designation": "Mixed Shawarma Plate",
+        "shortDescription": "Chicken and meat together",
+        "description": "The best of both shawarmas, chicken and meat, served as a plate with their sauces."
+      },
+      "AR": {
+        "designation": "صحن شاورما مشكّل",
+        "shortDescription": "دجاج ولحمة معًا",
+        "description": "أفضل ما في الشاورما، دجاج ولحمة، تُقدَّم في صحن مع صلصاتها."
+      }
+    },
+    "art-9ufZGhRkMe7_L3Qa7ilMK": {
+      "FR": {
+        "designation": "Plat Shawarma Poulet (200g)",
+        "shortDescription": "Assiette de shawarma poulet",
+        "description": "200 g de shawarma de poulet mariné et rôti à la broche, servi en assiette avec sauce à l'ail."
+      },
+      "EN": {
+        "designation": "Chicken Shawarma Plate (200g)",
+        "shortDescription": "Chicken shawarma on a plate",
+        "description": "200 g of marinated, spit-roasted chicken shawarma, served as a plate with garlic sauce."
+      },
+      "AR": {
+        "designation": "صحن شاورما دجاج (200غ)",
+        "shortDescription": "صحن شاورما دجاج",
+        "description": "200 غ من شاورما الدجاج المتبّل المشوي على السيخ، تُقدَّم في صحن مع صلصة الثوم."
+      }
+    },
+    "art-fZBze_NLzWeogiYcLit-T": {
+      "FR": {
+        "designation": "Plat Shawarma Viande (200g)",
+        "shortDescription": "Assiette de shawarma viande",
+        "description": "200 g de shawarma de viande épicée, finement tranchée, servie en assiette avec sauce tahini."
+      },
+      "EN": {
+        "designation": "Meat Shawarma Plate (200g)",
+        "shortDescription": "Meat shawarma on a plate",
+        "description": "200 g of spiced meat shawarma, thinly sliced and served as a plate with tahini sauce."
+      },
+      "AR": {
+        "designation": "صحن شاورما لحمة (200غ)",
+        "shortDescription": "صحن شاورما لحمة",
+        "description": "200 غ من شاورما اللحم المتبّلة المقطّعة شرائح رقيقة، تُقدَّم في صحن مع صلصة الطحينة."
+      }
+    },
+    "art-yVI-kmGbd6Ccc8EM4nr9d": {
+      "FR": {
+        "designation": "Riz aux légumes",
+        "shortDescription": "Riz parfumé aux légumes",
+        "description": "Riz moelleux cuit avec des légumes : un accompagnement léger et coloré."
+      },
+      "EN": {
+        "designation": "Vegetable Rice",
+        "shortDescription": "Fragrant rice with vegetables",
+        "description": "Fluffy rice cooked with vegetables, a light and colorful side."
+      },
+      "AR": {
+        "designation": "أرز بالخضار",
+        "shortDescription": "أرز عطر بالخضار",
+        "description": "أرز طري مطهو مع الخضار، طبق جانبي خفيف وملوّن."
+      }
+    },
+    "art-QBlZx1hLkm-38jCD20gdh": {
+      "FR": {
+        "designation": "Riz Vermicelle",
+        "shortDescription": "Riz libanais aux vermicelles",
+        "description": "Le riz libanais traditionnel aux vermicelles dorés au beurre, l'accompagnement parfait des grillades."
+      },
+      "EN": {
+        "designation": "Vermicelli Rice",
+        "shortDescription": "Lebanese rice with vermicelli",
+        "description": "Traditional Lebanese rice with butter-toasted vermicelli, the perfect partner for grills."
+      },
+      "AR": {
+        "designation": "أرز بالشعيرية",
+        "shortDescription": "أرز لبناني بالشعيرية",
+        "description": "الأرز اللبناني التقليدي مع الشعيرية المحمّرة بالزبدة، الرفيق المثالي للمشاوي."
+      }
+    },
+    "art-LjPwTS4eH67KuyJg5OSOY": {
+      "FR": {
+        "designation": "12 pièces à la demande",
+        "shortDescription": "Composez vos 12 pièces",
+        "description": "Choisissez 12 pièces parmi fromage, zaatar, lahmé b'ajine ou pizza : idéal pour partager."
+      },
+      "EN": {
+        "designation": "12 Pieces of Your Choice",
+        "shortDescription": "Build your own dozen",
+        "description": "Pick 12 pieces from cheese, zaatar, lahm bi ajeen or pizza, ideal for sharing."
+      },
+      "AR": {
+        "designation": "12 قطعة حسب الطلب",
+        "shortDescription": "اختر 12 قطعة على ذوقك",
+        "description": "اختر 12 قطعة من الجبنة أو الزعتر أو اللحم بعجين أو البيتزا، مثالية للمشاركة."
+      }
+    },
+    "art-wkNbe9CiD-UQog6vRegv5": {
+      "FR": {
+        "designation": "Une pièce",
+        "shortDescription": "Fromage / Zaatar / Lahmé b'ajine / Pizza",
+        "description": "Une petite pièce au choix, tout juste sortie du four : fromage, zaatar, lahmé b'ajine ou pizza. Parfaite pour une petite faim."
+      },
+      "EN": {
+        "designation": "Single Piece",
+        "shortDescription": "Cheese / Zaatar / Lahm bi ajeen / Pizza",
+        "description": "One small oven-fresh piece of your choice: cheese, zaatar, lahm bi ajeen or pizza. Perfect for a quick craving."
+      },
+      "AR": {
+        "designation": "قطعة واحدة",
+        "shortDescription": "جبنة / زعتر / لحم بعجين / بيتزا",
+        "description": "قطعة صغيرة طازجة من الفرن على اختيارك: جبنة أو زعتر أو لحم بعجين أو بيتزا. مثالية لجوع خفيف."
+      }
+    },
+    "art-dI9L1o8hQOIUusTv2dvbY": {
+      "FR": {
+        "designation": "Ail Extra",
+        "shortDescription": "Supplément sauce à l'ail",
+        "description": "Une portion supplémentaire de notre sauce à l'ail crémeuse, pour ceux qui n'en ont jamais assez."
+      },
+      "EN": {
+        "designation": "Extra Garlic Sauce",
+        "shortDescription": "An extra dose of toum",
+        "description": "An extra portion of our creamy garlic sauce, for those who can never get enough."
+      },
+      "AR": {
+        "designation": "توم إضافي",
+        "shortDescription": "حصة إضافية من التوم",
+        "description": "حصة إضافية من صلصة الثوم الكريمية، لمن لا يكتفي منها أبدًا."
+      }
+    },
+    "art-KzKKVjUl1DdFU-Hw89jVT": {
+      "FR": {
+        "designation": "Cheddar Extra",
+        "shortDescription": "Supplément cheddar fondant",
+        "description": "Ajoutez une touche de cheddar fondant à votre sandwich ou à votre plat."
+      },
+      "EN": {
+        "designation": "Extra Cheddar",
+        "shortDescription": "Add melted cheddar",
+        "description": "Add a layer of melted cheddar to your sandwich or plate."
+      },
+      "AR": {
+        "designation": "شيدر إضافي",
+        "shortDescription": "أضف جبنة الشيدر الذائبة",
+        "description": "أضف طبقة من جبنة الشيدر الذائبة إلى سندويشك أو طبقك."
+      }
+    },
+    "art-Wrq4G37AeIdH7Os0rxLH7": {
+      "FR": {
+        "designation": "Croissant",
+        "shortDescription": "Viennoiserie dorée et feuilletée",
+        "description": "Un croissant doré et feuilleté, parfait avec un café."
+      },
+      "EN": {
+        "designation": "Croissant",
+        "shortDescription": "Golden, flaky pastry",
+        "description": "A golden, flaky croissant, perfect with a coffee."
+      },
+      "AR": {
+        "designation": "كرواسون",
+        "shortDescription": "معجنات ذهبية مورّقة",
+        "description": "كرواسون ذهبي ومورّق، مثالي مع فنجان قهوة."
+      }
+    },
+    "art-RoVNdj282dJJWN6KzeiMf": {
+      "FR": {
+        "designation": "Hommos",
+        "shortDescription": "Petite portion de houmous",
+        "description": "Une portion de notre houmous crémeux pour accompagner votre sandwich ou votre plat."
+      },
+      "EN": {
+        "designation": "Hummus (Side)",
+        "shortDescription": "A side of hummus",
+        "description": "A portion of our creamy hummus to go with your sandwich or plate."
+      },
+      "AR": {
+        "designation": "حمص (إضافة)",
+        "shortDescription": "حصة حمص إضافية",
+        "description": "حصة من حمصنا الكريمي لترافق سندويشك أو طبقك."
+      }
+    },
+    "art-4Ngd3KkD9fThHXlOzE5pw": {
+      "FR": {
+        "designation": "Mozzarella Extra",
+        "shortDescription": "Supplément mozzarella filante",
+        "description": "Encore plus de mozzarella fondante sur votre pizza ou votre man'ouché."
+      },
+      "EN": {
+        "designation": "Extra Mozzarella",
+        "shortDescription": "More stretchy mozzarella",
+        "description": "Even more melted mozzarella on your pizza or man'oushe."
+      },
+      "AR": {
+        "designation": "موزاريلا إضافية",
+        "shortDescription": "مزيد من الموزاريلا الذائبة",
+        "description": "مزيد من الموزاريلا الذائبة على البيتزا أو المنقوشة."
+      }
+    },
+    "art-XWbpDT7KP0QRZW8yT_Oew": {
+      "FR": {
+        "designation": "Pain au chocolat",
+        "shortDescription": "Feuilleté au cœur chocolaté",
+        "description": "Une pâte feuilletée dorée renfermant du chocolat, idéale au petit-déjeuner ou au goûter."
+      },
+      "EN": {
+        "designation": "Pain au Chocolat",
+        "shortDescription": "Flaky pastry, chocolate center",
+        "description": "Golden puff pastry with a chocolate center, ideal for breakfast or an afternoon treat."
+      },
+      "AR": {
+        "designation": "بان أو شوكولا",
+        "shortDescription": "معجنات مورّقة بقلب من الشوكولاتة",
+        "description": "عجينة مورّقة ذهبية بقلب من الشوكولاتة، مثالية للفطور أو لوجبة خفيفة بعد الظهر."
+      }
+    },
+    "art-SjftGIP8_7mIcoAANcP_o": {
+      "FR": {
+        "designation": "Pain Supplémentaire",
+        "shortDescription": "Pain libanais en plus",
+        "description": "Un pain libanais supplémentaire pour saucer le houmous jusqu'à la dernière bouchée."
+      },
+      "EN": {
+        "designation": "Extra Bread",
+        "shortDescription": "Extra Lebanese bread",
+        "description": "An extra Lebanese bread to scoop up every last bit of hummus."
+      },
+      "AR": {
+        "designation": "خبز إضافي",
+        "shortDescription": "رغيف خبز لبناني إضافي",
+        "description": "رغيف خبز لبناني إضافي لتغميس الحمص حتى آخر لقمة."
+      }
+    },
+    "art-q0N4nZurwXosooWyZen8C": {
+      "FR": {
+        "designation": "Pièce Falafel",
+        "shortDescription": "Un falafel croustillant",
+        "description": "Un falafel à l'unité, doré et croustillant, à ajouter à votre commande."
+      },
+      "EN": {
+        "designation": "Single Falafel",
+        "shortDescription": "One crispy falafel",
+        "description": "A single golden, crispy falafel to add to your order."
+      },
+      "AR": {
+        "designation": "قطعة فلافل",
+        "shortDescription": "قرص فلافل مقرمش",
+        "description": "قرص فلافل واحد ذهبي ومقرمش لإضافته إلى طلبك."
+      }
+    },
+    "art-aAwX69Nr7JHQMAfnBLn5E": {
+      "FR": {
+        "designation": "Pièce Kebbé",
+        "shortDescription": "Une kebbé frite",
+        "description": "Une kebbé à l'unité, croustillante et farcie de viande épicée."
+      },
+      "EN": {
+        "designation": "Single Kibbeh",
+        "shortDescription": "One fried kibbeh",
+        "description": "A single crispy kibbeh stuffed with spiced meat."
+      },
+      "AR": {
+        "designation": "قطعة كبة",
+        "shortDescription": "حبة كبة مقلية",
+        "description": "حبة كبة واحدة مقرمشة ومحشوة باللحم المتبّل."
+      }
+    },
+    "art-kWUkgfx9x3dyWJe55G9ZH": {
+      "FR": {
+        "designation": "Portion de Frites",
+        "shortDescription": "Portion",
+        "description": "Une portion de frites dorées et croustillantes, à ajouter à n'importe quel repas."
+      },
+      "EN": {
+        "designation": "Side of Fries",
+        "shortDescription": "Portion",
+        "description": "A portion of golden, crispy fries to add to any meal."
+      },
+      "AR": {
+        "designation": "حصة بطاطا مقلية",
+        "shortDescription": "حصة",
+        "description": "حصة من البطاطا المقلية الذهبية المقرمشة، تُضاف إلى أي وجبة."
+      }
+    },
+    "art-Z36e7vXiq86J1MBghnfku": {
+      "FR": {
+        "designation": "Président Extra",
+        "shortDescription": "Supplément fromage Président",
+        "description": "Une portion de fromage fondu Président pour rendre votre sandwich encore plus crémeux."
+      },
+      "EN": {
+        "designation": "Extra Président Cheese",
+        "shortDescription": "Président cheese add-on",
+        "description": "A portion of creamy Président cheese to make your sandwich even richer."
+      },
+      "AR": {
+        "designation": "جبنة بريزيدون إضافية",
+        "shortDescription": "إضافة جبنة بريزيدون",
+        "description": "حصة من جبنة بريزيدون الكريمية لتجعل سندويشك أغنى."
+      }
+    },
+    "art-b3_-jcfLYW-O68u-VZnkN": {
+      "FR": {
+        "designation": "Supplément Shawarma",
+        "shortDescription": "Portion",
+        "description": "Une portion supplémentaire de shawarma pour un sandwich ou un plat encore plus généreux."
+      },
+      "EN": {
+        "designation": "Extra Shawarma",
+        "shortDescription": "Portion",
+        "description": "An extra portion of shawarma for an even more generous sandwich or plate."
+      },
+      "AR": {
+        "designation": "شاورما إضافية",
+        "shortDescription": "حصة",
+        "description": "حصة إضافية من الشاورما لسندويش أو طبق أكثر سخاءً."
+      }
+    },
+    "art-OIaaspILEEbWFff3i6YRm": {
+      "FR": {
+        "designation": "Supplément Taouk",
+        "shortDescription": "Portion",
+        "description": "Une portion supplémentaire de shish taouk mariné et grillé."
+      },
+      "EN": {
+        "designation": "Extra Taouk",
+        "shortDescription": "Portion",
+        "description": "An extra portion of marinated, grilled shish taouk."
+      },
+      "AR": {
+        "designation": "طاووق إضافي",
+        "shortDescription": "حصة",
+        "description": "حصة إضافية من شيش طاووق المتبّل والمشوي."
+      }
+    },
+    "art-rr06RiHP_yEn9NGuN5DEq": {
+      "FR": {
+        "designation": "Supplément Viande",
+        "shortDescription": "Portion",
+        "description": "Une portion supplémentaire de viande grillée, pour les grands appétits."
+      },
+      "EN": {
+        "designation": "Extra Meat",
+        "shortDescription": "Portion",
+        "description": "An extra portion of grilled meat for big appetites."
+      },
+      "AR": {
+        "designation": "لحمة إضافية",
+        "shortDescription": "حصة",
+        "description": "حصة إضافية من اللحم المشوي للشهيات الكبيرة."
+      }
+    },
+    "art-wiSa1pQvrOt4H7_D79oGH": {
+      "FR": {
+        "designation": "Café Crème",
+        "shortDescription": "Express adouci au lait",
+        "description": "Un express allongé de lait chaud et mousseux, doux et réconfortant."
+      },
+      "EN": {
+        "designation": "Café Crème",
+        "shortDescription": "Espresso softened with milk",
+        "description": "An espresso topped up with hot, frothy milk, smooth and comforting."
+      },
+      "AR": {
+        "designation": "قهوة بالحليب (كافيه كريم)",
+        "shortDescription": "إسبريسو مع الحليب",
+        "description": "إسبريسو مع حليب ساخن ورغوي، ناعم ودافئ."
+      }
+    },
+    "art-xluXYjeYDoxIHmVZoDDzr": {
+      "FR": {
+        "designation": "Cappuccino",
+        "shortDescription": "Mousse de lait onctueuse",
+        "description": "Express, lait chaud et une généreuse couche de mousse de lait onctueuse."
+      },
+      "EN": {
+        "designation": "Cappuccino",
+        "shortDescription": "Velvety milk foam",
+        "description": "Espresso, hot milk and a generous cap of velvety foam."
+      },
+      "AR": {
+        "designation": "كابتشينو",
+        "shortDescription": "رغوة حليب ناعمة",
+        "description": "إسبريسو وحليب ساخن وطبقة سخية من رغوة الحليب الناعمة."
+      }
+    },
+    "art-gAcOkuMdgnTGrAPHga7JG": {
+      "FR": {
+        "designation": "Capucin",
+        "shortDescription": "Express et nuage de lait",
+        "description": "Le petit café à la tunisienne : un express corsé adouci d'un nuage de lait."
+      },
+      "EN": {
+        "designation": "Capucin",
+        "shortDescription": "Espresso with a dash of milk",
+        "description": "The Tunisian café favorite: a strong espresso softened with a splash of milk."
+      },
+      "AR": {
+        "designation": "كابوسان",
+        "shortDescription": "إسبريسو مع قليل من الحليب",
+        "description": "المفضّل في المقاهي التونسية: إسبريسو قوي مع رشّة حليب."
+      }
+    },
+    "art-mUhw57SIduIARzgU43a9B": {
+      "FR": {
+        "designation": "Chocolat Chaud",
+        "shortDescription": "Chocolat chaud riche et onctueux",
+        "description": "Un chocolat chaud riche et velouté, pour un moment de douceur."
+      },
+      "EN": {
+        "designation": "Hot Chocolate",
+        "shortDescription": "Rich, velvety hot chocolate",
+        "description": "A rich, velvety hot chocolate for a sweet, cozy moment."
+      },
+      "AR": {
+        "designation": "شوكولاتة ساخنة",
+        "shortDescription": "شوكولاتة ساخنة غنية وناعمة",
+        "description": "شوكولاتة ساخنة غنية وكريمية للحظة دافئة وحلوة."
+      }
+    },
+    "art-qgpqU9AnzzW5x-R8Y82zn": {
+      "FR": {
+        "designation": "Double Express",
+        "shortDescription": "Deux fois plus d'intensité",
+        "description": "Une double dose d'express corsé, pour les vrais amateurs de café."
+      },
+      "EN": {
+        "designation": "Double Espresso",
+        "shortDescription": "Twice the intensity",
+        "description": "A double shot of bold espresso for true coffee lovers."
+      },
+      "AR": {
+        "designation": "إسبريسو مزدوج",
+        "shortDescription": "ضعف القوة والنكهة",
+        "description": "جرعة مزدوجة من الإسبريسو القوي لعشّاق القهوة الحقيقيين."
+      }
+    },
+    "art-FnlA88Ndu1V9OlQrL_miE": {
+      "FR": {
+        "designation": "Express",
+        "shortDescription": "Court, corsé et aromatique",
+        "description": "Un express serré et aromatique, couronné de sa crema dorée."
+      },
+      "EN": {
+        "designation": "Espresso",
+        "shortDescription": "Short, bold, aromatic",
+        "description": "A short, aromatic espresso with a golden crema."
+      },
+      "AR": {
+        "designation": "إسبريسو",
+        "shortDescription": "قصير وقوي وعطر",
+        "description": "إسبريسو مركّز وعطر بطبقة كريما ذهبية."
+      }
+    },
+    "art-4hndVZYjK_nKbDdkVAO-J": {
+      "FR": {
+        "designation": "Lebanese Café",
+        "shortDescription": "Café libanais à la cardamome",
+        "description": "Café moulu très fin, préparé à l'ancienne dans une petite cafetière et parfumé à la cardamome."
+      },
+      "EN": {
+        "designation": "Lebanese Coffee",
+        "shortDescription": "Lebanese coffee with cardamom",
+        "description": "Finely ground coffee brewed the traditional way in a small pot, scented with cardamom."
+      },
+      "AR": {
+        "designation": "قهوة لبنانية",
+        "shortDescription": "قهوة لبنانية بالهيل",
+        "description": "بن مطحون ناعمًا يُحضَّر بالطريقة التقليدية في الركوة، ومعطّر بالهيل."
+      }
+    },
+    "art-HAmZdeBoRh0ZEdLmKDTRV": {
+      "FR": {
+        "designation": "Thé aux Amandes",
+        "shortDescription": "Thé garni d'amandes",
+        "description": "Un thé chaud servi avec des amandes, une tradition tunisienne aussi gourmande que conviviale."
+      },
+      "EN": {
+        "designation": "Almond Tea",
+        "shortDescription": "Tea topped with almonds",
+        "description": "Hot tea served with almonds, a Tunisian tradition as indulgent as it is convivial."
+      },
+      "AR": {
+        "designation": "شاي باللوز",
+        "shortDescription": "شاي مع اللوز",
+        "description": "شاي ساخن يُقدَّم مع اللوز، تقليد تونسي شهي ودافئ."
+      }
+    },
+    "art-71EF2o9PHJMxy588GGEyF": {
+      "FR": {
+        "designation": "Thé aux Pignons",
+        "shortDescription": "Thé aux pignons de pin",
+        "description": "Le thé à la tunisienne, garni de pignons de pin croquants. Un incontournable."
+      },
+      "EN": {
+        "designation": "Pine Nut Tea",
+        "shortDescription": "Tea with pine nuts",
+        "description": "Tunisian-style tea topped with crunchy pine nuts. A must-try."
+      },
+      "AR": {
+        "designation": "شاي بالصنوبر",
+        "shortDescription": "شاي مع الصنوبر",
+        "description": "شاي على الطريقة التونسية مع حبات الصنوبر المقرمشة. لا بدّ من تجربته."
+      }
+    },
+    "art-sFN-2zBo9MySk5p40am4b": {
+      "FR": {
+        "designation": "Thé Mix",
+        "shortDescription": "Amandes et pignons réunis",
+        "description": "Notre thé garni à la fois d'amandes et de pignons de pin, pour les gourmands qui ne veulent pas choisir."
+      },
+      "EN": {
+        "designation": "Mixed Nut Tea",
+        "shortDescription": "Almonds and pine nuts together",
+        "description": "Our tea topped with both almonds and pine nuts, for those who don't want to choose."
+      },
+      "AR": {
+        "designation": "شاي مشكّل",
+        "shortDescription": "لوز وصنوبر معًا",
+        "description": "شاينا مع اللوز والصنوبر معًا، لمن لا يريد الاختيار."
+      }
+    },
+    "art-dsoSFU506K8t9OWbsySNV": {
+      "FR": {
+        "designation": "Thé Vert / Nature",
+        "shortDescription": "Thé vert ou nature",
+        "description": "Un thé chaud tout simple, vert ou nature, à savourer après le repas."
+      },
+      "EN": {
+        "designation": "Green / Plain Tea",
+        "shortDescription": "Green or plain tea",
+        "description": "A simple hot tea, green or plain, to enjoy after your meal."
+      },
+      "AR": {
+        "designation": "شاي أخضر / سادة",
+        "shortDescription": "شاي أخضر أو سادة",
+        "description": "شاي ساخن بسيط، أخضر أو سادة، للاستمتاع به بعد الوجبة."
+      }
+    },
+    "art-z1JhlrsNWOuN3zWFhSzJ-": {
+      "FR": {
+        "designation": "Bière Sans Alcool",
+        "shortDescription": "Fraîche et sans alcool",
+        "description": "Une bière sans alcool bien fraîche, parfaite avec les grillades."
+      },
+      "EN": {
+        "designation": "Non-Alcoholic Beer",
+        "shortDescription": "Chilled and alcohol-free",
+        "description": "An ice-cold non-alcoholic beer, perfect with grilled dishes."
+      },
+      "AR": {
+        "designation": "بيرة بدون كحول",
+        "shortDescription": "منعشة وخالية من الكحول",
+        "description": "بيرة خالية من الكحول مثلّجة، مثالية مع المشاوي."
+      }
+    },
+    "art-R3Usa30cJhh3H4kPz42fx": {
+      "FR": {
+        "designation": "Boisson Energétique",
+        "shortDescription": "Un coup de boost bien frais",
+        "description": "Une canette de boisson énergisante servie bien fraîche."
+      },
+      "EN": {
+        "designation": "Energy Drink",
+        "shortDescription": "A chilled boost",
+        "description": "A can of energy drink, served chilled."
+      },
+      "AR": {
+        "designation": "مشروب طاقة",
+        "shortDescription": "دفعة منعشة من النشاط",
+        "description": "علبة مشروب طاقة تُقدَّم مثلّجة."
+      }
+    },
+    "art-ssdq3k75sHNw3KPYZZiK9": {
+      "FR": {
+        "designation": "Citronnade Fraîche",
+        "shortDescription": "Acidulée et rafraîchissante",
+        "description": "Une citronnade fraîche, acidulée et légèrement sucrée, idéale par temps chaud."
+      },
+      "EN": {
+        "designation": "Fresh Lemonade",
+        "shortDescription": "Zesty and refreshing",
+        "description": "A fresh lemonade, tangy and lightly sweet, ideal on a hot day."
+      },
+      "AR": {
+        "designation": "عصير ليمون طازج",
+        "shortDescription": "منعش وحامض",
+        "description": "عصير ليمون طازج، حامض وحلو قليلًا، مثالي في الأيام الحارّة."
+      }
+    },
+    "art-cL70lqpuFMXl4_UWNHoHJ": {
+      "FR": {
+        "designation": "Eau Gazeuse Grande",
+        "shortDescription": "Grande bouteille pétillante",
+        "description": "Une grande bouteille d'eau gazeuse bien fraîche, à partager à table."
+      },
+      "EN": {
+        "designation": "Sparkling Water (Large)",
+        "shortDescription": "Large sparkling bottle",
+        "description": "A large bottle of chilled sparkling water to share at the table."
+      },
+      "AR": {
+        "designation": "مياه غازية كبيرة",
+        "shortDescription": "قارورة مياه غازية كبيرة",
+        "description": "قارورة كبيرة من المياه الغازية الباردة للمشاركة على الطاولة."
+      }
+    },
+    "art-2himLuGOLn_Li_1ZC9ZVC": {
+      "FR": {
+        "designation": "Eau Gazeuse Petite",
+        "shortDescription": "Petite bouteille pétillante",
+        "description": "Une petite bouteille d'eau gazeuse bien fraîche, pour accompagner votre repas."
+      },
+      "EN": {
+        "designation": "Sparkling Water (Small)",
+        "shortDescription": "Small sparkling bottle",
+        "description": "A small bottle of chilled sparkling water to go with your meal."
+      },
+      "AR": {
+        "designation": "مياه غازية صغيرة",
+        "shortDescription": "قارورة مياه غازية صغيرة",
+        "description": "قارورة صغيرة من المياه الغازية الباردة لترافق وجبتك."
+      }
+    },
+    "art-Lb2Wx1K3TMbtuP5c82KkU": {
+      "FR": {
+        "designation": "Eau Minérale Grandes (1.5L)",
+        "shortDescription": "Grande bouteille d'eau plate",
+        "description": "Une bouteille d'eau minérale de 1,5 L, fraîche et idéale à partager."
+      },
+      "EN": {
+        "designation": "Mineral Water Large (1.5L)",
+        "shortDescription": "Large still water",
+        "description": "A 1.5 L bottle of chilled mineral water, ideal for sharing."
+      },
+      "AR": {
+        "designation": "مياه معدنية كبيرة (1.5ل)",
+        "shortDescription": "قارورة مياه كبيرة",
+        "description": "قارورة مياه معدنية سعة 1.5 لتر، باردة ومثالية للمشاركة."
+      }
+    },
+    "art-H4z_OWB6yB27feAjUYvtj": {
+      "FR": {
+        "designation": "Eau Minérale Petite (0.5L)",
+        "shortDescription": "Petite bouteille d'eau plate",
+        "description": "Une bouteille d'eau minérale de 0,5 L, fraîche et pratique."
+      },
+      "EN": {
+        "designation": "Mineral Water Small (0.5L)",
+        "shortDescription": "Small still water",
+        "description": "A 0.5 L bottle of chilled mineral water, handy and refreshing."
+      },
+      "AR": {
+        "designation": "مياه معدنية صغيرة (0.5ل)",
+        "shortDescription": "قارورة مياه صغيرة",
+        "description": "قارورة مياه معدنية سعة 0.5 لتر، باردة وعملية."
+      }
+    },
+    "art-FIMy-xfLYEBX0g2NEcdp9": {
+      "FR": {
+        "designation": "Jus citron & fraise",
+        "shortDescription": "Acidulé et fruité",
+        "description": "Un mélange rafraîchissant de citron et de fraise, entre acidité et douceur."
+      },
+      "EN": {
+        "designation": "Lemon & Strawberry Juice",
+        "shortDescription": "Tangy and fruity",
+        "description": "A refreshing blend of lemon and strawberry, balancing tang and sweetness."
+      },
+      "AR": {
+        "designation": "عصير ليمون وفراولة",
+        "shortDescription": "حامض ومليء بالفاكهة",
+        "description": "مزيج منعش من الليمون والفراولة، بين الحموضة والحلاوة."
+      }
+    },
+    "art-cZHgaY7OMpUK6aJwPHSlA": {
+      "FR": {
+        "designation": "Jus de Fraise",
+        "shortDescription": "Fraises mixées, pure gourmandise",
+        "description": "Un jus de fraise onctueux et fruité, frais et gourmand."
+      },
+      "EN": {
+        "designation": "Strawberry Juice",
+        "shortDescription": "Blended strawberries, pure delight",
+        "description": "A smooth, fruity strawberry juice, fresh and indulgent."
+      },
+      "AR": {
+        "designation": "عصير فراولة",
+        "shortDescription": "فراولة مخفوقة بنكهة شهية",
+        "description": "عصير فراولة كثيف ومليء بالفاكهة، منعش وشهي."
+      }
+    },
+    "art-c1u8_FenjQQAAzdG_xvgP": {
+      "FR": {
+        "designation": "Jus de saison",
+        "shortDescription": "Le fruit du moment",
+        "description": "Un jus préparé avec le fruit de saison, selon ce que propose le marché."
+      },
+      "EN": {
+        "designation": "Seasonal Juice",
+        "shortDescription": "The fruit of the moment",
+        "description": "A juice made with whatever fruit is in season, depending on the market."
+      },
+      "AR": {
+        "designation": "عصير الموسم",
+        "shortDescription": "فاكهة الموسم",
+        "description": "عصير محضّر من فاكهة الموسم حسب ما يتوفّر في السوق."
+      }
+    },
+    "art-62cnNBvEbF1xvOj-jAygW": {
+      "FR": {
+        "designation": "Mojito",
+        "shortDescription": "Menthe et citron vert, sans alcool",
+        "description": "Un mojito sans alcool à la menthe fraîche et au citron vert, pétillant et désaltérant."
+      },
+      "EN": {
+        "designation": "Mojito",
+        "shortDescription": "Mint and lime, alcohol-free",
+        "description": "An alcohol-free mojito with fresh mint and lime, sparkling and thirst-quenching."
+      },
+      "AR": {
+        "designation": "موهيتو",
+        "shortDescription": "نعناع وليمون أخضر بدون كحول",
+        "description": "موهيتو خالٍ من الكحول بالنعناع الطازج والليمون الأخضر، فوّار ومنعش."
+      }
+    },
+    "art-m8_iXNHuRA-E1kwst9Uvi": {
+      "FR": {
+        "designation": "Soda / Canette",
+        "shortDescription": "Soda en canette bien frais",
+        "description": "Une canette de soda au choix, servie bien fraîche."
+      },
+      "EN": {
+        "designation": "Soda / Can",
+        "shortDescription": "Chilled canned soda",
+        "description": "A can of soda of your choice, served ice-cold."
+      },
+      "AR": {
+        "designation": "مشروب غازي / علبة",
+        "shortDescription": "مشروب غازي بارد في علبة",
+        "description": "علبة مشروب غازي من اختيارك، تُقدَّم باردة جدًا."
+      }
+    },
+    "art-Gmp4z1qtY_Wo-gX1sH8HT": {
+      "FR": {
+        "designation": "Amandes",
+        "shortDescription": "Des amandes pour votre thé",
+        "description": "Une dose d'amandes à ajouter à votre thé pour encore plus de gourmandise."
+      },
+      "EN": {
+        "designation": "Almonds",
+        "shortDescription": "Almonds for your tea",
+        "description": "A serving of almonds to add to your tea for extra indulgence."
+      },
+      "AR": {
+        "designation": "لوز",
+        "shortDescription": "حصة لوز لشايك",
+        "description": "حصة من اللوز تُضاف إلى شايك لمزيد من المتعة."
+      }
+    },
+    "art-maQ6hY0C7IE4XXqvqTdeh": {
+      "FR": {
+        "designation": "Dose Sirop",
+        "shortDescription": "Une touche de sirop",
+        "description": "Une dose de sirop pour parfumer et sucrer votre boisson."
+      },
+      "EN": {
+        "designation": "Syrup Shot",
+        "shortDescription": "A splash of syrup",
+        "description": "A shot of syrup to flavor and sweeten your drink."
+      },
+      "AR": {
+        "designation": "جرعة سيروب",
+        "shortDescription": "لمسة من السيروب",
+        "description": "جرعة من السيروب لتنكيه مشروبك وتحليته."
+      }
+    },
+    "art-NdQKgFLv6p_0ITq-vPM4K": {
+      "FR": {
+        "designation": "Nestlé",
+        "shortDescription": "Lait concentré sucré Nestlé",
+        "description": "Une dose de lait concentré sucré Nestlé pour adoucir votre café ou votre boisson."
+      },
+      "EN": {
+        "designation": "Nestlé",
+        "shortDescription": "Sweetened condensed milk",
+        "description": "A dose of Nestlé sweetened condensed milk to sweeten your coffee or drink."
+      },
+      "AR": {
+        "designation": "نستله",
+        "shortDescription": "حليب مكثّف محلّى",
+        "description": "جرعة من حليب نستله المكثّف المحلّى لتحلية قهوتك أو مشروبك."
+      }
+    },
+    "art-MR5_q3gUI1ezaKWNdeJaF": {
+      "FR": {
+        "designation": "Pignons",
+        "shortDescription": "Des pignons pour votre thé",
+        "description": "Une dose de pignons de pin à ajouter à votre thé, à la tunisienne."
+      },
+      "EN": {
+        "designation": "Pine Nuts",
+        "shortDescription": "Pine nuts for your tea",
+        "description": "A serving of pine nuts to add to your tea, Tunisian style."
+      },
+      "AR": {
+        "designation": "صنوبر",
+        "shortDescription": "حصة صنوبر لشايك",
+        "description": "حصة من الصنوبر تُضاف إلى شايك على الطريقة التونسية."
+      }
+    }
+  }
+}
