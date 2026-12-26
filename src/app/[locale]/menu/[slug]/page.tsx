@@ -7,11 +7,12 @@ import { AddToCartButton } from "@/components/menu/AddToCartButton";
 import { ProductCard } from "@/components/menu/ProductCard";
 import { Price } from "@/components/ui/Price";
 import { TagBadge } from "@/components/ui/TagBadge";
-import { intlLocale, isLocale, locales } from "@/i18n/config";
+import { intlLocale, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { getArticleBySlug, getArticleSlugs, getArticles } from "@/lib/data/repository";
 import { lp, SITE_URL } from "@/lib/paths";
+import { ogPhoto, pageMetadata } from "@/lib/seo";
 import { formatDiscount, formatPrice } from "@/lib/pricing";
 
 export const dynamicParams = false;
@@ -25,16 +26,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/menu/[sl
   if (!isLocale(locale)) return {};
   const a = await getArticleBySlug(locale, slug);
   if (!a) return {};
-  const path = `/menu/${slug}`;
-  return {
-    title: a.name,
-    description: `${a.shortDescription} — ${a.description}`.slice(0, 160),
-    alternates: {
-      canonical: lp(locale, path),
-      languages: Object.fromEntries(locales.map((l) => [l, lp(l, path)])),
-    },
-    openGraph: a.image ? { images: [{ url: a.image, width: 640, height: 640 }] } : undefined,
-  };
+  const description = `${a.shortDescription} — ${a.description}`;
+  return pageMetadata({
+    locale,
+    path: `/menu/${slug}`,
+    title: `${a.name} · ${formatPrice(a.finalPrice, locale)}`,
+    description: description.length > 160 ? `${description.slice(0, 157)}…` : description,
+    image: ogPhoto(a.image, a.name),
+  });
 }
 
 export default async function ProductPage({ params }: PageProps<"/[locale]/menu/[slug]">) {
@@ -49,14 +48,36 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/menu/
   const extras = article.isExtra ? [] : all.filter((a) => a.isExtra).slice(0, 6);
   const dateFmt = new Intl.DateTimeFormat(intlLocale[locale], { day: "numeric", month: "long", year: "numeric" });
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MenuItem",
-    name: article.name,
-    description: article.description,
-    image: article.image ? `${SITE_URL}${article.image}` : undefined,
-    offers: { "@type": "Offer", price: article.finalPrice, priceCurrency: "TND" },
-  };
+  const pageUrl = `${SITE_URL}${lp(locale, `/menu/${article.slug}`)}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "MenuItem",
+      name: article.name,
+      description: article.description,
+      url: pageUrl,
+      inLanguage: locale,
+      image: article.image ? `${SITE_URL}${article.image}` : undefined,
+      ...(article.tags.includes("vegetarian") ? { suitableForDiet: "https://schema.org/VegetarianDiet" } : {}),
+      offers: {
+        "@type": "Offer",
+        price: article.finalPrice,
+        priceCurrency: "TND",
+        availability: "https://schema.org/InStock",
+        ...(article.discount ? { priceValidUntil: article.discount.endDate.slice(0, 10) } : {}),
+        seller: { "@id": `${SITE_URL}/#restaurant` },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Al Raouche", item: `${SITE_URL}${lp(locale)}` },
+        { "@type": "ListItem", position: 2, name: dict.menu.title, item: `${SITE_URL}${lp(locale, "/menu")}` },
+        { "@type": "ListItem", position: 3, name: article.name, item: pageUrl },
+      ],
+    },
+  ];
 
   return (
     <div className="pb-tabbar lg:pb-20">

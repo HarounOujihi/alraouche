@@ -69,7 +69,7 @@ export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" 
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={dict.common.actions.language}
+        aria-label={`${dict.common.actions.language}: ${localeLabel[locale].short}`}
         className="btn btn-ghost btn-sm gap-1.5 px-3"
       >
         <Languages className="size-4" aria-hidden />
@@ -94,7 +94,7 @@ export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" 
               }`}
             >
               {localeLabel[l].native}
-              <span className="text-[0.6875rem] font-extrabold text-gold">{localeLabel[l].short}</span>
+              <span className="text-[0.6875rem] font-extrabold text-gold-deep">{localeLabel[l].short}</span>
             </button>
           ))}
         </div>

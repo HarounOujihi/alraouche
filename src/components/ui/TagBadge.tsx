@@ -3,7 +3,7 @@ import type { TagSlug } from "@/lib/data/types";
 
 const style: Record<TagSlug, { icon: typeof Flame; className: string }> = {
   signature: { icon: Star, className: "bg-ink text-gold-light" },
-  "best-seller": { icon: TrendingUp, className: "bg-gold/15 text-[#8a6a33]" },
+  "best-seller": { icon: TrendingUp, className: "bg-gold/15 text-gold-deep" },
   spicy: { icon: Flame, className: "bg-sumac-soft text-sumac" },
   vegetarian: { icon: Leaf, className: "bg-cedar-soft text-cedar" },
   sharing: { icon: Users, className: "bg-sand text-ink-soft" },

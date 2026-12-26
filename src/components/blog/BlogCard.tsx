@@ -92,7 +92,7 @@ export function BlogCard({
               </span>
             )}
             {post.category && (
-              <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.6875rem] font-extrabold text-[#8a6a33]">
+              <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.6875rem] font-extrabold text-gold-deep">
                 {post.category.name}
               </span>
             )}

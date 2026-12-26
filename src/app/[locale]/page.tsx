@@ -9,7 +9,7 @@ import { LocationMap } from "@/components/map/LocationMap";
 import { ProductCard } from "@/components/menu/ProductCard";
 import { OpenNowBadge } from "@/components/OpenNowBadge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { intlLocale, isLocale, locales, type Locale } from "@/i18n/config";
+import { intlLocale, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import {
@@ -22,31 +22,36 @@ import {
 import type { RestaurantInfo } from "@/lib/data/types";
 import { groupHours } from "@/lib/hours";
 import { lp, mapsLinks, SITE_URL } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).home;
-  return {
-    title: { absolute: `Al Raouche · ${t.meta.title}` },
+  return pageMetadata({
+    locale,
+    path: "/",
+    title: `Al Raouche · ${t.meta.title}`,
+    absoluteTitle: true,
     description: t.meta.description,
-    alternates: {
-      canonical: lp(locale),
-      languages: Object.fromEntries(locales.map((l) => [l, lp(l)])),
-    },
-  };
+  });
 }
 
 function restaurantJsonLd(info: RestaurantInfo, locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
+    "@id": `${SITE_URL}/#restaurant`,
     name: "Al Raouche",
     alternateName: "الروشة",
+    slogan: "Spécialités libanaises & grillades",
+    hasMenu: `${SITE_URL}${lp(locale, "/menu")}`,
+    areaServed: { "@type": "City", name: "Sousse" },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${info.latitude},${info.longitude}`,
+    availableLanguage: ["fr", "en", "ar"],
     servesCuisine: ["Lebanese", "Middle Eastern", "Grill"],
     telephone: info.phone,
     url: `${SITE_URL}${lp(locale)}`,
-    menu: `${SITE_URL}${lp(locale, "/menu")}`,
     image: `${SITE_URL}/images/categories/plats-grillades-libanaises.webp`,
     logo: `${SITE_URL}/brand/emblem.png`,
     priceRange: "$$",
@@ -110,7 +115,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="grain pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -top-40 -end-40 size-[36rem] rounded-full bg-gold/10 blur-3xl" />
         <div className="container-page relative grid items-center gap-10 pt-4 pb-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-10 lg:pb-24">
-          <div className="animate-rise">
+          <div>
             <OpenNowBadge hours={info.hours} className="mb-5" />
             <p className="eyebrow mb-4">{t.hero.eyebrow}</p>
             <h1 className="heading-xl text-balance">
@@ -140,19 +145,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="relative">
             <div className="grid grid-cols-3 gap-3 sm:gap-4">
               {HERO.map((h, i) => (
-                <div
-                  key={h.src}
-                  className={`relative overflow-hidden arch bg-sand shadow-lift ${h.className}`}
-                  style={{ animationDelay: `${120 + i * 120}ms` }}
-                >
+                <div key={h.src} className={`relative overflow-hidden arch bg-sand shadow-lift ${h.className}`}>
                   <Image
                     src={h.src}
                     alt=""
                     width={640}
                     height={640}
-                    priority
+                    priority={i === 1}
                     sizes="(min-width: 1024px) 15vw, 30vw"
-                    className="aspect-[3/5] w-full object-cover animate-rise"
+                    className="aspect-[3/5] w-full object-cover"
                   />
                 </div>
               ))}
@@ -407,7 +408,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                         />
                       )}
                     </div>
-                    <p className="mt-3 text-xs font-bold text-gold">
+                    <p className="mt-3 text-xs font-bold text-gold-deep">
                       {p.category?.name} · {p.readingMinutes} min
                     </p>
                     <h3 className="mt-1 font-display text-xl leading-snug font-semibold text-balance group-hover:text-gold">

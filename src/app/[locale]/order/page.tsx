@@ -5,7 +5,7 @@ import { OrderConfirmation, OrderSkeleton } from "@/components/cart/OrderConfirm
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getRestaurant } from "@/lib/data/repository";
-import { lp } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/order";
 
@@ -13,15 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/order">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).cart.meta;
-  return {
-    title: t.orderTitle,
-    description: t.orderDescription,
-    robots: { index: false },
-    alternates: {
-      canonical: lp(locale, PATH),
-      languages: { fr: lp("fr", PATH), en: lp("en", PATH), ar: lp("ar", PATH) },
-    },
-  };
+  return pageMetadata({ locale, path: PATH, title: t.orderTitle, description: t.orderDescription, noIndex: true });
 }
 
 export default async function OrderPage({ params }: PageProps<"/[locale]/order">) {

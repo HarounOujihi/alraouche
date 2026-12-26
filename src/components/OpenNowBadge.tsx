@@ -32,7 +32,7 @@ export function OpenNowBadge({ hours, className = "" }: { hours: OpeningDay[]; c
         <span className={`relative size-2 rounded-full ${status.open ? "bg-cedar" : "bg-sumac"}`} />
       </span>
       {status.open ? h.openNow : h.closedNow}
-      <span className="font-semibold opacity-80">
+      <span className="font-semibold">
         ·{" "}
         {status.open
           ? fill(h.closesAt, { time: status.closesAt })

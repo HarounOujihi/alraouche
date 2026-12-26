@@ -6,7 +6,7 @@ import { BlogList } from "@/components/blog/BlogList";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getBlogCategories, getBlogPosts } from "@/lib/data/repository";
-import { lp } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/blog";
 
@@ -14,14 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).blog;
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: {
-      canonical: lp(locale, PATH),
-      languages: { fr: lp("fr", PATH), en: lp("en", PATH), ar: lp("ar", PATH) },
-    },
-  };
+  return pageMetadata({ locale, path: PATH, title: t.meta.title, description: t.meta.description });
 }
 
 export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) {

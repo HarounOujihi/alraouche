@@ -6,7 +6,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  images: { unoptimized: true },
+  // No image server in a static export: pre-sized copies picked by a custom loader.
+  // Widths match the generated variants (scripts/image-variants.py) + the 640px originals.
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    imageSizes: [160, 320, 480],
+    deviceSizes: [640],
+  },
   // The dev badge sits where the mobile tab bar lives.
   devIndicators: false,
   turbopack: {

@@ -13,6 +13,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { getArticlesByIds, getBlogPost, getBlogPosts } from "@/lib/data/repository";
 import { lp, SITE_URL } from "@/lib/paths";
+import { ogPhoto, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -28,24 +29,20 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
   if (!isLocale(locale)) return {};
   const post = await getBlogPost(locale, slug);
   if (!post) return {};
-  const languages = Object.fromEntries(
-    Object.entries(post.slugs).map(([l, s]) => [l, lp(l as Locale, `/blog/${s}`)]),
-  );
-  return {
-    title: { absolute: post.metaTitle },
+  const paths = Object.fromEntries(Object.entries(post.slugs).map(([l, s]) => [l, `/blog/${s}`])) as Partial<
+    Record<Locale, string>
+  >;
+  return pageMetadata({
+    locale,
+    path: `/blog/${slug}`,
+    paths,
+    title: post.metaTitle,
+    absoluteTitle: true,
     description: post.metaDescription,
-    alternates: { canonical: lp(locale, `/blog/${slug}`), languages },
-    openGraph: {
-      type: "article",
-      siteName: "Al Raouche",
-      title: post.metaTitle,
-      description: post.metaDescription,
-      url: lp(locale, `/blog/${slug}`),
-      publishedTime: post.publishedAt,
-      section: post.category?.name,
-      images: post.cover ? [{ url: post.cover, width: 640, height: 640, alt: post.title }] : undefined,
-    },
-  };
+    image: ogPhoto(post.cover, post.title),
+    type: "article",
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/[locale]/blog/[slug]">) {

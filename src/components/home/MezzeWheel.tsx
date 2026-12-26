@@ -113,7 +113,7 @@ export function MezzeWheel({ dishes, t }: { dishes: MenuArticle[]; t: HomeMessag
         <div className="mx-auto mt-6 min-h-[9.5rem] max-w-md text-start lg:mx-0" aria-live="polite">
           {picked && (
             <div className="animate-rise">
-              <p className="mb-2 text-sm font-bold text-gold">{t.result}</p>
+              <p className="mb-2 text-sm font-bold text-gold-deep">{t.result}</p>
               <ProductCard article={picked} />
             </div>
           )}

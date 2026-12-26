@@ -3,24 +3,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Emblem } from "@/components/brand/Emblem";
 import { ProductCard } from "@/components/menu/ProductCard";
-import { intlLocale, isLocale, locales } from "@/i18n/config";
+import { intlLocale, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { getDiscountedArticles } from "@/lib/data/repository";
-import { lp } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/promotions">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).menu.promotions;
-  return {
-    title: t.title,
-    description: t.subtitle,
-    alternates: {
-      canonical: lp(locale, "/promotions"),
-      languages: Object.fromEntries(locales.map((l) => [l, lp(l, "/promotions")])),
-    },
-  };
+  return pageMetadata({ locale, path: "/promotions", title: t.title, description: t.subtitle });
 }
 
 export default async function PromotionsPage({ params }: PageProps<"/[locale]/promotions">) {

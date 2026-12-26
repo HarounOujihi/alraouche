@@ -5,13 +5,15 @@
 @theme {
   --color-ink: #3a2426;
   --color-ink-soft: #5e4547;
-  --color-ink-muted: #8a7270;
+  --color-ink-muted: #75605e;
   --color-cream: #f7f0e3;
   --color-paper: #fbf8f2;
   --color-sand: #efe4d1;
   --color-sand-deep: #e3d3b8;
   --color-gold: #b08a4a;
   --color-gold-light: #d9bf88;
+  /* gold for text/buttons on light backgrounds (≥4.5:1 contrast) */
+  --color-gold-deep: #7d5f2e;
   --color-sumac: #b23a2f;
   --color-sumac-soft: #f6e2dc;
   --color-cedar: #2f5d46;
@@ -211,12 +213,12 @@ body {
     background: var(--color-night);
   }
   .btn-gold {
-    background: var(--color-gold);
+    background: #8a6a33;
     color: #fff;
     box-shadow: var(--shadow-soft);
   }
   .btn-gold:hover {
-    background: #9a7639;
+    background: var(--color-gold-deep);
   }
   .btn-outline {
     border: 1.5px solid currentColor;
@@ -248,7 +250,10 @@ body {
     font-weight: 800;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-deep);
+  }
+  :is(.bg-ink, .bg-night) .eyebrow {
+    color: var(--color-gold-light);
   }
   [dir="rtl"] .eyebrow {
     letter-spacing: 0;

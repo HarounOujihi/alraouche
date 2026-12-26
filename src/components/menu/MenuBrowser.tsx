@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import Image from "next/image";
+import { CatalogImage } from "@/components/ui/CatalogImage";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { TagBadge } from "@/components/ui/TagBadge";
 import { fill } from "@/i18n/format";
@@ -118,7 +118,7 @@ export function MenuBrowser({
                 type="button"
                 onClick={() => setTag(tag === f ? null : f)}
                 aria-pressed={tag === f}
-                className={`shrink-0 rounded-full p-0.5 transition ${tag === f ? "ring-2 ring-ink" : "opacity-85 hover:opacity-100"}`}
+                className={`shrink-0 rounded-full p-0.5 transition ${tag === f ? "ring-2 ring-ink" : ""}`}
               >
                 <TagBadge tag={f} label={dict.common.tags[f]} />
               </button>
@@ -138,7 +138,7 @@ export function MenuBrowser({
                   }`}
                 >
                   {c.image && (
-                    <Image src={c.image} alt="" width={64} height={64} className="size-7 rounded-full object-cover" />
+                    <CatalogImage src={c.image} alt="" width={64} height={64} sizes="28px" className="size-7 rounded-full object-cover" />
                   )}
                   {c.name}
                 </a>
@@ -152,10 +152,17 @@ export function MenuBrowser({
         )}
 
         {sections.map(({ category, items }, si) => (
-          <section key={category.id} id={category.slug} data-menu-section className="scroll-mt-[calc(var(--header-h)+9.5rem)] pt-8">
+          <section
+            key={category.id}
+            id={category.slug}
+            data-menu-section
+            // Off-screen sections skip style/layout until scrolled near (big win on phones).
+            className={`scroll-mt-[calc(var(--header-h)+9.5rem)] pt-8 ${si > 1 ? "[contain-intrinsic-size:auto_900px] [content-visibility:auto]" : ""}`}
+          >
             <header className="mb-4 flex items-end gap-4">
               {category.image && (
-                <Image
+                <CatalogImage
+                  sizes="64px"
                   src={category.image}
                   alt=""
                   width={160}

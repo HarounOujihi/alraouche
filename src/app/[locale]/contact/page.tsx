@@ -11,6 +11,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { getDeliveryArticle, getRestaurant } from "@/lib/data/repository";
 import { lp, mapsLinks } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 import { formatPrice } from "@/lib/pricing";
 
 const PATH = "/contact";
@@ -19,14 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).contact;
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: {
-      canonical: lp(locale, PATH),
-      languages: { fr: lp("fr", PATH), en: lp("en", PATH), ar: lp("ar", PATH) },
-    },
-  };
+  return pageMetadata({ locale, path: PATH, title: t.meta.title, description: t.meta.description });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {

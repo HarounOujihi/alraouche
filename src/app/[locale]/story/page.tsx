@@ -10,6 +10,7 @@ import { isLocale, localeDir } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { lp } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/story";
 
@@ -41,15 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/story">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).story;
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: {
-      canonical: lp(locale, PATH),
-      languages: { fr: lp("fr", PATH), en: lp("en", PATH), ar: lp("ar", PATH) },
-    },
-    openGraph: { images: [{ url: "/images/categories/plats-grillades-libanaises.webp", width: 640, height: 640 }] },
-  };
+  return pageMetadata({ locale, path: PATH, title: t.meta.title, description: t.meta.description });
 }
 
 export default async function StoryPage({ params }: PageProps<"/[locale]/story">) {
@@ -322,7 +315,7 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/story">
             <div key={w.term} className="card flex flex-col p-5 transition-shadow hover:shadow-lift sm:p-6">
               <dt className="flex items-baseline justify-between gap-3">
                 <span className="font-display text-2xl font-semibold">{w.term}</span>
-                <span dir="auto" className="font-display text-lg text-gold">
+                <span dir="auto" className="font-display text-lg text-gold-deep">
                   {w.native}
                 </span>
               </dt>

@@ -43,7 +43,7 @@ Legend: `[x]` done · `[ ]` to do · `(next)` planned for the API/app phase
 - [x] Blog: 4 posts × 3 languages (`BlogPost.language` + `translationOf`), per-language `BlogPostCategory`
 - [x] Working hours (`WorkingHour`) — **placeholder hours (11:00–00:00, Fri–Sat until 01:00), to confirm with the restaurant**
 - [ ] Exact restaurant coordinates: current pin (35.8304, 10.6046) is the geocoded Rue des Palmiers (postcode 4039, Sahloul); used by the map, JSON-LD and Waze/Apple links
-- [ ] Confirm with the restaurant: hours, email, site domain (`NEXT_PUBLIC_SITE_URL`, default `https://alraouche.tn`), story copy
+- [ ] Confirm with the restaurant: hours, email, site domain (`NEXT_PUBLIC_SITE_URL`, default `https://alraouche.vercel.app`), story copy
 - [x] `src/lib/data/repository.ts`: the only module pages import; async functions with the API's shapes
 - [ ] (next) Swap repository internals for `fetch()` to the multi-tenant API (`idOrg`/`idEtb` = `al-raouche`)
 - [ ] (next) Re-validate prices and vouchers server-side at order time

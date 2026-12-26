@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CatalogImage } from "@/components/ui/CatalogImage";
 import Link from "next/link";
 import { Price } from "@/components/ui/Price";
 import { TagBadge } from "@/components/ui/TagBadge";
@@ -37,7 +37,7 @@ export function ProductCard({
       <article className="group relative flex h-full flex-col">
         <Link href={href} className="relative block overflow-hidden arch bg-sand">
           {article.image && (
-            <Image
+            <CatalogImage
               src={article.image}
               alt={article.name}
               width={640}
@@ -93,7 +93,7 @@ export function ProductCard({
       <div className="relative shrink-0">
         <div className="size-28 overflow-hidden rounded-2xl bg-sand sm:size-32">
           {article.image && (
-            <Image
+            <CatalogImage
               src={article.image}
               alt=""
               width={320}

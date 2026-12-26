@@ -284,7 +284,7 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
                   {l.image && <Image src={l.image} alt="" width={96} height={96} sizes="48px" className="size-full object-cover" />}
                 </div>
                 <p className="min-w-0 flex-1 text-sm leading-snug">
-                  <span className="font-extrabold tabular-nums text-gold">{l.qty}×</span> <span className="font-semibold">{l.names[locale]}</span>
+                  <span className="font-extrabold tabular-nums text-gold-deep">{l.qty}×</span> <span className="font-semibold">{l.names[locale]}</span>
                 </p>
                 <span className="text-sm font-bold tabular-nums">{formatPrice(l.qty * l.finalPrice, locale)}</span>
               </li>
