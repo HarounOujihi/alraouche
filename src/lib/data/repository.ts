@@ -7,7 +7,7 @@ import "server-only";
 import { cache } from "react";
 import { languageCode, locales, type Locale } from "@/i18n/config";
 import { mediaUrl } from "@/lib/media";
-import { discountAmount, isDiscountActive, round } from "@/lib/pricing";
+import { isDiscountActive, round } from "@/lib/pricing";
 import type { DayOfWeek, LanguageCode, ProfitType } from "@/types/schema";
 import { CATALOG_REVALIDATE, gateway, scope } from "./gateway";
 import { BLOG, CATALOG, RESTAURANT } from "./queries";
@@ -58,10 +58,20 @@ interface ArticleNode {
   saleUnit: string | null;
   isExtra: boolean | null;
   isBillingExtra: boolean | null;
+  /** Decimal string, e.g. "14.000" */
+  taxedPrice: string | null;
   articleTranslationsByIdArticle: Nodes<Translation>;
   articleCategoriesByIdArticle: Nodes<{ idCategory: string }>;
   articleTagsByIdArticle: Nodes<{ tagByIdTag: { slug: string; isActive: boolean } | null }>;
-  pricingsByIdArticle: Nodes<{ id: string; salePrice: number; effectDate: string }>;
+  pricingsByIdArticle: Nodes<{
+    id: string;
+    effectDate: string;
+    purchasePrice: number;
+    fees: number;
+    profitMargin: number;
+    profitType: ProfitType | null;
+    taxByIdTax: { value: number } | null;
+  }>;
   discountsByIdArticle: Nodes<{ id: string; value: number; profitType: ProfitType; startDate: string; endDate: string }>;
   mediaByIdArticle: Nodes<{ path: string }>;
 }
@@ -138,11 +148,24 @@ function localizedNames(a: ArticleNode): Localized {
   ) as Localized;
 }
 
-/** Latest pricing already in effect. */
-function currentPricing(a: ArticleNode, now: number) {
-  let current: ArticleNode["pricingsByIdArticle"]["nodes"][number] | undefined;
-  for (const p of a.pricingsByIdArticle.nodes) if (Date.parse(utc(p.effectDate)) <= now) current = p;
-  return current;
+/**
+ * Prices exactly as `placeOrder` charges them. `finalPrice` is the gateway's `taxedPrice` (SQL `taxed_price()`);
+ * the price before discount mirrors that function without the discount: (purchase + fees + margin) × (1 + tax).
+ */
+function priceOf(a: ArticleNode, now: number) {
+  let pricing: ArticleNode["pricingsByIdArticle"]["nodes"][number] | undefined;
+  for (const p of a.pricingsByIdArticle.nodes) if (Date.parse(utc(p.effectDate)) <= now) pricing = p;
+  const finalPrice = Number(a.taxedPrice ?? 0);
+  // Like the SQL: the active discount that started last.
+  const discount = a.discountsByIdArticle.nodes
+    .map((x) => ({ ...x, startDate: utc(x.startDate), endDate: utc(x.endDate) }))
+    .filter((x) => isDiscountActive(x, now))
+    .at(-1);
+  if (!pricing || !discount) return { pricing, price: finalPrice, finalPrice, discount: undefined };
+  const cost = pricing.purchasePrice + pricing.fees;
+  const untaxed = cost + (pricing.profitType === "PERCENT" ? (cost * pricing.profitMargin) / 100 : pricing.profitMargin);
+  const price = round(untaxed * (1 + (pricing.taxByIdTax?.value ?? 0) / 100));
+  return { pricing, price, finalPrice, discount };
 }
 
 function toCategory(c: CategoryNode, locale: Locale, count: number): MenuCategory {
@@ -160,12 +183,8 @@ function toCategory(c: CategoryNode, locale: Locale, count: number): MenuCategor
 
 function toMenuArticle({ node: a, category }: Catalog["menu"][number], locale: Locale, now: number): MenuArticle {
   const tr = pick(a.articleTranslationsByIdArticle.nodes, locale);
-  const pricing = currentPricing(a, now);
-  const price = pricing?.salePrice ?? 0;
-  const d = a.discountsByIdArticle.nodes
-    .map((x) => ({ ...x, startDate: utc(x.startDate), endDate: utc(x.endDate) }))
-    .find((x) => isDiscountActive(x, now));
-  const amount = d ? discountAmount(price, d) : 0;
+  const { pricing, price, finalPrice, discount: d } = priceOf(a, now);
+  const amount = round(price - finalPrice);
   const paths = a.mediaByIdArticle.nodes.length ? a.mediaByIdArticle.nodes.map((m) => m.path) : [a.media, ...(a.gallery ?? [])];
   const gallery = paths.map(mediaUrl).filter((u): u is string => u !== null);
   return {
@@ -181,8 +200,8 @@ function toMenuArticle({ node: a, category }: Catalog["menu"][number], locale: L
     categorySlug: category.slug ?? category.id,
     categoryName: text(pick(category.categoryTranslationsByIdCategory.nodes, locale)?.designation, category.designation),
     price,
-    finalPrice: round(price - amount),
-    discount: d ? { id: d.id, profitType: d.profitType, value: d.value, amount, endDate: d.endDate } : null,
+    finalPrice,
+    discount: d && amount > 0 ? { id: d.id, profitType: d.profitType, value: d.value, amount, endDate: d.endDate } : null,
     tags: a.articleTagsByIdArticle.nodes
       .map((at) => at.tagByIdTag)
       .filter((t) => t !== null && t.isActive && isTagSlug(t.slug))
@@ -249,11 +268,11 @@ export async function getCartCatalog(): Promise<CartArticle[]> {
 export async function getDeliveryArticle(): Promise<DeliveryArticle> {
   const { delivery: a } = await loadCatalog();
   if (!a) throw new Error("The catalogue has no published billing-extra (delivery) article");
-  const pricing = currentPricing(a, Date.now());
+  const { pricing, finalPrice } = priceOf(a, Date.now());
   return {
     id: a.id,
     names: localizedNames(a),
-    price: pricing?.salePrice ?? 0,
+    price: finalPrice,
     idPricing: pricing?.id ?? null,
     idUnit: a.saleUnit,
   };

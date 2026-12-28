@@ -22,8 +22,11 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   preload: false,
 });
 
-export const dynamicParams = false;
-/** Pages are regenerated in the background at most every 5 minutes (CATALOG_REVALIDATE). */
+/**
+ * Pages are regenerated in the background at most every 5 minutes (CATALOG_REVALIDATE). No `dynamicParams = false`
+ * here: it would apply to every child route and turn dishes or posts added after the build into 404s.
+ * Unknown locales still 404 through `notFound()` below.
+ */
 export const revalidate = 300;
 
 export function generateStaticParams() {

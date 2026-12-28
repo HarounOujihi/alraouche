@@ -17,7 +17,10 @@ export const env = {
   get etbId() {
     return required("ETB_ID");
   },
-  /** Read-only service token: the gateway hides opening hours, tags and the blog from anonymous callers. */
+  /**
+   * System (super-admin) token, used here for reads only: the gateway hides opening hours, tags and the blog from
+   * anonymous callers. It can write too, so it must never leave the server.
+   */
   get systemToken() {
     return required("SYS_TOKEN");
   },
@@ -41,7 +44,7 @@ const TRANSIENT_STATUS = new Set([502, 503, 504]);
 interface GatewayOptions {
   /** Cache the answer for this many seconds. Omit for mutations: they are never cached. */
   revalidate?: number;
-  /** Send the read-only service token. Orders are placed as an anonymous guest, without it. */
+  /** Send the system token (reads only). Orders are placed as an anonymous guest, without it. */
   asSystem?: boolean;
 }
 

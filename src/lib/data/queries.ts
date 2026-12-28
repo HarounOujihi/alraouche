@@ -41,6 +41,8 @@ export const CATALOG = /* GraphQL */ `
         saleUnit
         isExtra
         isBillingExtra
+        # What placeOrder charges: SQL taxed_price(), current pricing minus the active discount, plus tax
+        taxedPrice
         articleTranslationsByIdArticle {
           ${TRANSLATIONS}
         }
@@ -60,8 +62,14 @@ export const CATALOG = /* GraphQL */ `
         pricingsByIdArticle(orderBy: EFFECT_DATE_ASC) {
           nodes {
             id
-            salePrice
             effectDate
+            purchasePrice
+            fees
+            profitMargin
+            profitType
+            taxByIdTax {
+              value
+            }
           }
         }
         discountsByIdArticle(filter: { idClient: { isNull: true } }, orderBy: START_DATE_ASC) {

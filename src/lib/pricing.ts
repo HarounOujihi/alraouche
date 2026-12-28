@@ -26,12 +26,6 @@ export function isDiscountActive(d: { startDate: string; endDate: string }, now 
   return Date.parse(d.startDate) <= now && now <= Date.parse(d.endDate);
 }
 
-/** TND saved per unit by an article discount, never more than the price. */
-export function discountAmount(price: number, d: DiscountRule) {
-  const raw = d.profitType === "PERCENT" ? (price * d.value) / 100 : d.value;
-  return round(Math.min(Math.max(raw, 0), price));
-}
-
 const formatters = new Map<string, Intl.NumberFormat>();
 function formatter(locale: Locale, fraction: number) {
   const key = `${locale}:${fraction}`;

@@ -31,7 +31,7 @@ Legend: `[x]` done · `[ ]` to do · `(next)` planned for the API/app phase
 ## 2. Data layer (Sawi gateway)
 
 - [x] `src/lib/data/repository.ts`: the only module pages import; reads the gateway (`SERVER_URL`, scope `ORG_ID:ETB_ID`)
-      with the read-only `SYS_TOKEN` (hours, tags and blog are hidden from anonymous callers)
+      with the system token `SYS_TOKEN`, for reads only (hours, tags and blog are hidden from anonymous callers)
 - [x] Catalogue in one query: categories, published articles, FR/EN/AR translations, current pricing, active discounts,
       tags, photos; delivery = the `isBillingExtra` article
 - [x] Establishment (phone, address, coordinates, cover) and `WorkingHour`
