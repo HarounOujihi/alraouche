@@ -4,8 +4,8 @@ import { ArrowRight, Banknote, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
-import { useCart, useHydrated } from "@/lib/cart-store";
-import type { DeliveryArticle } from "@/lib/data/types";
+import { useCart, useCartSync, useHydrated } from "@/lib/cart-store";
+import type { CartArticle, DeliveryArticle } from "@/lib/data/types";
 import { lp } from "@/lib/paths";
 import { formatPrice } from "@/lib/pricing";
 import { CartEmptyState, CartSkeleton } from "./CartEmptyState";
@@ -14,9 +14,10 @@ import { CouponField } from "./CouponField";
 import { TotalsBlock } from "./TotalsBlock";
 import { useCartPricing } from "./useCartPricing";
 
-export function CartView({ delivery }: { delivery: DeliveryArticle }) {
+export function CartView({ delivery, catalog }: { delivery: DeliveryArticle; catalog: CartArticle[] }) {
   const { locale, dict } = useI18n();
   const hydrated = useHydrated();
+  useCartSync(catalog);
   const pricing = useCartPricing(delivery.price);
   const clear = useCart((s) => s.clear);
   const t = dict.cart;

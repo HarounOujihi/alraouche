@@ -1,14 +1,19 @@
 import type { Locale } from "@/i18n/config";
 import type { CartLine } from "@/lib/cart-store";
-import type { DeliveryArticle, Localized } from "@/lib/data/types";
-import { computeTotals, round, type Totals } from "@/lib/pricing";
-import type { Header, Movement, Voucher } from "@/types/schema";
+import type { CartArticle, Localized } from "@/lib/data/types";
+import type { Totals } from "@/lib/pricing";
 
-const ID_ORG = "org-al-raouche";
-const ID_ETB = "al-raouche";
-const DEFAULT_UNIT = "unit-unite";
 const ORDERS_KEY = "alraouche:orders";
 const MAX_STORED_ORDERS = 30;
+export const NOTE_MAX = 500;
+/** Most portions of one dish in a cart line */
+export const MAX_QTY = 50;
+
+/** Tunisian number: 8 digits (first 2–9), optional +216 / 00216 prefix, spaces, dots or dashes allowed. */
+export function normalizePhone(raw: string) {
+  const m = raw.replace(/[\s.\-()]/g, "").match(/^(?:\+216|00216)?([2-9]\d{7})$/);
+  return m ? `+216${m[1]}` : null;
+}
 
 export interface OrderCustomer {
   name: string;
@@ -19,126 +24,40 @@ export interface OrderCustomer {
   landmark: string | null;
 }
 
-/** Snapshot of a cart line kept with the order for the confirmation recap. */
-export type StoredOrderLine = Pick<CartLine, "articleId" | "names" | "image" | "qty" | "price" | "finalPrice">;
-
-export interface StoredOrder {
-  header: Header;
-  movements: Movement[];
-  totals: Totals;
-  lines: StoredOrderLine[];
-  customer: OrderCustomer;
-  delivery: { names: Localized; price: number };
-  voucherCode: string | null;
-}
-
-export interface BuildOrderInput {
-  lines: CartLine[];
-  voucher: Voucher | null;
-  delivery: DeliveryArticle;
-  customer: OrderCustomer;
-  note: string | null;
-  locale: Locale;
-  now?: Date;
-}
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** `CMD-261226-4F7K`: order date (YYMMDD) + 4 random base36 characters. */
-export function orderReference(now = new Date()) {
-  const date = `${pad(now.getFullYear() % 100)}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-  const bytes = crypto.getRandomValues(new Uint8Array(4));
-  const suffix = Array.from(bytes, (b) => (b % 36).toString(36)).join("").toUpperCase();
-  return `CMD-${date}-${suffix}`;
-}
-
 export const formatAddress = (c: Pick<OrderCustomer, "street" | "landmark">) =>
   c.landmark ? `${c.street} — ${c.landmark}` : c.street;
 
-/**
- * Builds an `ORDER` document (Header + one Movement per line + the delivery
- * billing extra), ready for the API. Tax is 0: taxed = untaxed amounts.
- */
-export function buildOrder({ lines, voucher, delivery, customer, note, locale, now = new Date() }: BuildOrderInput): StoredOrder {
-  const totals = computeTotals(lines, delivery.price, voucher);
-  const idHeader = crypto.randomUUID();
+/** Sent by the checkout to the `placeOrder` server action. */
+export interface OrderRequest {
+  locale: Locale;
+  /** `finalPrice` is the unit price the customer saw: the order is refused if it changed since. */
+  lines: { articleId: string; qty: number; finalPrice: number }[];
+  couponCode: string | null;
+  customer: OrderCustomer;
+  note: string | null;
+  /** Total the customer saw, delivery included */
+  expectedTotal: number;
+}
 
-  const movement = (m: Omit<Movement, "id" | "idOrg" | "idEtb" | "idHeader" | "options" | "idTax" | "untaxedAmount">): Movement => ({
-    id: crypto.randomUUID(),
-    idOrg: ID_ORG,
-    idEtb: ID_ETB,
-    idHeader,
-    options: [],
-    idTax: null,
-    untaxedAmount: m.taxedAmount,
-    ...m,
-  });
+export type OrderResult =
+  | { ok: true; reference: string; createdAt: string }
+  /** `catalog`: current prices, to refresh the cart with */
+  | { ok: false; error: "pricesChanged"; catalog: CartArticle[] }
+  | { ok: false; error: "invalid" | "failed" };
 
-  const movements = lines.map((l) =>
-    movement({
-      idArticle: l.articleId,
-      qty: l.qty,
-      idUnit: l.idUnit ?? DEFAULT_UNIT,
-      idPricing: l.idPricing,
-      idDiscount: l.idDiscount,
-      taxedAmount: round(l.qty * l.finalPrice),
-      metadata: { name: l.names[locale], unitPrice: l.price, finalPrice: l.finalPrice },
-    }),
-  );
-  movements.push(
-    movement({
-      idArticle: delivery.id,
-      qty: 1,
-      idUnit: delivery.idUnit ?? DEFAULT_UNIT,
-      idPricing: delivery.idPricing,
-      idDiscount: null,
-      taxedAmount: totals.delivery,
-      metadata: { name: delivery.names[locale], billingExtra: true, waived: totals.deliveryWaived },
-    }),
-  );
+/** Snapshot of a cart line kept with the order for the confirmation recap. */
+export type StoredOrderLine = Pick<CartLine, "articleId" | "names" | "image" | "qty" | "price" | "finalPrice">;
 
-  const header: Header = {
-    id: idHeader,
-    idOrg: ID_ORG,
-    idEtb: ID_ETB,
-    idClient: null,
-    reference: orderReference(now),
-    status: "UNPAID",
-    docType: "ORDER",
-    untaxedAmount: totals.total,
-    taxedAmount: totals.total,
-    deliveryClientName: customer.name,
-    deliveryPhone: customer.phone,
-    deliveryEmail: customer.email,
-    deliveryAddress: formatAddress(customer),
-    note,
-    metadata: {
-      paymentMethod: "CASH_ON_DELIVERY",
-      voucherCode: voucher?.code ?? null,
-      voucherDiscount: totals.voucherDiscount,
-      deliveryWaived: totals.deliveryWaived,
-      locale,
-      source: "web",
-    },
-    createdAt: now.toISOString(),
-  };
-
-  return {
-    header,
-    movements,
-    totals,
-    lines: lines.map(({ articleId, names, image, qty, price, finalPrice }) => ({
-      articleId,
-      names,
-      image,
-      qty,
-      price,
-      finalPrice,
-    })),
-    customer,
-    delivery: { names: delivery.names, price: delivery.price },
-    voucherCode: voucher?.code ?? null,
-  };
+/** What the confirmation page shows; the order itself lives in the back office. */
+export interface StoredOrder {
+  reference: string;
+  createdAt: string;
+  totals: Totals;
+  lines: StoredOrderLine[];
+  customer: OrderCustomer;
+  note: string | null;
+  delivery: { names: Localized; price: number };
+  voucherCode: string | null;
 }
 
 function readOrders(): StoredOrder[] {
@@ -153,10 +72,10 @@ function readOrders(): StoredOrder[] {
 
 /** Saves the order on this device (newest first). */
 export function saveOrder(order: StoredOrder) {
-  const orders = [order, ...readOrders().filter((o) => o.header.reference !== order.header.reference)];
+  const orders = [order, ...readOrders().filter((o) => o.reference !== order.reference)];
   localStorage.setItem(ORDERS_KEY, JSON.stringify(orders.slice(0, MAX_STORED_ORDERS)));
 }
 
 export function getOrder(reference: string): StoredOrder | null {
-  return readOrders().find((o) => o.header?.reference === reference) ?? null;
+  return readOrders().find((o) => o.reference === reference) ?? null;
 }

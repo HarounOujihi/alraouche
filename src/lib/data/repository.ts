@@ -1,30 +1,20 @@
 /**
- * Storefront data access. Pages only talk to this module.
- *
- * Today it reads the static seed (Prisma-shaped rows exported from SoldX).
- * Next step: replace the `seed` reads with calls to the multi-tenant API
- * (scoped by `idOrg` / `idEtb`) — the function signatures stay the same.
- * Runs at build time only (Server Components / generateStaticParams).
+ * Storefront data access: pages only talk to this module. Reads the restaurant's data from the
+ * Sawi gateway (multi-tenant, scoped by ORG_ID / ETB_ID) on the server; answers are cached for
+ * CATALOG_REVALIDATE seconds and shared by every page rendered in that window.
  */
-import catalogJson from "@/data/seed/catalog.json";
-import { blogCategoryLanguage, blogPostCategories, blogPostRelatedArticles, blogPosts } from "@/data/seed/blog";
-import { currency, establishment, workingHours } from "@/data/seed/establishment";
+import "server-only";
+import { cache } from "react";
 import { languageCode, locales, type Locale } from "@/i18n/config";
+import { mediaUrl } from "@/lib/media";
 import { discountAmount, isDiscountActive, round } from "@/lib/pricing";
+import type { DayOfWeek, LanguageCode, ProfitType } from "@/types/schema";
+import { CATALOG_REVALIDATE, gateway, scope } from "./gateway";
+import { BLOG, CATALOG, RESTAURANT } from "./queries";
 import type {
-  Article,
-  ArticleCategories,
-  ArticleTag,
-  ArticleTranslation,
-  Category,
-  CategoryTranslation,
-  Discount,
-  Media,
-  Pricing,
-  Tag,
-} from "@/types/schema";
-import type {
+  BlogCategoryView,
   BlogPostView,
+  CartArticle,
   DeliveryArticle,
   Localized,
   MenuArticle,
@@ -33,171 +23,233 @@ import type {
   TagSlug,
 } from "./types";
 
-interface CatalogSeed {
-  categories: Category[];
-  categoryTranslations: CategoryTranslation[];
-  articles: Article[];
-  articleTranslations: ArticleTranslation[];
-  articleCategories: ArticleCategories[];
-  pricings: Pricing[];
-  discounts: Discount[];
-  medias: Media[];
-  tags: Tag[];
-  articleTags: ArticleTag[];
+// ---------------------------------------------------------------- gateway shapes
+
+interface Nodes<T> {
+  nodes: T[];
 }
-const seed = catalogJson as unknown as CatalogSeed;
+interface Translation {
+  language: LanguageCode;
+  designation: string | null;
+  shortDescription: string | null;
+  description: string | null;
+}
+interface CategoryNode {
+  id: string;
+  slug: string | null;
+  reference: string;
+  designation: string | null;
+  description: string | null;
+  shortDescription: string | null;
+  image: string | null;
+  sortIndex: number | null;
+  categoryTranslationsByIdCategory: Nodes<Translation>;
+}
+interface ArticleNode {
+  id: string;
+  slug: string | null;
+  reference: string;
+  designation: string | null;
+  description: string | null;
+  shortDescription: string | null;
+  media: string | null;
+  gallery: string[] | null;
+  sortIndex: number | null;
+  saleUnit: string | null;
+  isExtra: boolean | null;
+  isBillingExtra: boolean | null;
+  articleTranslationsByIdArticle: Nodes<Translation>;
+  articleCategoriesByIdArticle: Nodes<{ idCategory: string }>;
+  articleTagsByIdArticle: Nodes<{ tagByIdTag: { slug: string; isActive: boolean } | null }>;
+  pricingsByIdArticle: Nodes<{ id: string; salePrice: number; effectDate: string }>;
+  discountsByIdArticle: Nodes<{ id: string; value: number; profitType: ProfitType; startDate: string; endDate: string }>;
+  mediaByIdArticle: Nodes<{ path: string }>;
+}
+interface BlogPostNode {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  shortDescription: string | null;
+  cover: string | null;
+  publishedAt: string;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  language: LanguageCode | null;
+  translationOf: string | null;
+  idBlogPostCategory: string | null;
+  blogPostRelatedArticlesByIdBlogPost: Nodes<{ idArticle: string }>;
+}
 
-// ---------------------------------------------------------------- indexes
+// ---------------------------------------------------------------- helpers
 
-const groupBy = <T, K>(rows: T[], key: (row: T) => K) => {
-  const map = new Map<K, T[]>();
-  for (const row of rows) {
-    const k = key(row);
-    const list = map.get(k);
-    if (list) list.push(row);
-    else map.set(k, [row]);
-  }
-  return map;
-};
+const TAGS: readonly TagSlug[] = ["signature", "best-seller", "spicy", "vegetarian", "sharing"];
+const isTagSlug = (slug: string): slug is TagSlug => (TAGS as readonly string[]).includes(slug);
 
-const articleTr = groupBy(seed.articleTranslations, (t) => t.idArticle);
-const categoryTr = groupBy(seed.categoryTranslations, (t) => t.idCategory);
-const categoryOf = new Map(seed.articleCategories.map((ac) => [ac.idArticle, ac.idCategory]));
-const tagById = new Map(seed.tags.map((t) => [t.id, t]));
-const tagsOf = groupBy(seed.articleTags, (at) => at.idArticle);
-const mediasOf = groupBy(
-  [...seed.medias].sort((a, b) => (a.sortIndex ?? 0) - (b.sortIndex ?? 0)),
-  (m) => m.idArticle,
+const DAYS: readonly DayOfWeek[] = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"];
+
+/** The gateway returns `timestamp` columns without an offset; they hold UTC. */
+const utc = (value: string) => (/(Z|[+-]\d\d:?\d\d)$/.test(value) ? value : `${value}Z`);
+
+const pick = <T extends { language: LanguageCode | null }>(rows: T[], locale: Locale) =>
+  rows.find((r) => r.language === languageCode[locale]);
+
+/** First non-empty value. */
+const text = (...values: (string | null | undefined)[]) => values.find((v) => v?.trim()) ?? "";
+
+// ---------------------------------------------------------------- catalogue
+
+const fetchCatalog = cache(() =>
+  gateway<{ categories: Nodes<CategoryNode>; articles: Nodes<ArticleNode> }>(CATALOG, scope(), {
+    revalidate: CATALOG_REVALIDATE,
+    asSystem: true,
+  }),
 );
 
-/** Latest effective pricing per article. */
-const pricingOf = new Map<string, Pricing>();
-for (const p of [...seed.pricings].sort((a, b) => a.effectDate.localeCompare(b.effectDate))) {
-  if (Date.parse(p.effectDate) <= Date.now()) pricingOf.set(p.idArticle, p);
+interface Catalog {
+  categories: CategoryNode[];
+  /** Menu articles: published, in a category, ordered by category then position */
+  menu: { node: ArticleNode; category: CategoryNode }[];
+  delivery: ArticleNode | undefined;
 }
 
-/** Active public discount per article (client-specific discounts are ignored on the storefront). */
-const discountOf = new Map<string, Discount>();
-for (const d of seed.discounts) {
-  if (d.idArticle && !d.idClient && isDiscountActive(d)) discountOf.set(d.idArticle, d);
-}
+const loadCatalog = cache(async (): Promise<Catalog> => {
+  const { categories, articles } = await fetchCatalog();
+  const categoryById = new Map(categories.nodes.map((c) => [c.id, c]));
+  const menu = articles.nodes
+    .filter((a) => !a.isBillingExtra)
+    .flatMap((node) => {
+      const category = node.articleCategoriesByIdArticle.nodes
+        .map((ac) => categoryById.get(ac.idCategory))
+        .find((c) => c !== undefined);
+      return category ? [{ node, category }] : [];
+    })
+    .sort(
+      (a, b) =>
+        (a.category.sortIndex ?? 0) - (b.category.sortIndex ?? 0) || (a.node.sortIndex ?? 0) - (b.node.sortIndex ?? 0),
+    );
+  return { categories: categories.nodes, menu, delivery: articles.nodes.find((a) => a.isBillingExtra) };
+});
 
-function pick<T extends { language: string }>(rows: T[] | undefined, locale: Locale) {
-  return rows?.find((r) => r.language === languageCode[locale]);
-}
-
-function localizedNames(article: Article): Localized {
-  const rows = articleTr.get(article.id);
+function localizedNames(a: ArticleNode): Localized {
+  const rows = a.articleTranslationsByIdArticle.nodes;
   return Object.fromEntries(
-    locales.map((l) => [l, pick(rows, l)?.designation ?? article.designation ?? article.reference]),
+    locales.map((l) => [l, text(pick(rows, l)?.designation, a.designation, a.reference)]),
   ) as Localized;
 }
 
-// ---------------------------------------------------------------- catalog
+/** Latest pricing already in effect. */
+function currentPricing(a: ArticleNode, now: number) {
+  let current: ArticleNode["pricingsByIdArticle"]["nodes"][number] | undefined;
+  for (const p of a.pricingsByIdArticle.nodes) if (Date.parse(utc(p.effectDate)) <= now) current = p;
+  return current;
+}
 
-function toCategory(c: Category, locale: Locale, count: number): MenuCategory {
-  const tr = pick(categoryTr.get(c.id), locale);
+function toCategory(c: CategoryNode, locale: Locale, count: number): MenuCategory {
+  const tr = pick(c.categoryTranslationsByIdCategory.nodes, locale);
   return {
     id: c.id,
     slug: c.slug ?? c.id,
-    name: tr?.designation ?? c.designation ?? c.reference,
-    shortDescription: tr?.shortDescription ?? c.shortDescription ?? "",
-    description: tr?.description ?? c.description ?? "",
-    image: c.image,
+    name: text(tr?.designation, c.designation, c.reference),
+    shortDescription: text(tr?.shortDescription, c.shortDescription),
+    description: text(tr?.description, c.description),
+    image: mediaUrl(c.image),
     count,
   };
 }
 
-const categoriesSorted = [...seed.categories].sort((a, b) => (a.sortIndex ?? 0) - (b.sortIndex ?? 0));
-const categoryById = new Map(seed.categories.map((c) => [c.id, c]));
-
-const publishedArticles = seed.articles
-  .filter((a) => a.isPublish && !a.isBillingExtra && categoryOf.has(a.id))
-  .sort((a, b) => {
-    const ca = categoryById.get(categoryOf.get(a.id)!)?.sortIndex ?? 0;
-    const cb = categoryById.get(categoryOf.get(b.id)!)?.sortIndex ?? 0;
-    return ca - cb || (a.sortIndex ?? 0) - (b.sortIndex ?? 0);
-  });
-
-function toMenuArticle(a: Article, locale: Locale): MenuArticle {
-  const tr = pick(articleTr.get(a.id), locale);
-  const category = categoryById.get(categoryOf.get(a.id)!)!;
-  const categoryName = pick(categoryTr.get(category.id), locale)?.designation ?? category.designation ?? "";
-  const pricing = pricingOf.get(a.id);
+function toMenuArticle({ node: a, category }: Catalog["menu"][number], locale: Locale, now: number): MenuArticle {
+  const tr = pick(a.articleTranslationsByIdArticle.nodes, locale);
+  const pricing = currentPricing(a, now);
   const price = pricing?.salePrice ?? 0;
-  const d = discountOf.get(a.id);
+  const d = a.discountsByIdArticle.nodes
+    .map((x) => ({ ...x, startDate: utc(x.startDate), endDate: utc(x.endDate) }))
+    .find((x) => isDiscountActive(x, now));
   const amount = d ? discountAmount(price, d) : 0;
-  const medias = mediasOf.get(a.id)?.map((m) => m.path) ?? [];
-  const images = medias.length ? medias : [a.media, ...a.gallery].filter((p): p is string => !!p);
+  const paths = a.mediaByIdArticle.nodes.length ? a.mediaByIdArticle.nodes.map((m) => m.path) : [a.media, ...(a.gallery ?? [])];
+  const gallery = paths.map(mediaUrl).filter((u): u is string => u !== null);
   return {
     id: a.id,
     slug: a.slug ?? a.id,
-    name: tr?.designation ?? a.designation ?? a.reference,
+    name: text(tr?.designation, a.designation, a.reference),
     names: localizedNames(a),
-    shortDescription: tr?.shortDescription ?? a.shortDescription ?? "",
-    description: tr?.description ?? a.description ?? "",
-    image: images[0] ?? null,
-    gallery: images,
+    shortDescription: text(tr?.shortDescription, a.shortDescription),
+    description: text(tr?.description, a.description),
+    image: gallery[0] ?? null,
+    gallery,
     categoryId: category.id,
     categorySlug: category.slug ?? category.id,
-    categoryName,
+    categoryName: text(pick(category.categoryTranslationsByIdCategory.nodes, locale)?.designation, category.designation),
     price,
     finalPrice: round(price - amount),
-    discount: d
-      ? { id: d.id, profitType: d.profitType, value: d.value, amount, endDate: d.endDate }
-      : null,
-    tags: (tagsOf.get(a.id) ?? [])
-      .map((at) => tagById.get(at.idTag))
-      .filter((t): t is Tag => !!t?.isActive)
-      .map((t) => t.slug as TagSlug),
+    discount: d ? { id: d.id, profitType: d.profitType, value: d.value, amount, endDate: d.endDate } : null,
+    tags: a.articleTagsByIdArticle.nodes
+      .map((at) => at.tagByIdTag)
+      .filter((t) => t !== null && t.isActive && isTagSlug(t.slug))
+      .map((t) => t!.slug as TagSlug),
     isExtra: !!a.isExtra,
     idPricing: pricing?.id ?? null,
     idUnit: a.saleUnit,
   };
 }
 
-export async function getCategories(locale: Locale): Promise<MenuCategory[]> {
-  const counts = new Map<string, number>();
-  for (const a of publishedArticles) {
-    const c = categoryOf.get(a.id)!;
-    counts.set(c, (counts.get(c) ?? 0) + 1);
-  }
-  return categoriesSorted.map((c) => toCategory(c, locale, counts.get(c.id) ?? 0)).filter((c) => c.count > 0);
-}
+/** Menu articles of one locale, priced now. */
+export const getArticles = cache(async (locale: Locale): Promise<MenuArticle[]> => {
+  const { menu } = await loadCatalog();
+  const now = Date.now();
+  return menu.map((entry) => toMenuArticle(entry, locale, now));
+});
 
-export async function getArticles(locale: Locale): Promise<MenuArticle[]> {
-  return publishedArticles.map((a) => toMenuArticle(a, locale));
+export async function getCategories(locale: Locale): Promise<MenuCategory[]> {
+  const { categories, menu } = await loadCatalog();
+  const counts = new Map<string, number>();
+  for (const { category } of menu) counts.set(category.id, (counts.get(category.id) ?? 0) + 1);
+  return categories
+    .filter((c) => counts.has(c.id))
+    .sort((a, b) => (a.sortIndex ?? 0) - (b.sortIndex ?? 0))
+    .map((c) => toCategory(c, locale, counts.get(c.id)!));
 }
 
 export async function getArticleSlugs(): Promise<string[]> {
-  return publishedArticles.map((a) => a.slug ?? a.id);
+  return (await loadCatalog()).menu.map(({ node }) => node.slug ?? node.id);
 }
 
 export async function getArticleBySlug(locale: Locale, slug: string): Promise<MenuArticle | null> {
-  const a = publishedArticles.find((x) => (x.slug ?? x.id) === slug);
-  return a ? toMenuArticle(a, locale) : null;
+  return (await getArticles(locale)).find((a) => a.slug === slug) ?? null;
 }
 
 export async function getArticlesByIds(locale: Locale, ids: string[]): Promise<MenuArticle[]> {
-  const byId = new Map(publishedArticles.map((a) => [a.id, a]));
-  return ids.map((id) => byId.get(id)).filter((a): a is Article => !!a).map((a) => toMenuArticle(a, locale));
+  const byId = new Map((await getArticles(locale)).map((a) => [a.id, a]));
+  return ids.map((id) => byId.get(id)).filter((a): a is MenuArticle => a !== undefined);
 }
 
 export async function getDiscountedArticles(locale: Locale): Promise<MenuArticle[]> {
-  return publishedArticles.filter((a) => discountOf.has(a.id)).map((a) => toMenuArticle(a, locale));
+  return (await getArticles(locale)).filter((a) => a.discount);
 }
 
 export async function getArticlesByTag(locale: Locale, tag: TagSlug): Promise<MenuArticle[]> {
-  const tagId = seed.tags.find((t) => t.slug === tag)?.id;
-  return publishedArticles
-    .filter((a) => tagsOf.get(a.id)?.some((at) => at.idTag === tagId))
-    .map((a) => toMenuArticle(a, locale));
+  return (await getArticles(locale)).filter((a) => a.tags.includes(tag));
+}
+
+/** What a cart line needs to stay current: price, discount, picture and names (every locale). */
+export async function getCartCatalog(): Promise<CartArticle[]> {
+  return (await getArticles("fr")).map(({ id, slug, names, image, price, finalPrice, discount, idPricing, idUnit }) => ({
+    id,
+    slug,
+    names,
+    image,
+    price,
+    finalPrice,
+    discount,
+    idPricing,
+    idUnit,
+  }));
 }
 
 export async function getDeliveryArticle(): Promise<DeliveryArticle> {
-  const a = seed.articles.find((x) => x.isBillingExtra && x.isPublish);
-  if (!a) throw new Error("No billing-extra delivery article in the catalog");
-  const pricing = pricingOf.get(a.id);
+  const { delivery: a } = await loadCatalog();
+  if (!a) throw new Error("The catalogue has no published billing-extra (delivery) article");
+  const pricing = currentPricing(a, Date.now());
   return {
     id: a.id,
     names: localizedNames(a),
@@ -209,11 +261,29 @@ export async function getDeliveryArticle(): Promise<DeliveryArticle> {
 
 // ---------------------------------------------------------------- restaurant
 
-export async function getRestaurant(): Promise<RestaurantInfo> {
-  const e = establishment;
-  const phone = e.phone ?? "";
+export const getRestaurant = cache(async (): Promise<RestaurantInfo> => {
+  const { establishments, workingHours } = await gateway<{
+    establishments: Nodes<{
+      designation: string | null;
+      slogan: string | null;
+      phone: string | null;
+      email: string | null;
+      address: string | null;
+      city: string | null;
+      zipCode: string | null;
+      country: string | null;
+      latitude: number | null;
+      longitude: number | null;
+      cover: string | null;
+    }>;
+    workingHours: Nodes<{ dayOfWeek: DayOfWeek; openTime: string; closeTime: string; isClosed: boolean }>;
+  }>(RESTAURANT, scope(), { revalidate: CATALOG_REVALIDATE, asSystem: true });
+  const e = establishments.nodes[0];
+  if (!e) throw new Error("Establishment not found on the gateway");
+  if (e.latitude == null || e.longitude == null) throw new Error("The establishment has no map coordinates");
+  const phone = (e.phone ?? "").replace(/\D/g, "").replace(/^216(?=\d{8}$)/, "");
   return {
-    name: e.designation ?? "Al Raouche",
+    name: text(e.designation, "Al Raouche"),
     slogan: e.slogan ?? "",
     phone: `+216${phone}`,
     phoneDisplay: phone.replace(/^(\d{2})(\d{3})(\d{3})$/, "$1 $2 $3"),
@@ -221,67 +291,79 @@ export async function getRestaurant(): Promise<RestaurantInfo> {
     street: e.address ?? "",
     city: e.city ?? "",
     zipCode: e.zipCode ?? "",
-    country: e.country ?? "TN",
-    addressLine: `${e.zipCode} ${e.address}, ${e.city}`,
-    latitude: e.latitude ?? 0,
-    longitude: e.longitude ?? 0,
-    hours: workingHours.map(({ dayOfWeek, openTime, closeTime, isClosed }) => ({
-      dayOfWeek,
-      openTime,
-      closeTime,
-      isClosed,
-    })),
-    currency: { code: currency.reference, symbol: currency.symbol ?? "", decimals: currency.decimals ?? 3 },
+    country: e.country ?? "",
+    addressLine: `${e.zipCode ?? ""} ${e.address ?? ""}, ${e.city ?? ""}`.trim(),
+    latitude: e.latitude,
+    longitude: e.longitude,
+    cover: mediaUrl(e.cover),
+    hours: [...workingHours.nodes].sort((a, b) => DAYS.indexOf(a.dayOfWeek) - DAYS.indexOf(b.dayOfWeek)),
   };
-}
+});
 
 // ---------------------------------------------------------------- blog
 
-const relatedOf = groupBy(blogPostRelatedArticles, (r) => r.idBlogPost);
+const loadBlog = cache(async () => {
+  const { blogPosts, blogPostCategories } = await gateway<{
+    blogPosts: Nodes<BlogPostNode>;
+    blogPostCategories: Nodes<{ id: string; slug: string; designation: string }>;
+  }>(BLOG, scope(), { revalidate: CATALOG_REVALIDATE, asSystem: true });
+  const now = Date.now();
+  const posts = blogPosts.nodes
+    .map((p) => ({ ...p, publishedAt: utc(p.publishedAt) }))
+    .filter((p) => Date.parse(p.publishedAt) <= now)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return { posts, categories: new Map(blogPostCategories.nodes.map((c) => [c.id, c])) };
+});
 
-function toBlogView(p: (typeof blogPosts)[number]): BlogPostView {
-  const groupId = p.translationOf ?? p.id;
-  const slugs: BlogPostView["slugs"] = {};
-  for (const other of blogPosts) {
-    if ((other.translationOf ?? other.id) !== groupId) continue;
-    const l = locales.find((x) => languageCode[x] === other.language);
-    if (l) slugs[l] = other.slug;
-  }
-  const cat = blogPostCategories.find((c) => c.id === p.idBlogPostCategory);
-  return {
-    id: p.id,
-    groupId,
-    slug: p.slug,
-    title: p.title,
-    excerpt: p.shortDescription ?? "",
-    html: p.description ?? "",
-    cover: p.cover,
-    publishedAt: p.publishedAt ?? "",
-    readingMinutes: p.readingMinutes,
-    metaTitle: p.metaTitle ?? p.title,
-    metaDescription: p.metaDescription ?? p.shortDescription ?? "",
-    category: cat ? { id: cat.id, slug: cat.slug, name: cat.designation } : null,
-    relatedArticleIds: (relatedOf.get(groupId) ?? relatedOf.get(p.id) ?? []).map((r) => r.idArticle),
-    slugs,
-  };
-}
+const localeOf = (language: LanguageCode | null) => locales.find((l) => languageCode[l] === language);
 
-const postsIn = (locale: Locale) =>
-  blogPosts
-    .filter((p) => p.language === languageCode[locale] && p.publishedAt)
-    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+/** ~200 words a minute, tags stripped. */
+const readingMinutes = (html: string) =>
+  Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200));
 
-export async function getBlogPosts(locale: Locale): Promise<BlogPostView[]> {
-  return postsIn(locale).map(toBlogView);
-}
+export const getBlogPosts = cache(async (locale: Locale): Promise<BlogPostView[]> => {
+  const { posts, categories } = await loadBlog();
+  const byId = new Map(posts.map((p) => [p.id, p]));
+  return posts
+    .filter((p) => localeOf(p.language) === locale)
+    .map((p) => {
+      const groupId = p.translationOf ?? p.id;
+      const slugs: BlogPostView["slugs"] = {};
+      for (const other of posts) {
+        const l = localeOf(other.language);
+        if (l && (other.translationOf ?? other.id) === groupId) slugs[l] = other.slug;
+      }
+      const related = p.blogPostRelatedArticlesByIdBlogPost.nodes.length
+        ? p.blogPostRelatedArticlesByIdBlogPost.nodes
+        : (byId.get(groupId)?.blogPostRelatedArticlesByIdBlogPost.nodes ?? []);
+      const cat = p.idBlogPostCategory ? categories.get(p.idBlogPostCategory) : undefined;
+      const html = p.description ?? "";
+      return {
+        id: p.id,
+        groupId,
+        slug: p.slug,
+        title: p.title,
+        excerpt: p.shortDescription ?? "",
+        html,
+        cover: mediaUrl(p.cover),
+        publishedAt: p.publishedAt,
+        readingMinutes: readingMinutes(html),
+        metaTitle: text(p.metaTitle, p.title),
+        metaDescription: text(p.metaDescription, p.shortDescription),
+        category: cat ? { id: cat.id, slug: cat.slug, name: cat.designation } : null,
+        relatedArticleIds: related.map((r) => r.idArticle),
+        slugs,
+      };
+    });
+});
 
 export async function getBlogPost(locale: Locale, slug: string): Promise<BlogPostView | null> {
-  const p = postsIn(locale).find((x) => x.slug === slug);
-  return p ? toBlogView(p) : null;
+  return (await getBlogPosts(locale)).find((p) => p.slug === slug) ?? null;
 }
 
-export async function getBlogCategories(locale: Locale) {
-  return blogPostCategories
-    .filter((c) => blogCategoryLanguage.get(c.id) === languageCode[locale])
-    .map((c) => ({ id: c.id, slug: c.slug, name: c.designation }));
+/** Categories that have a post in this locale (a category has no language of its own). */
+export async function getBlogCategories(locale: Locale): Promise<BlogCategoryView[]> {
+  const seen = new Map<string, BlogCategoryView>();
+  for (const p of await getBlogPosts(locale)) if (p.category) seen.set(p.category.id, p.category);
+  return [...seen.values()];
 }

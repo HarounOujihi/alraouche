@@ -3,7 +3,7 @@ import { locales, type Locale } from "@/i18n/config";
 import { getArticleSlugs, getBlogPosts } from "@/lib/data/repository";
 import { lp, SITE_URL } from "@/lib/paths";
 
-export const dynamic = "force-static";
+export const revalidate = 300;
 
 const STATIC_PAGES = ["/", "/menu", "/promotions", "/story", "/blog", "/contact"];
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { Localized, MenuArticle } from "@/lib/data/types";
+import type { CartArticle, Localized } from "@/lib/data/types";
+import { MAX_QTY } from "@/lib/order";
 
 /**
  * A cart line keeps a snapshot of the article (names in every locale, price,
@@ -22,17 +23,30 @@ export interface CartLine {
   qty: number;
 }
 
+const toLine = (a: CartArticle, qty: number): CartLine => ({
+  articleId: a.id,
+  slug: a.slug,
+  names: a.names,
+  image: a.image,
+  price: a.price,
+  finalPrice: a.finalPrice,
+  idPricing: a.idPricing,
+  idDiscount: a.discount?.id ?? null,
+  idUnit: a.idUnit,
+  qty,
+});
+
 interface CartState {
   lines: CartLine[];
   couponCode: string | null;
-  add: (article: MenuArticle, qty?: number) => void;
+  add: (article: CartArticle, qty?: number) => void;
+  /** Refresh every line from the current catalogue; lines whose dish is gone are dropped. */
+  sync: (articles: CartArticle[]) => void;
   setQty: (articleId: string, qty: number) => void;
   remove: (articleId: string) => void;
   clear: () => void;
   setCoupon: (code: string | null) => void;
 }
-
-export const MAX_QTY = 50;
 
 export const useCart = create<CartState>()(
   persist(
@@ -49,19 +63,17 @@ export const useCart = create<CartState>()(
               ),
             };
           }
-          const line: CartLine = {
-            articleId: a.id,
-            slug: a.slug,
-            names: a.names,
-            image: a.image,
-            price: a.price,
-            finalPrice: a.finalPrice,
-            idPricing: a.idPricing,
-            idDiscount: a.discount?.id ?? null,
-            idUnit: a.idUnit,
-            qty: Math.min(MAX_QTY, qty),
+          return { lines: [...s.lines, toLine(a, Math.min(MAX_QTY, qty))] };
+        }),
+      sync: (articles) =>
+        set((s) => {
+          const byId = new Map(articles.map((a) => [a.id, a]));
+          return {
+            lines: s.lines.flatMap((l) => {
+              const a = byId.get(l.articleId);
+              return a ? [toLine(a, l.qty)] : [];
+            }),
           };
-          return { lines: [...s.lines, line] };
         }),
       setQty: (articleId, qty) =>
         set((s) => ({
@@ -95,6 +107,12 @@ export function useHydrated() {
     () => true,
     () => false,
   );
+}
+
+/** Brings the stored cart in line with the catalogue the page was rendered with. */
+export function useCartSync(articles: CartArticle[]) {
+  const sync = useCart((s) => s.sync);
+  useEffect(() => sync(articles), [sync, articles]);
 }
 
 export function useCartCount() {

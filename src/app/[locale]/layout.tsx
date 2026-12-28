@@ -23,6 +23,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const dynamicParams = false;
+/** Pages are regenerated in the background at most every 5 minutes (CATALOG_REVALIDATE). */
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

@@ -15,8 +15,7 @@ import { lp, SITE_URL } from "@/lib/paths";
 import { ogPhoto, pageMetadata } from "@/lib/seo";
 import { formatDiscount, formatPrice } from "@/lib/pricing";
 
-export const dynamicParams = false;
-
+/** Dishes known at build time are prerendered; one added later is rendered on its first visit. */
 export async function generateStaticParams() {
   return (await getArticleSlugs()).map((slug) => ({ slug }));
 }
@@ -57,7 +56,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/menu/
       description: article.description,
       url: pageUrl,
       inLanguage: locale,
-      image: article.image ? `${SITE_URL}${article.image}` : undefined,
+      image: article.image ?? undefined,
       ...(article.tags.includes("vegetarian") ? { suitableForDiet: "https://schema.org/VegetarianDiet" } : {}),
       offers: {
         "@type": "Offer",

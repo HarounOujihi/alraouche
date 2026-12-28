@@ -1,11 +1,8 @@
-import imageLoader from "@/lib/image-loader";
-
-const WIDTHS = [160, 320, 480, 640];
+import { getImageProps } from "next/image";
 
 /**
- * Plain responsive <img> for catalog photos in long lists (menu, carousels).
- * Same files as next/image with our loader, but no client component per
- * picture: the menu renders ~100 of them and each next/image hydrates.
+ * Plain responsive <img> for catalog photos in long lists (menu, carousels): the same optimized
+ * files as next/image, without a client component per picture (the menu renders ~100 of them).
  */
 export function CatalogImage({
   src,
@@ -24,19 +21,16 @@ export function CatalogImage({
   priority?: boolean;
   className?: string;
 }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- pre-sized variants, see image-loader.ts
-    <img
-      src={imageLoader({ src, width })}
-      srcSet={WIDTHS.map((w) => `${imageLoader({ src, width: w })} ${w}w`).join(", ")}
-      sizes={sizes}
-      width={width}
-      height={height}
-      alt={alt}
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
-      decoding="async"
-      className={className}
-    />
-  );
+  const { props } = getImageProps({
+    src,
+    alt,
+    width,
+    height,
+    sizes,
+    className,
+    loading: priority ? "eager" : "lazy",
+    fetchPriority: priority ? "high" : undefined,
+  });
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- getImageProps output, alt included
+  return <img {...props} decoding="async" />;
 }

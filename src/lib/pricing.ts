@@ -1,5 +1,19 @@
 import { intlLocale, type Locale } from "@/i18n/config";
-import type { Discount, Voucher } from "@/types/schema";
+import type { ProfitType, VoucherType } from "@/types/schema";
+
+/** Article discount fields pricing reads (API `Discount`). */
+interface DiscountRule {
+  profitType: ProfitType;
+  value: number;
+}
+
+/** Coupon fields pricing reads (API `Voucher`). */
+export interface AppliedVoucher {
+  code: string;
+  type: VoucherType;
+  value: number;
+  minOrderAmount: number | null;
+}
 
 const DECIMALS = 3;
 
@@ -8,12 +22,12 @@ export const round = (value: number) => {
   return Math.round((value + Number.EPSILON) * f) / f;
 };
 
-export function isDiscountActive(d: Pick<Discount, "startDate" | "endDate">, now = Date.now()) {
+export function isDiscountActive(d: { startDate: string; endDate: string }, now = Date.now()) {
   return Date.parse(d.startDate) <= now && now <= Date.parse(d.endDate);
 }
 
 /** TND saved per unit by an article discount, never more than the price. */
-export function discountAmount(price: number, d: Pick<Discount, "profitType" | "value">) {
+export function discountAmount(price: number, d: DiscountRule) {
   const raw = d.profitType === "PERCENT" ? (price * d.value) / 100 : d.value;
   return round(Math.min(Math.max(raw, 0), price));
 }
@@ -41,7 +55,7 @@ export function formatPrice(value: number, locale: Locale) {
 }
 
 /** Compact form for badges: `-20 %`, `-2,5 DT`. */
-export function formatDiscount(d: Pick<Discount, "profitType" | "value">, locale: Locale) {
+export function formatDiscount(d: DiscountRule, locale: Locale) {
   if (d.profitType === "PERCENT") return `-${formatter(locale, 0).format(d.value)}%`;
   return `-${formatter(locale, 0).format(d.value)} ${currencyLabel[locale]}`;
 }
@@ -75,7 +89,7 @@ export interface Totals {
 export function computeTotals(
   lines: PricedLine[],
   deliveryPrice: number,
-  voucher: Pick<Voucher, "type" | "value" | "minOrderAmount"> | null,
+  voucher: Omit<AppliedVoucher, "code"> | null,
 ): Totals {
   let gross = 0;
   let subtotal = 0;

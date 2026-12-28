@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Banknote, CheckCircle2, Loader2, MapPin, MessageSquareText, Phone, UserRound } from "lucide-react";
+import { AlertCircle, ArrowLeft, Banknote, CheckCircle2, Loader2, MapPin, MessageSquareText, Phone, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,9 +8,10 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Emblem } from "@/components/brand/Emblem";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
-import { useCart, useHydrated } from "@/lib/cart-store";
-import type { DeliveryArticle, RestaurantInfo } from "@/lib/data/types";
-import { buildOrder, saveOrder } from "@/lib/order";
+import { placeOrder } from "@/app/[locale]/checkout/actions";
+import { useCart, useCartSync, useHydrated } from "@/lib/cart-store";
+import type { CartArticle, DeliveryArticle, RestaurantInfo } from "@/lib/data/types";
+import { NOTE_MAX, normalizePhone, saveOrder, type OrderResult } from "@/lib/order";
 import { lp } from "@/lib/paths";
 import { formatPrice } from "@/lib/pricing";
 import { CartEmptyState, CartSkeleton } from "./CartEmptyState";
@@ -19,7 +20,6 @@ import { TotalsBlock } from "./TotalsBlock";
 import { useCartPricing } from "./useCartPricing";
 
 const CUSTOMER_KEY = "alraouche:customer";
-const NOTE_MAX = 500;
 const FORM_ID = "checkout-form";
 
 type Field = "name" | "phone" | "email" | "street" | "landmark" | "note";
@@ -28,12 +28,6 @@ type Errors = Partial<Record<Field, string>>;
 
 const FIELDS: Field[] = ["name", "phone", "email", "street", "landmark", "note"];
 const EMPTY: Values = { name: "", phone: "", email: "", street: "", landmark: "", note: "" };
-
-/** Tunisian number: 8 digits (first 2–9), optional +216 / 00216 prefix, spaces, dots or dashes allowed. */
-function normalizePhone(raw: string) {
-  const m = raw.replace(/[\s.\-()]/g, "").match(/^(?:\+216|00216)?([2-9]\d{7})$/);
-  return m ? `+216${m[1]}` : null;
-}
 
 function loadCustomer(): Values {
   try {
@@ -50,8 +44,17 @@ function loadCustomer(): Values {
   }
 }
 
-export function CheckoutView({ delivery, restaurant }: { delivery: DeliveryArticle; restaurant: RestaurantInfo }) {
+export function CheckoutView({
+  delivery,
+  restaurant,
+  catalog,
+}: {
+  delivery: DeliveryArticle;
+  restaurant: RestaurantInfo;
+  catalog: CartArticle[];
+}) {
   const hydrated = useHydrated();
+  useCartSync(catalog);
   if (!hydrated) {
     return (
       <div className="container-page pt-6 pb-tabbar sm:pt-10 lg:pt-14">
@@ -69,10 +72,12 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
   const router = useRouter();
   const pricing = useCartPricing(delivery.price);
   const clear = useCart((s) => s.clear);
+  const sync = useCart((s) => s.sync);
   const [values, setValues] = useState<Values>(loadCustomer);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
   const [placing, setPlacing] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const uid = useId();
   const t = dict.cart.checkout;
   const { lines, totals } = pricing;
@@ -119,37 +124,74 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
     "aria-describedby": shownError(f) ? `${id(f)}-error` : undefined,
   });
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setAttempted(true);
+    setSubmitError(null);
     if (!valid) {
       const first = FIELDS.find((f) => errors[f]);
       if (first) document.getElementById(id(first))?.focus();
       return;
     }
     const trimmed = Object.fromEntries(FIELDS.map((f) => [f, values[f].trim()])) as Values;
-    const order = buildOrder({
-      lines,
-      voucher: pricing.voucher,
-      delivery,
-      customer: {
-        name: trimmed.name,
-        phone: normalizePhone(trimmed.phone) ?? trimmed.phone,
-        email: trimmed.email || null,
-        street: trimmed.street,
-        landmark: trimmed.landmark || null,
-      },
-      note: trimmed.note || null,
-      locale,
-    });
+    const customer = {
+      name: trimmed.name,
+      phone: normalizePhone(trimmed.phone) ?? trimmed.phone,
+      email: trimmed.email || null,
+      street: trimmed.street,
+      landmark: trimmed.landmark || null,
+    };
+    const note = trimmed.note || null;
     setPlacing(true);
-    saveOrder(order);
+    let result: OrderResult;
+    try {
+      result = await placeOrder({
+        locale,
+        lines: lines.map(({ articleId, qty, finalPrice }) => ({ articleId, qty, finalPrice })),
+        couponCode: pricing.voucher?.code ?? null,
+        customer,
+        note,
+        expectedTotal: totals.total,
+      });
+    } catch {
+      result = { ok: false, error: "failed" };
+    }
+    if (!result.ok) {
+      if (result.error === "pricesChanged") sync(result.catalog);
+      setSubmitError(t.errors[result.error]);
+      setPlacing(false);
+      return;
+    }
+    saveOrder({
+      reference: result.reference,
+      createdAt: result.createdAt,
+      totals,
+      lines: lines.map(({ articleId, names, image, qty, price, finalPrice }) => ({
+        articleId,
+        names,
+        image,
+        qty,
+        price,
+        finalPrice,
+      })),
+      customer,
+      note,
+      delivery: { names: delivery.names, price: delivery.price },
+      voucherCode: pricing.voucher?.code ?? null,
+    });
     const { name, phone, email, street, landmark } = trimmed;
     localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ name, phone, email, street, landmark }));
     clear();
     navigator.vibrate?.(20);
-    router.push(`${lp(locale, "/order")}?ref=${encodeURIComponent(order.header.reference)}`);
+    router.push(`${lp(locale, "/order")}?ref=${encodeURIComponent(result.reference)}`);
   };
+
+  const submitErrorBox = submitError && (
+    <p className="flex items-start gap-2 rounded-2xl bg-sumac/10 p-3 text-sm font-semibold text-sumac" role="alert">
+      <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+      {submitError}
+    </p>
+  );
 
   // Looks disabled while invalid but stays clickable: a click reveals the errors and focuses the first one.
   const submitBlocked = attempted && !valid;
@@ -273,6 +315,7 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
           </Section>
 
           <p className="px-1 text-xs text-ink-muted">{t.remember}</p>
+          <div className="lg:hidden">{submitErrorBox}</div>
         </form>
 
         <aside className="card space-y-6 p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
@@ -298,6 +341,7 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
             totalLabel={dict.cart.summary.totalToPay}
           />
           <div className="hidden space-y-2 lg:block">
+            {submitErrorBox}
             {submitButton("h-14 w-full")}
             {submitBlocked && <p className="text-center text-xs font-semibold text-sumac">{t.fixErrors}</p>}
           </div>

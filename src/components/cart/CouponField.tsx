@@ -5,33 +5,24 @@ import { useId, useState } from "react";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useCart } from "@/lib/cart-store";
-import { formatPrice, round } from "@/lib/pricing";
-import { ACCEPT_ANY_COUPON, validateVoucher, type VoucherCheck } from "@/lib/vouchers";
+import { validateVoucher } from "@/lib/vouchers";
 import type { CartPricing } from "./useCartPricing";
 
-/** Coupon input, or the applied code as a removable chip (with why it is on hold, if it is). */
+/** Coupon input, or the applied code as a removable chip. */
 export function CouponField({ pricing }: { pricing: CartPricing }) {
-  const { locale, dict } = useI18n();
+  const { dict } = useI18n();
   const t = dict.cart.coupon;
   const setCoupon = useCart((s) => s.setCoupon);
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const inputId = useId();
   const errorId = useId();
-  const { couponCode, couponCheck, totals } = pricing;
-
-  const reasonText = (check: Extract<VoucherCheck, { ok: false }>) =>
-    check.reason === "minimum" && check.minOrderAmount != null
-      ? fill(t.errors.minimum, {
-          amount: formatPrice(check.minOrderAmount, locale),
-          missing: formatPrice(round(check.minOrderAmount - totals.subtotal), locale),
-        })
-      : t.errors[check.reason];
+  const { voucher } = pricing;
 
   const apply = () => {
-    const check = validateVoucher(code, totals.subtotal);
+    const check = validateVoucher(code);
     if (!check.ok) {
-      setError(reasonText(check));
+      setError(t.errors[check.reason]);
       return;
     }
     setCoupon(check.voucher.code);
@@ -39,34 +30,19 @@ export function CouponField({ pricing }: { pricing: CartPricing }) {
     setError(null);
   };
 
-  if (couponCode) {
-    const onHold = couponCheck && !couponCheck.ok ? couponCheck : null;
+  if (voucher) {
     return (
-      <div className="space-y-2">
-        <div
-          className={`flex min-h-12 items-center gap-2.5 rounded-2xl px-3.5 py-2 ${
-            onHold ? "bg-sand text-ink-soft" : "bg-cedar-soft text-cedar"
-          }`}
+      <div className="flex min-h-12 items-center gap-2.5 rounded-2xl bg-cedar-soft px-3.5 py-2 text-cedar">
+        <Ticket className="size-5 shrink-0" aria-hidden />
+        <span className="min-w-0 flex-1 text-sm font-bold">{fill(t.applied, { code: voucher.code })}</span>
+        <button
+          type="button"
+          onClick={() => setCoupon(null)}
+          className="-me-1.5 grid size-9 shrink-0 place-items-center rounded-full hover:bg-ink/8"
+          aria-label={fill(t.remove, { code: voucher.code })}
         >
-          <Ticket className="size-5 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1 text-sm font-bold">
-            {fill(onHold ? t.inactive : t.applied, { code: couponCode })}
-          </span>
-          <button
-            type="button"
-            onClick={() => setCoupon(null)}
-            className="-me-1.5 grid size-9 shrink-0 place-items-center rounded-full hover:bg-ink/8"
-            aria-label={fill(t.remove, { code: couponCode })}
-          >
-            <X className="size-4" aria-hidden />
-          </button>
-        </div>
-        {onHold && (
-          <p className="flex items-start gap-1.5 text-[0.8125rem] font-semibold text-sumac" role="status">
-            <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-            {reasonText(onHold)}
-          </p>
-        )}
+          <X className="size-4" aria-hidden />
+        </button>
       </div>
     );
   }
@@ -110,12 +86,10 @@ export function CouponField({ pricing }: { pricing: CartPricing }) {
           {error}
         </p>
       )}
-      {ACCEPT_ANY_COUPON && (
-        <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-muted">
-          <FlaskConical className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          {t.testMode}
-        </p>
-      )}
+      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-muted">
+        <FlaskConical className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+        {t.testMode}
+      </p>
     </div>
   );
 }

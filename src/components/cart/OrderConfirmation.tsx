@@ -47,9 +47,9 @@ export function OrderConfirmation({ phone, phoneDisplay }: { phone: string; phon
     );
   }
 
-  const { header, customer, totals, lines } = order;
+  const { customer, totals, lines } = order;
   const placedAt = new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long", timeStyle: "short", hourCycle: "h23" }).format(
-    new Date(header.createdAt),
+    new Date(order.createdAt),
   );
 
   return (
@@ -72,7 +72,7 @@ export function OrderConfirmation({ phone, phoneDisplay }: { phone: string; phon
           <div>
             <p className="text-xs font-semibold text-cream/70">{t.reference}</p>
             <p className="font-mono text-xl font-bold tracking-wider" dir="ltr">
-              {header.reference}
+              {order.reference}
             </p>
           </div>
           <p className="text-xs text-cream/70">{fill(t.placedAt, { date: placedAt })}</p>
@@ -116,12 +116,12 @@ export function OrderConfirmation({ phone, phoneDisplay }: { phone: string; phon
               {customer.landmark && <span className="text-sm text-ink-soft">{customer.landmark}</span>}
             </span>
           </p>
-          {header.note && (
+          {order.note && (
             <div className="flex items-start gap-3">
               <MessageSquareText className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
               <p>
                 <span className="block text-sm text-ink-muted">{t.note}</span>
-                <span className="text-sm whitespace-pre-line">{header.note}</span>
+                <span className="text-sm whitespace-pre-line">{order.note}</span>
               </p>
             </div>
           )}

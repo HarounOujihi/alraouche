@@ -34,6 +34,7 @@ export interface MenuArticle {
   names: Localized;
   shortDescription: string;
   description: string;
+  /** Absolute URL (media bucket) */
   image: string | null;
   gallery: string[];
   categoryId: string;
@@ -49,6 +50,12 @@ export interface MenuArticle {
   idPricing: string | null;
   idUnit: string | null;
 }
+
+/** Article fields a cart line keeps current (names in every locale). */
+export type CartArticle = Pick<
+  MenuArticle,
+  "id" | "slug" | "names" | "image" | "price" | "finalPrice" | "discount" | "idPricing" | "idUnit"
+>;
 
 /** The billing-extra article added to every order (cash on delivery). */
 export interface DeliveryArticle {
@@ -79,8 +86,9 @@ export interface RestaurantInfo {
   addressLine: string;
   latitude: number;
   longitude: number;
+  /** Absolute URL of the establishment cover photo */
+  cover: string | null;
   hours: OpeningDay[];
-  currency: { code: string; symbol: string; decimals: number };
 }
 
 export interface BlogCategoryView {

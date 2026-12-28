@@ -4,7 +4,7 @@ import { groupHours } from "@/lib/hours";
 import { lp, SITE_URL } from "@/lib/paths";
 import { formatPrice } from "@/lib/pricing";
 
-export const dynamic = "force-static";
+export const revalidate = 300;
 
 /**
  * `/llms.txt` (llmstxt.org): a plain-markdown brief for AI assistants and

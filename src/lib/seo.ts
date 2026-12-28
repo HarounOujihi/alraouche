@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { MEDIA_HOST } from "./media";
 import { lp } from "./paths";
 
 const SITE_NAME = "Al Raouche";
@@ -10,10 +11,10 @@ export function ogCard(locale: Locale) {
   return { url: `/og/og-${locale}.jpg`, width: 1200, height: 630, type: "image/jpeg" };
 }
 
-/** JPEG copy of a catalog image for link previews (scripts/image-variants.py); WebP is not read everywhere. */
+/** JPEG copy of a catalogue photo for link previews (`/og-photo` route); WebP is not read everywhere. */
 export function ogPhoto(src: string | null | undefined, alt: string) {
-  const m = src && /^\/images\/(products|categories)\/(.+)\.webp$/.exec(src);
-  return m ? { url: `/images/jpg/${m[1]}/${m[2]}.jpg`, width: 640, height: 640, type: "image/jpeg", alt } : null;
+  if (!src?.startsWith(`${MEDIA_HOST}/`)) return null;
+  return { url: `/og-photo/${src.slice(MEDIA_HOST.length + 1)}.jpg`, width: 640, height: 640, type: "image/jpeg", alt };
 }
 
 interface PageSeo {

@@ -6,6 +6,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { TagBadge } from "@/components/ui/TagBadge";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
+import { useCartSync } from "@/lib/cart-store";
 import type { MenuArticle, MenuCategory, TagSlug } from "@/lib/data/types";
 import { CartSummaryPanel, FloatingCartBar } from "./CartSummary";
 import { ProductCard } from "./ProductCard";
@@ -30,6 +31,7 @@ export function MenuBrowser({
 }) {
   const { dict } = useI18n();
   const t = dict.menu;
+  useCartSync(articles);
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<TagSlug | null>(null);
   const [active, setActive] = useState(categories[0]?.slug);

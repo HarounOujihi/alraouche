@@ -6,7 +6,8 @@ import Link from "next/link";
 import { Price } from "@/components/ui/Price";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
-import { MAX_QTY, useCart, type CartLine } from "@/lib/cart-store";
+import { useCart, type CartLine } from "@/lib/cart-store";
+import { MAX_QTY } from "@/lib/order";
 import { lp } from "@/lib/paths";
 import { formatPrice } from "@/lib/pricing";
 

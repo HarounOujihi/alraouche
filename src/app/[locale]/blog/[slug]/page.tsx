@@ -15,9 +15,7 @@ import { getArticlesByIds, getBlogPost, getBlogPosts } from "@/lib/data/reposito
 import { lp, SITE_URL } from "@/lib/paths";
 import { ogPhoto, pageMetadata } from "@/lib/seo";
 
-export const dynamicParams = false;
-
-/** Only the current locale's slugs: `/ar/blog/<french-slug>/` must not exist. */
+/** Only the current locale's slugs: `/ar/blog/<french-slug>/` is a 404. Posts published later render on demand. */
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
   const posts = await getBlogPosts(params.locale);
@@ -65,7 +63,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[locale]/blog
     description: post.metaDescription,
     datePublished: post.publishedAt,
     inLanguage: locale,
-    image: post.cover ? `${SITE_URL}${post.cover}` : undefined,
+    image: post.cover ?? undefined,
     mainEntityOfPage: `${SITE_URL}${lp(locale, `/blog/${slug}`)}`,
     publisher: { "@type": "Restaurant", name: "Al Raouche", logo: `${SITE_URL}/brand/emblem.png` },
   };

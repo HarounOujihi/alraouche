@@ -52,7 +52,7 @@ function restaurantJsonLd(info: RestaurantInfo, locale: Locale) {
     servesCuisine: ["Lebanese", "Middle Eastern", "Grill"],
     telephone: info.phone,
     url: `${SITE_URL}${lp(locale)}`,
-    image: `${SITE_URL}/images/categories/plats-grillades-libanaises.webp`,
+    image: info.cover ?? undefined,
     logo: `${SITE_URL}/brand/emblem.png`,
     priceRange: "$$",
     currenciesAccepted: "TND",
