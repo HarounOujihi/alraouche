@@ -3,10 +3,28 @@
 import { isLocale } from "@/i18n/config";
 import { gateway } from "@/lib/data/gateway";
 import { PLACE_ORDER } from "@/lib/data/queries";
-import { getArticles, getCartCatalog, getDeliveryArticle } from "@/lib/data/repository";
+import { getArticles, getCartCatalog, getDeliveryArticle, getVoucher } from "@/lib/data/repository";
 import { formatAddress, MAX_QTY, NOTE_MAX, normalizePhone, type OrderRequest, type OrderResult } from "@/lib/order";
-import { computeTotals, formatPrice } from "@/lib/pricing";
-import { validateVoucher } from "@/lib/vouchers";
+import { computeTotals, formatPrice, round, type AppliedVoucher, type Totals } from "@/lib/pricing";
+import { checkVoucher, normalizeCode, type VoucherCheck } from "@/lib/vouchers";
+
+/** Checks a coupon code against the restaurant's vouchers for this dishes subtotal. */
+export async function checkCoupon(code: string, subtotal: number): Promise<VoucherCheck> {
+  const normalized = normalizeCode(code);
+  if (!normalized) return { ok: false, reason: "empty" };
+  if (normalized.length > 64) return { ok: false, reason: "unknown" };
+  return checkVoucher(await getVoucher(normalized), subtotal);
+}
+
+/** Line for the kitchen: the gateway does not apply coupons, so the amount to collect is spelled out. */
+function couponNote(v: AppliedVoucher, totals: Totals, deliveryPrice: number) {
+  const fr = (n: number) => formatPrice(n, "fr");
+  const effect =
+    v.type === "FREE_SHIPPING"
+      ? `livraison offerte (-${fr(deliveryPrice)})`
+      : `${v.type === "PERCENTAGE" ? `-${v.value} % ` : ""}-${fr(totals.voucherDiscount)}`;
+  return `Code promo ${v.code} : ${effect}. Total à encaisser : ${fr(totals.total)}.`;
+}
 
 /**
  * Places a cash-on-delivery guest order on the gateway. Prices are checked against the catalogue
@@ -36,20 +54,19 @@ export async function placeOrder(req: OrderRequest): Promise<OrderResult> {
     catalog: await getCartCatalog(),
   });
   if (priced.some(({ line, article }) => !article || article.finalPrice !== line.finalPrice)) return pricesChanged();
-  const coupon = req.couponCode ? validateVoucher(req.couponCode) : null;
-  const voucher = coupon?.ok ? coupon.voucher : null;
+  let voucher: AppliedVoucher | null = null;
+  if (req.couponCode) {
+    const subtotal = round(priced.reduce((sum, { line, article }) => sum + line.qty * article!.finalPrice, 0));
+    const coupon = await checkCoupon(req.couponCode, subtotal);
+    if (!coupon.ok) return { ok: false, error: "couponInvalid" };
+    voucher = coupon.voucher;
+  }
   const totals = computeTotals(
     priced.map(({ line, article }) => ({ qty: line.qty, price: article!.price, finalPrice: article!.finalPrice })),
     delivery.price,
     voucher,
   );
   if (totals.total !== req.expectedTotal) return pricesChanged();
-
-  // The gateway does not apply coupons yet: the kitchen reads the amount to collect in the note.
-  const couponNote = voucher
-    ? `Code promo ${voucher.code} (-${voucher.value} %) : -${formatPrice(totals.voucherDiscount, "fr")}. ` +
-      `Total à encaisser : ${formatPrice(totals.total, "fr")}.`
-    : null;
 
   try {
     const { placeOrder: result } = await gateway<{
@@ -63,12 +80,21 @@ export async function placeOrder(req: OrderRequest): Promise<OrderResult> {
       deliveryClientName: customer.name.trim(),
       deliveryPhone: phone,
       deliveryEmail: customer.email?.trim() || null,
-      clientNote: [req.note?.trim(), couponNote].filter(Boolean).join("\n\n") || null,
+      clientNote:
+        [req.note?.trim(), voucher && couponNote(voucher, totals, delivery.price)].filter(Boolean).join("\n\n") || null,
       metadata: {
         source: "web",
         locale: req.locale,
         paymentMethod: "CASH_ON_DELIVERY",
-        coupon: voucher ? { code: voucher.code, percent: voucher.value, discount: totals.voucherDiscount } : null,
+        coupon: voucher
+          ? {
+              code: voucher.code,
+              type: voucher.type,
+              value: voucher.value,
+              discount: totals.voucherDiscount,
+              freeDelivery: totals.deliveryWaived,
+            }
+          : null,
         total: totals.total,
       },
     });

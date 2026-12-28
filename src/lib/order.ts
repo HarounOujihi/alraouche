@@ -43,7 +43,8 @@ export type OrderResult =
   | { ok: true; reference: string; createdAt: string }
   /** `catalog`: current prices, to refresh the cart with */
   | { ok: false; error: "pricesChanged"; catalog: CartArticle[] }
-  | { ok: false; error: "invalid" | "failed" };
+  /** `couponInvalid`: the coupon no longer applies (disabled, expired, or below its minimum) */
+  | { ok: false; error: "invalid" | "couponInvalid" | "failed" };
 
 /** Snapshot of a cart line kept with the order for the confirmation recap. */
 export type StoredOrderLine = Pick<CartLine, "articleId" | "names" | "image" | "qty" | "price" | "finalPrice">;

@@ -86,7 +86,9 @@ Legend: `[x]` done · `[ ]` to do · `(next)` planned for the API/app phase
 - [x] Cart persisted in localStorage; items snapshot names in all 3 languages so switching language keeps the cart
 - [x] Line price = sale price − active article discount (PERCENT or VALUE), never below 0
 - [x] Coupon applies to the dishes subtotal (after article discounts), not to delivery
-- [x] Test mode: any non-empty code → 10 % (`src/lib/vouchers.ts`); no voucher codes in the database
+- [x] Coupons checked live against the database `vouchers` (`src/lib/vouchers.ts`): active, in date, public, minimum
+      order, usage limit; PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING. Checked again when the order is placed
+- [ ] (next) Usage count: the gateway does not record redemptions, so `usedCount` never increases
 - [x] Cart lines refreshed from the current catalogue on the menu, cart and checkout (price, discount, photo); removed dishes dropped
 - [x] Delivery: the "Livraison" article (`isBillingExtra`) added as an order line, price from the database
 - [x] Payment: cash on delivery only, no online payment

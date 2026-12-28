@@ -8,9 +8,10 @@ import { cache } from "react";
 import { languageCode, locales, type Locale } from "@/i18n/config";
 import { mediaUrl } from "@/lib/media";
 import { isDiscountActive, round } from "@/lib/pricing";
+import type { VoucherRow } from "@/lib/vouchers";
 import type { DayOfWeek, LanguageCode, ProfitType } from "@/types/schema";
 import { CATALOG_REVALIDATE, gateway, scope } from "./gateway";
-import { BLOG, CATALOG, RESTAURANT } from "./queries";
+import { BLOG, CATALOG, RESTAURANT, VOUCHER } from "./queries";
 import type {
   BlogCategoryView,
   BlogPostView,
@@ -276,6 +277,13 @@ export async function getDeliveryArticle(): Promise<DeliveryArticle> {
     idPricing: pricing?.id ?? null,
     idUnit: a.saleUnit,
   };
+}
+
+/** The restaurant's coupon with this code, read live (not cached) so a new or disabled code applies at once. */
+export async function getVoucher(code: string): Promise<VoucherRow | null> {
+  const { vouchers } = await gateway<{ vouchers: Nodes<VoucherRow> }>(VOUCHER, { ...scope(), code }, { asSystem: true });
+  const row = vouchers.nodes[0];
+  return row ? { ...row, startDate: utc(row.startDate), endDate: utc(row.endDate) } : null;
 }
 
 // ---------------------------------------------------------------- restaurant

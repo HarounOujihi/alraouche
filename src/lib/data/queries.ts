@@ -152,6 +152,27 @@ export const BLOG = /* GraphQL */ `
   }
 `;
 
+/** One coupon of the restaurant by code (case-insensitive). The table is hidden from anonymous callers. */
+export const VOUCHER = /* GraphQL */ `
+  query Voucher($idOrg: String, $idEtb: String, $code: String!) {
+    vouchers(condition: { idOrg: $idOrg, idEtb: $idEtb }, filter: { code: { equalToInsensitive: $code } }, first: 1) {
+      nodes {
+        code
+        type
+        value
+        minOrderAmount
+        maxUsageCount
+        usedCount
+        startDate
+        endDate
+        isActive
+        idClient
+        idArticle
+      }
+    }
+  }
+`;
+
 /** Guest order, cash on delivery. The gateway prices every line itself (current pricing and discount). */
 export const PLACE_ORDER = /* GraphQL */ `
   mutation PlaceOrder(

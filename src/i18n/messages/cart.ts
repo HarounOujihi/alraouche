@@ -39,14 +39,18 @@ const fr = {
   },
   coupon: {
     label: "Code promo",
-    placeholder: "Ex. BIENVENUE",
+    placeholder: "Votre code",
     apply: "Appliquer",
     remove: "Retirer le code {code}",
     applied: "Code {code} appliqué",
-    testMode: "Mode test : n'importe quel code donne 10 % de réduction.",
     errors: {
       empty: "Saisissez un code promo.",
+      unknown: "Ce code n'existe pas.",
+      expired: "Ce code n'est plus valable.",
+      minimum: "Ce code est valable dès {amount} de plats. Il vous manque {missing}.",
+      unavailable: "Impossible de vérifier le code pour le moment. Réessayez.",
     },
+    inactive: "Code {code} en attente",
   },
   checkout: {
     eyebrow: "Dernière étape",
@@ -80,6 +84,7 @@ const fr = {
       invalid: "Certaines informations sont invalides. Vérifiez le formulaire.",
       pricesChanged: "La carte vient d'être mise à jour : vérifiez les prix de votre panier, puis confirmez à nouveau.",
       failed: "La commande n'a pas pu être envoyée. Réessayez ou appelez-nous.",
+      couponInvalid: "Votre code promo n'est plus valable : il a été retiré. Vérifiez le total, puis confirmez à nouveau.",
     },
     cash: {
       title: "Paiement à la livraison",
@@ -157,14 +162,18 @@ const en: CartMessages = {
   },
   coupon: {
     label: "Coupon code",
-    placeholder: "e.g. WELCOME",
+    placeholder: "Your code",
     apply: "Apply",
     remove: "Remove code {code}",
     applied: "Code {code} applied",
-    testMode: "Test mode: any code gives 10% off.",
     errors: {
       empty: "Enter a coupon code.",
+      unknown: "This code doesn't exist.",
+      expired: "This code is no longer valid.",
+      minimum: "This code requires {amount} of dishes. Add {missing} more.",
+      unavailable: "We can't check the code right now. Please try again.",
     },
+    inactive: "Code {code} on hold",
   },
   checkout: {
     eyebrow: "Last step",
@@ -198,6 +207,7 @@ const en: CartMessages = {
       invalid: "Some details are invalid. Please check the form.",
       pricesChanged: "The menu was just updated: check the prices in your cart, then place your order again.",
       failed: "Your order could not be sent. Try again or give us a call.",
+      couponInvalid: "Your coupon code is no longer valid and was removed. Check the total, then place your order again.",
     },
     cash: {
       title: "Cash on delivery",
@@ -273,14 +283,18 @@ const ar: CartMessages = {
   },
   coupon: {
     label: "رمز التخفيض",
-    placeholder: "مثال: BIENVENUE",
+    placeholder: "رمزك",
     apply: "تطبيق",
     remove: "إزالة الرمز {code}",
     applied: "تم تطبيق الرمز {code}",
-    testMode: "وضع التجربة: أي رمز يمنحك تخفيض 10%.",
     errors: {
       empty: "أدخل رمز التخفيض.",
+      unknown: "هذا الرمز غير موجود.",
+      expired: "هذا الرمز لم يعد صالحًا.",
+      minimum: "هذا الرمز صالح ابتداءً من {amount} من الأطباق. ينقصك {missing}.",
+      unavailable: "تعذّر التحقق من الرمز حاليًا. حاول مجددًا.",
     },
+    inactive: "الرمز {code} غير مفعّل حاليًا",
   },
   checkout: {
     eyebrow: "الخطوة الأخيرة",
@@ -314,6 +328,7 @@ const ar: CartMessages = {
       invalid: "بعض المعلومات غير صالحة. تحقّق من النموذج.",
       pricesChanged: "تم تحديث القائمة للتو: تحقّق من الأسعار في سلّتك ثم أكّد الطلب من جديد.",
       failed: "تعذّر إرسال الطلب. حاول مجددًا أو اتصل بنا.",
+      couponInvalid: "رمز التخفيض لم يعد صالحًا وتمت إزالته. تحقّق من المجموع ثم أكّد الطلب من جديد.",
     },
     cash: {
       title: "الدفع عند الاستلام",

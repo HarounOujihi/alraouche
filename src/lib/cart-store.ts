@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { CartArticle, Localized } from "@/lib/data/types";
 import { MAX_QTY } from "@/lib/order";
+import type { AppliedVoucher } from "@/lib/pricing";
 
 /**
  * A cart line keeps a snapshot of the article (names in every locale, price,
@@ -38,21 +39,22 @@ const toLine = (a: CartArticle, qty: number): CartLine => ({
 
 interface CartState {
   lines: CartLine[];
-  couponCode: string | null;
+  /** Coupon checked against the restaurant's vouchers when it was entered (checked again at order time) */
+  coupon: AppliedVoucher | null;
   add: (article: CartArticle, qty?: number) => void;
   /** Refresh every line from the current catalogue; lines whose dish is gone are dropped. */
   sync: (articles: CartArticle[]) => void;
   setQty: (articleId: string, qty: number) => void;
   remove: (articleId: string) => void;
   clear: () => void;
-  setCoupon: (code: string | null) => void;
+  setCoupon: (coupon: AppliedVoucher | null) => void;
 }
 
 export const useCart = create<CartState>()(
   persist(
     (set) => ({
       lines: [],
-      couponCode: null,
+      coupon: null,
       add: (a, qty = 1) =>
         set((s) => {
           const existing = s.lines.find((l) => l.articleId === a.id);
@@ -83,14 +85,16 @@ export const useCart = create<CartState>()(
               : s.lines.map((l) => (l.articleId === articleId ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)),
         })),
       remove: (articleId) => set((s) => ({ lines: s.lines.filter((l) => l.articleId !== articleId) })),
-      clear: () => set({ lines: [], couponCode: null }),
-      setCoupon: (couponCode) => set({ couponCode }),
+      clear: () => set({ lines: [], coupon: null }),
+      setCoupon: (coupon) => set({ coupon }),
     }),
     {
       name: "alraouche:cart",
-      version: 1,
+      // v1 stored a bare code accepted by the former test mode; it is dropped.
+      version: 2,
+      migrate: (persisted) => ({ lines: (persisted as { lines?: CartLine[] } | null)?.lines ?? [], coupon: null }),
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ lines: s.lines, couponCode: s.couponCode }),
+      partialize: (s) => ({ lines: s.lines, coupon: s.coupon }),
     },
   ),
 );

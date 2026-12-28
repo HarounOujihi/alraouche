@@ -22,7 +22,8 @@ pnpm lint
   Link previews use a JPEG copy from `/og-photo/…`.
 - Checkout sends a guest, cash-on-delivery order with the gateway's `placeOrder` (server action
   `src/app/[locale]/checkout/actions.ts`). Prices are re-checked first; the delivery fee is the billing-extra article.
-- Coupons are in test mode: any code gives 10 % (`src/lib/vouchers.ts`). The gateway does not apply coupons,
+- Coupons are checked against the restaurant's `vouchers` in the database (active, in date, public, minimum order,
+  usage limit; percentage, fixed amount or free delivery), when entered and again at order time. The gateway does not apply coupons,
   so the code and the amount to collect are written in the order note and metadata.
 
 ## Brand

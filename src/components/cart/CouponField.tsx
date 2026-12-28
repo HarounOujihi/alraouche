@@ -1,48 +1,81 @@
 "use client";
 
-import { AlertCircle, BadgePercent, FlaskConical, Ticket, X } from "lucide-react";
-import { useId, useState } from "react";
+import { AlertCircle, BadgePercent, Loader2, Ticket, X } from "lucide-react";
+import { useId, useState, useTransition } from "react";
+import { checkCoupon } from "@/app/[locale]/checkout/actions";
 import { fill } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useCart } from "@/lib/cart-store";
-import { validateVoucher } from "@/lib/vouchers";
+import { formatPrice, round } from "@/lib/pricing";
+import type { VoucherCheck } from "@/lib/vouchers";
 import type { CartPricing } from "./useCartPricing";
 
-/** Coupon input, or the applied code as a removable chip. */
+/** Coupon input, checked against the restaurant's vouchers, or the applied code as a removable chip. */
 export function CouponField({ pricing }: { pricing: CartPricing }) {
-  const { dict } = useI18n();
+  const { locale, dict } = useI18n();
   const t = dict.cart.coupon;
   const setCoupon = useCart((s) => s.setCoupon);
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [checking, startChecking] = useTransition();
   const inputId = useId();
   const errorId = useId();
-  const { voucher } = pricing;
+  const { coupon, voucher, totals } = pricing;
 
-  const apply = () => {
-    const check = validateVoucher(code);
-    if (!check.ok) {
-      setError(t.errors[check.reason]);
-      return;
-    }
-    setCoupon(check.voucher.code);
-    setCode("");
-    setError(null);
-  };
+  const minimumText = (minOrderAmount: number) =>
+    fill(t.errors.minimum, {
+      amount: formatPrice(minOrderAmount, locale),
+      missing: formatPrice(round(minOrderAmount - totals.subtotal), locale),
+    });
+  const reasonText = (check: Extract<VoucherCheck, { ok: false }>) =>
+    check.reason === "minimum" ? minimumText(check.minOrderAmount) : t.errors[check.reason];
 
-  if (voucher) {
+  const apply = () =>
+    startChecking(async () => {
+      let check: VoucherCheck;
+      try {
+        check = await checkCoupon(code, totals.subtotal);
+      } catch {
+        setError(t.errors.unavailable);
+        return;
+      }
+      if (!check.ok) {
+        setError(reasonText(check));
+        return;
+      }
+      setCoupon(check.voucher);
+      setCode("");
+      setError(null);
+    });
+
+  if (coupon) {
+    const onHold = !voucher && coupon.minOrderAmount != null;
     return (
-      <div className="flex min-h-12 items-center gap-2.5 rounded-2xl bg-cedar-soft px-3.5 py-2 text-cedar">
-        <Ticket className="size-5 shrink-0" aria-hidden />
-        <span className="min-w-0 flex-1 text-sm font-bold">{fill(t.applied, { code: voucher.code })}</span>
-        <button
-          type="button"
-          onClick={() => setCoupon(null)}
-          className="-me-1.5 grid size-9 shrink-0 place-items-center rounded-full hover:bg-ink/8"
-          aria-label={fill(t.remove, { code: voucher.code })}
+      <div className="space-y-2">
+        <div
+          className={`flex min-h-12 items-center gap-2.5 rounded-2xl px-3.5 py-2 ${
+            onHold ? "bg-sand text-ink-soft" : "bg-cedar-soft text-cedar"
+          }`}
         >
-          <X className="size-4" aria-hidden />
-        </button>
+          <Ticket className="size-5 shrink-0" aria-hidden />
+          <span className="min-w-0 flex-1 text-sm font-bold">
+            {fill(onHold ? t.inactive : t.applied, { code: coupon.code })}
+          </span>
+          <button
+            type="button"
+            onClick={() => setCoupon(null)}
+            className="-me-1.5 grid size-9 shrink-0 place-items-center rounded-full hover:bg-ink/8"
+            aria-label={fill(t.remove, { code: coupon.code })}
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+        {onHold && (
+          <p className="flex items-start gap-1.5 text-[0.8125rem] font-semibold text-sumac" role="status">
+            <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+            {minimumText(coupon.minOrderAmount!)}
+          </p>
+        )}
       </div>
     );
   }
@@ -64,7 +97,7 @@ export function CouponField({ pricing }: { pricing: CartPricing }) {
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault();
-              apply();
+              if (!checking) apply();
             }
           }}
           placeholder={t.placeholder}
@@ -76,7 +109,8 @@ export function CouponField({ pricing }: { pricing: CartPricing }) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
         />
-        <button type="button" onClick={apply} className="btn btn-outline h-12 shrink-0">
+        <button type="button" onClick={apply} disabled={checking} className="btn btn-outline h-12 shrink-0">
+          {checking && <Loader2 className="size-4 animate-spin" aria-hidden />}
           {t.apply}
         </button>
       </div>
@@ -86,10 +120,6 @@ export function CouponField({ pricing }: { pricing: CartPricing }) {
           {error}
         </p>
       )}
-      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-muted">
-        <FlaskConical className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-        {t.testMode}
-      </p>
     </div>
   );
 }

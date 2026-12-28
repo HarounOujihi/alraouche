@@ -73,6 +73,7 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
   const pricing = useCartPricing(delivery.price);
   const clear = useCart((s) => s.clear);
   const sync = useCart((s) => s.sync);
+  const setCoupon = useCart((s) => s.setCoupon);
   const [values, setValues] = useState<Values>(loadCustomer);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
@@ -158,6 +159,7 @@ function CheckoutForm({ delivery, restaurant }: { delivery: DeliveryArticle; res
     }
     if (!result.ok) {
       if (result.error === "pricesChanged") sync(result.catalog);
+      if (result.error === "couponInvalid") setCoupon(null);
       setSubmitError(t.errors[result.error]);
       setPlacing(false);
       return;
