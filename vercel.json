@@ -3,18 +3,6 @@
   "regions": ["cdg1"],
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.alraouche.tn" }],
-      "destination": "https://alraouche.tn/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "alraouche.vercel.app" }],
-      "destination": "https://alraouche.tn/:path*",
-      "permanent": true
-    },
-    {
       "source": "/",
       "has": [{ "type": "header", "key": "accept-language", "value": "^[aA][rR](.*)" }],
       "destination": "/ar/",
