@@ -43,7 +43,7 @@ Table `Establishment`, row `id = al-raouche`.
 | `logo` | *(empty)* | `org-al-raouche/brand/emblem.png` | Upload `public/brand/emblem.png` (transparent PNG) to S3 under this path |
 | `cover` | *(empty)* | `org-al-raouche/plats-grillades-libanaises.webp` | Already on S3 |
 | `slug` | *(empty)* | `al-raouche` |  |
-| `website` | *(empty)* | `https://alraouche.vercel.app` | Until the final domain exists |
+| `website` | *(empty)* | `https://alraouche.tn` |  |
 | `primaryColor` | *(empty)* | `#3a2426` | Brand brown from the logo |
 
 `slogan` ("Spécialités Libanaises & Grillades") and `idCurrency` (`TND`) are already correct.

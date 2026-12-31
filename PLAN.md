@@ -40,7 +40,8 @@ Legend: `[x]` done · `[ ]` to do · `(next)` planned for the API/app phase
 - [x] Back-office data to fill in: [docs/backend-data-changes.md](docs/backend-data-changes.md)
 - [ ] English names and descriptions are still French copies in the database
 - [ ] Exact restaurant coordinates: the stored pin (35.8304, 10.6046) is the geocoded Rue des Palmiers (postcode 4039, Sahloul)
-- [ ] Confirm with the restaurant: hours, site domain (`NEXT_PUBLIC_SITE_URL`, default `https://alraouche.vercel.app`), story copy
+- [ ] Confirm with the restaurant: hours, story copy
+- [x] Site domain `https://alraouche.tn` (`NEXT_PUBLIC_SITE_URL`); `www.alraouche.tn` and `alraouche.vercel.app` redirect to it
 - [ ] (next) On-demand revalidation webhook from the back office (instead of the 5-minute delay)
 
 ## 3. Internationalization (fr · en · ar)

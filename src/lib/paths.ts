@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
 /** Site origin for absolute URLs (metadata, Open Graph, JSON-LD). */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alraouche.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alraouche.tn";
 
 /** Localized internal href with the trailing slash of the static export: `lp("fr", "/menu")` → `/fr/menu/`. */
 export function lp(locale: Locale, path = "/") {
